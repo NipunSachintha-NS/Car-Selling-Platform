@@ -69,4 +69,63 @@ class VehicleController extends Controller
             'data' => $vehicle,
         ]);
     }
+
+    // PUT/PATCH /api/vehicles/{id} (Update vehicle details or price)
+public function update(Request $request, $id)
+{
+    $vehicle = Vehicle::find($id);
+
+    if (!$vehicle) {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Vehicle record not found.',
+        ], 404);
+    }
+
+    $validated = $request->validate([
+        'title' => 'sometimes|string|max:255',
+        'brand' => 'sometimes|string|max:100',
+        'model' => 'sometimes|string|max:100',
+        'manufacture_year' => 'sometimes|integer',
+        'price' => 'sometimes|numeric',
+        'mileage' => 'sometimes|integer',
+        'fuel_type' => 'sometimes|string',
+        'transmission' => 'sometimes|string',
+        'engine_capacity_cc' => 'nullable|integer',
+        'body_type' => 'nullable|string',
+        'location' => 'sometimes|string',
+        'description' => 'nullable|string',
+        'features' => 'nullable|array',
+        'primary_image_url' => 'sometimes|url',
+        'status' => 'sometimes|in:Available,Reserved,Sold',
+    ]);
+
+    $vehicle->update($validated);
+
+    return response()->json([
+        'status' => 'success',
+        'message' => 'Vehicle updated successfully.',
+        'data' => $vehicle,
+    ]);
+}
+
+    // DELETE /api/vehicles/{id} (Delist / remove from inventory)
+    public function destroy($id)
+    {
+        $vehicle = Vehicle::find($id);
+
+        if (!$vehicle) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Vehicle not found.',
+            ], 404);
+        }
+
+        $vehicle->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Vehicle delisted successfully.',
+        ]);
+    }
 }

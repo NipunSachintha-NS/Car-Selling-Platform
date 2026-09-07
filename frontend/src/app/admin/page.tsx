@@ -175,13 +175,12 @@ export default function AdminDashboardPage() {
               </span>
               <div className="space-y-0.5">
                 <Link 
-                  href="/inventory" 
-                  target="_blank"
+                  href="/admin/vehicles" 
                   className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
                 >
                   <div className="flex items-center gap-2.5">
                     <Car className="w-3.5 h-3.5" />
-                    <span>Stock Catalog</span>
+                    <span>Manage Stock</span>
                   </div>
                   <span className="text-[10px] font-mono text-slate-500">{totalStock}</span>
                 </Link>
@@ -225,6 +224,14 @@ export default function AdminDashboardPage() {
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Live Marketplace</span>
+                </Link>
+                <Link 
+                  href="/inventory" 
+                  target="_blank"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
+                >
+                  <Car className="w-3.5 h-3.5" />
+                  <span>Public Catalog</span>
                 </Link>
                 <Link 
                   href="/contact" 
@@ -277,7 +284,7 @@ export default function AdminDashboardPage() {
 
           <div className="flex items-center gap-4">
             <button
-              onClick={fetchData}
+              onClick={() => void fetchData()}
               className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition"
               title="Sync Data"
             >

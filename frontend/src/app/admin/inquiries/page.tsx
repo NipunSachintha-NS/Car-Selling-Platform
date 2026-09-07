@@ -1,8 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { 
+  LayoutDashboard,
   Car, 
   Inbox, 
   RefreshCw, 
@@ -11,10 +13,11 @@ import {
   Phone, 
   Mail, 
   ExternalLink, 
-  MessageSquareQuote,
-  Eye,
+  Eye, 
   Search,
-  Filter
+  ShieldCheck,
+  FileText,
+  LogOut
 } from 'lucide-react';
 
 interface Inquiry {
@@ -35,13 +38,22 @@ interface Inquiry {
   } | null;
 }
 
+interface AdminUser {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+}
+
 export default function AdminInquiriesPage() {
+  const router = useRouter();
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  const [currentUser, setCurrentUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'All' | 'New' | 'Contacted' | 'Closed'>('All');
 
-  const fetchInquiries = async () => {
+  const fetchInquiries = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch('http://127.0.0.1:8000/api/inquiries', { cache: 'no-store' });
@@ -54,11 +66,52 @@ export default function AdminInquiriesPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchInquiries();
   }, []);
+
+  // 1. Session Auth Verification
+  useEffect(() => {
+    const token = localStorage.getItem('admin_token');
+    const storedUser = localStorage.getItem('admin_user');
+
+    if (!token) {
+      router.replace('/admin/login');
+      return;
+    }
+
+    const sessionUpdate = window.setTimeout(() => {
+      if (storedUser) {
+        try {
+          setCurrentUser(JSON.parse(storedUser));
+        } catch (error) {
+          console.error('Failed to parse user session', error);
+        }
+      }
+      void fetchInquiries();
+    }, 0);
+
+    return () => window.clearTimeout(sessionUpdate);
+  }, [fetchInquiries, router]);
+
+  const handleLogout = async () => {
+    const token = localStorage.getItem('admin_token');
+    if (token) {
+      try {
+        await fetch('http://127.0.0.1:8000/api/logout', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+        });
+      } catch (err) {
+        console.error('Backend logout error', err);
+      }
+    }
+
+    localStorage.removeItem('admin_token');
+    localStorage.removeItem('admin_user');
+    router.push('/admin/login');
+  };
 
   const handleStatusChange = async (id: number, newStatus: string) => {
     try {
@@ -92,64 +145,136 @@ export default function AdminInquiriesPage() {
   const countClosed = inquiries.filter((i) => i.status === 'Closed').length;
 
   return (
-    <div className="min-h-screen bg-[#0d0f14] text-slate-100 flex font-poppins">
+    <div className="min-h-screen bg-[#070709] text-slate-200 flex font-poppins text-xs select-none">
       
-      {/* 1. Left Sidebar Navigation */}
-      <aside className="w-64 bg-[#12151d] border-r border-slate-800/80 flex flex-col justify-between hidden md:flex">
+      {/* 1. Standardized ERP Sidebar */}
+      <aside className="w-56 bg-[#0c0d11] border-r border-[#1a1b22] flex flex-col justify-between flex-shrink-0">
         <div>
           {/* Logo Brand Header */}
-          <div className="p-6 border-b border-slate-800/80">
-            <Link href="/admin" className="flex items-center gap-2">
-              <span className="font-playfair text-2xl font-black text-white tracking-tight">
-                Auto<span className="text-red-500">Mart</span>
-              </span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-md">
-                Admin
+          <div className="h-14 px-4 flex items-center justify-between border-b border-[#1a1b22]">
+            <Link href="/admin" className="font-playfair text-base font-black text-white tracking-wider flex items-center gap-1.5">
+              <span>Auto</span><span className="text-red-600">Mart</span>
+              <span className="text-[9px] font-mono font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
+                ERP
               </span>
             </Link>
           </div>
 
-          {/* Navigation Items */}
-          <nav className="p-4 space-y-1.5">
-            <Link
-              href="/admin"
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all"
-            >
-              <Car className="w-4 h-4" />
-              <span>Fleet Inventory</span>
-            </Link>
+          <div className="p-3 space-y-5">
+            {/* Core Section */}
+            <div>
+              <span className="text-[10px] uppercase font-bold text-slate-600 px-2 tracking-wider block mb-1">
+                Main
+              </span>
+              <Link 
+                href="/admin" 
+                className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5" />
+                <span>Dashboard</span>
+              </Link>
+            </div>
 
-            <button
-              className="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-semibold bg-red-600 text-white shadow-lg shadow-red-600/20"
-            >
-              <div className="flex items-center gap-3">
-                <Inbox className="w-4 h-4" />
-                <span>Lead Inquiries</span>
+            {/* Dealership Operations */}
+            <div>
+              <span className="text-[10px] uppercase font-bold text-slate-600 px-2 tracking-wider block mb-1">
+                Dealership
+              </span>
+              <div className="space-y-0.5">
+                <Link 
+                  href="/admin/vehicles" 
+                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Car className="w-3.5 h-3.5" />
+                    <span>Manage Stock</span>
+                  </div>
+                </Link>
+
+                <Link 
+                  href="/admin/inquiries" 
+                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#181a24] text-white font-semibold"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Inbox className="w-3.5 h-3.5 text-red-500" />
+                    <span>Inquiries Desk</span>
+                  </div>
+                  {countNew > 0 && (
+                    <span className="text-[9px] font-bold bg-red-600/20 text-red-400 px-1.5 py-0.2 rounded-full">
+                      {countNew}
+                    </span>
+                  )}
+                </Link>
+
+                <Link 
+                  href="/services" 
+                  target="_blank"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Inspections &amp; RMV</span>
+                </Link>
               </div>
-              {countNew > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold">
-                  {countNew}
-                </span>
-              )}
-            </button>
+            </div>
 
-            <Link
-              href="/"
-              target="_blank"
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all"
-            >
-              <Eye className="w-4 h-4" />
-              <span>Live Website</span>
-            </Link>
-          </nav>
+            {/* Public Links */}
+            <div>
+              <span className="text-[10px] uppercase font-bold text-slate-600 px-2 tracking-wider block mb-1">
+                Quick Shortcuts
+              </span>
+              <div className="space-y-0.5">
+                <Link 
+                  href="/" 
+                  target="_blank"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Live Marketplace</span>
+                </Link>
+                <Link 
+                  href="/inventory" 
+                  target="_blank"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
+                >
+                  <Car className="w-3.5 h-3.5" />
+                  <span>Public Catalog</span>
+                </Link>
+                <Link 
+                  href="/contact" 
+                  target="_blank"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Lead Entry Form</span>
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Operational Desk Info */}
-        <div className="p-4 border-t border-slate-800/80">
-          <div className="p-3 bg-white/5 rounded-2xl">
-            <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Operational Desk</span>
-            <p className="text-xs font-bold text-white mt-0.5">Customer Support Dispatch</p>
+        {/* User Card & Logout */}
+        <div className="p-3 border-t border-[#1a1b22] space-y-2">
+          <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-[#14151c] border border-white/5">
+            <div className="w-6 h-6 rounded-full bg-red-600 text-white font-bold flex items-center justify-center text-[10px] uppercase">
+              {currentUser?.name ? currentUser.name.charAt(0) : 'A'}
+            </div>
+            <div className="flex-1 truncate">
+              <span className="text-white block font-semibold leading-tight truncate">
+                {currentUser?.name || 'Operator'}
+              </span>
+              <span className="text-[10px] text-slate-500 block leading-tight capitalize truncate">
+                {currentUser?.role ? `${currentUser.role} Desk` : 'Duty Manager'}
+              </span>
+            </div>
           </div>
+
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-white/5 transition text-[11px]"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Sign Out</span>
+          </button>
         </div>
       </aside>
 
@@ -157,51 +282,49 @@ export default function AdminInquiriesPage() {
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         
         {/* Top Header Bar */}
-        <header className="h-20 bg-[#12151d]/90 backdrop-blur-md border-b border-slate-800/80 px-6 sm:px-10 flex items-center justify-between sticky top-0 z-20">
-          <div>
-            <h1 className="font-playfair text-xl font-bold text-white tracking-wide">
-              Lead Inquiries Management
-            </h1>
-            <p className="text-[11px] text-slate-400">Review buyer inspection bookings, questions, and conversion pipelines</p>
+        <header className="h-14 px-8 border-b border-[#1a1b22] flex items-center justify-between flex-shrink-0 bg-[#070709]">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+            <Inbox className="w-3.5 h-3.5 text-slate-400" />
+            <span>Lead Inquiries Desk</span>
           </div>
 
           <button
-            onClick={fetchInquiries}
-            className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition"
+            onClick={() => void fetchInquiries()}
+            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition"
             title="Refresh Inquiries"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
         </header>
 
-        <div className="p-6 sm:p-10 space-y-8">
+        <div className="p-8 space-y-6 max-w-[1550px]">
           
           {/* 3. Metric KPI Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="bg-[#151822] border border-slate-800/80 rounded-3xl p-6 shadow-sm">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Inquiries</span>
-              <p className="font-playfair text-3xl font-black text-white mt-3">{inquiries.length}</p>
-              <span className="text-[10px] text-slate-400 mt-1 block">All registered prospective leads</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-xl p-5">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Total Inquiries</span>
+              <p className="font-playfair text-2xl font-black text-white mt-3">{inquiries.length}</p>
+              <span className="text-[11px] text-slate-500 mt-1 block">All registered prospective leads</span>
             </div>
 
-            <div className="bg-[#151822] border border-slate-800/80 rounded-3xl p-6 shadow-sm">
-              <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider block">Needs Action (New)</span>
-              <p className="font-playfair text-3xl font-black text-amber-400 mt-3">{countNew}</p>
-              <span className="text-[10px] text-amber-400/80 flex items-center gap-1 mt-1">
+            <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-xl p-5">
+              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">Needs Action (New)</span>
+              <p className="font-playfair text-2xl font-black text-amber-400 mt-3">{countNew}</p>
+              <span className="text-[11px] text-amber-400/80 flex items-center gap-1 mt-1">
                 <Clock className="w-3 h-3" /> Awaiting sales team call
               </span>
             </div>
 
-            <div className="bg-[#151822] border border-slate-800/80 rounded-3xl p-6 shadow-sm">
-              <span className="text-[11px] font-semibold text-blue-400 uppercase tracking-wider block">In Negotiation</span>
-              <p className="font-playfair text-3xl font-black text-blue-400 mt-3">{countContacted}</p>
-              <span className="text-[10px] text-slate-400 mt-1 block">Customer contacted / viewing set</span>
+            <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-xl p-5">
+              <span className="text-[10px] font-bold text-blue-400 uppercase tracking-wider block">In Negotiation</span>
+              <p className="font-playfair text-2xl font-black text-blue-400 mt-3">{countContacted}</p>
+              <span className="text-[11px] text-slate-500 mt-1 block">Customer contacted / viewing set</span>
             </div>
 
-            <div className="bg-[#151822] border border-slate-800/80 rounded-3xl p-6 shadow-sm">
-              <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider block">Resolved / Closed</span>
-              <p className="font-playfair text-3xl font-black text-emerald-400 mt-3">{countClosed}</p>
-              <span className="text-[10px] text-emerald-400/80 flex items-center gap-1 mt-1">
+            <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-xl p-5">
+              <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Resolved / Closed</span>
+              <p className="font-playfair text-2xl font-black text-emerald-400 mt-3">{countClosed}</p>
+              <span className="text-[11px] text-emerald-400/80 flex items-center gap-1 mt-1">
                 <CheckCircle2 className="w-3 h-3" /> Deal completed or closed
               </span>
             </div>
@@ -216,7 +339,7 @@ export default function AdminInquiriesPage() {
                 <button
                   key={tab}
                   onClick={() => setStatusFilter(tab)}
-                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                  className={`px-4 py-1.5 rounded-xl text-xs font-semibold transition ${
                     statusFilter === tab
                       ? 'bg-red-600 text-white shadow-md'
                       : 'text-slate-400 hover:text-white'
@@ -229,22 +352,22 @@ export default function AdminInquiriesPage() {
 
             {/* Keyword Search */}
             <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
                 type="text"
                 placeholder="Search by buyer, phone, vehicle..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-[#151822] border border-slate-800 text-xs font-medium text-white placeholder-slate-500 pl-10 pr-4 py-2.5 rounded-2xl focus:outline-none focus:border-red-600 transition"
+                className="w-full bg-[#0e0f14] border border-[#1b1d26] text-xs font-medium text-white placeholder-slate-600 pl-10 pr-4 py-2 rounded-xl focus:outline-none focus:border-red-600 transition"
               />
             </div>
 
           </div>
 
           {/* 5. Inquiries Data Table */}
-          <div className="bg-[#151822] border border-slate-800/80 rounded-3xl overflow-hidden shadow-xl">
+          <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-2xl overflow-hidden shadow-xl">
             {loading ? (
-              <div className="py-20 text-center text-slate-400 text-xs font-medium">
+              <div className="py-20 text-center text-slate-500 text-xs font-medium">
                 Loading lead inquiries...
               </div>
             ) : filteredInquiries.length === 0 ? (
@@ -255,15 +378,15 @@ export default function AdminInquiriesPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-800 bg-[#12151d]/60 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      <th className="py-4 px-6">Buyer Details</th>
-                      <th className="py-4 px-6">Vehicle Referenced</th>
-                      <th className="py-4 px-6">Inquiry Note</th>
-                      <th className="py-4 px-6">Status Pipeline</th>
-                      <th className="py-4 px-6 text-right">Quick Reach</th>
+                    <tr className="border-b border-[#181920] bg-[#12131a]/60 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <th className="py-3.5 px-6">Buyer Details</th>
+                      <th className="py-3.5 px-6">Vehicle Referenced</th>
+                      <th className="py-3.5 px-6">Inquiry Note</th>
+                      <th className="py-3.5 px-6">Status Pipeline</th>
+                      <th className="py-3.5 px-6 text-right">Quick Reach</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 text-xs font-normal">
+                  <tbody className="divide-y divide-[#181920] text-xs font-normal">
                     {filteredInquiries.map((inq) => {
                       const cleanPhone = inq.phone_number.replace(/[^0-9]/g, '');
                       const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
@@ -325,8 +448,8 @@ export default function AdminInquiriesPage() {
                           <td className="py-4 px-6">
                             <select
                               value={inq.status}
-                              onChange={(e) => handleStatusChange(inq.id, e.target.value)}
-                              className={`text-[11px] font-bold rounded-xl px-3 py-1.5 border focus:outline-none transition ${
+                              onChange={(e) => void handleStatusChange(inq.id, e.target.value)}
+                              className={`text-[11px] font-bold rounded-lg px-2.5 py-1 border focus:outline-none transition ${
                                 inq.status === 'New'
                                   ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
                                   : inq.status === 'Contacted'
@@ -334,9 +457,9 @@ export default function AdminInquiriesPage() {
                                   : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                               }`}
                             >
-                              <option value="New" className="bg-[#151822] text-amber-400">New</option>
-                              <option value="Contacted" className="bg-[#151822] text-blue-400">Contacted</option>
-                              <option value="Closed" className="bg-[#151822] text-emerald-400">Closed</option>
+                              <option value="New" className="bg-[#0e0f14] text-amber-400">New</option>
+                              <option value="Contacted" className="bg-[#0e0f14] text-blue-400">Contacted</option>
+                              <option value="Closed" className="bg-[#0e0f14] text-emerald-400">Closed</option>
                             </select>
                           </td>
 
@@ -347,13 +470,13 @@ export default function AdminInquiriesPage() {
                                 href={waUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/20"
+                                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[11px] font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/20"
                               >
                                 <span>WhatsApp</span>
                               </a>
                               <a
                                 href={`tel:${inq.phone_number}`}
-                                className="p-2 bg-white/5 hover:bg-white/10 text-slate-300 rounded-xl transition"
+                                className="p-1.5 bg-white/5 hover:bg-white/10 text-slate-300 rounded-lg transition"
                                 title="Call"
                               >
                                 <Phone className="w-3.5 h-3.5" />
