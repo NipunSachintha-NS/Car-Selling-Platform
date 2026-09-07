@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { 
@@ -14,8 +14,6 @@ import {
   ExternalLink, 
   RefreshCw, 
   X, 
-  CheckCircle2, 
-  AlertCircle,
   Eye,
   LogOut
 } from 'lucide-react';
@@ -68,17 +66,7 @@ export default function AdminVehiclesPage() {
     status: 'Available' as Vehicle['status'],
   });
 
-  // Auth Guard
-  useEffect(() => {
-    const token = localStorage.getItem('admin_token');
-    if (!token) {
-      router.push('/admin/login');
-      return;
-    }
-    fetchVehicles();
-  }, [router]);
-
-  const fetchVehicles = async () => {
+  const fetchVehicles = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch('http://127.0.0.1:8000/api/vehicles', { cache: 'no-store' });
@@ -91,13 +79,29 @@ export default function AdminVehiclesPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  // Auth Guard
+  useEffect(() => {
+    const token = localStorage.getItem('admin_token');
+    if (!token) {
+      router.replace('/admin/login');
+      return;
+    }
+
+    const initialLoad = window.setTimeout(() => void fetchVehicles(), 0);
+    return () => window.clearTimeout(initialLoad);
+  }, [fetchVehicles, router]);
 
   const handleStatusToggle = async (id: number, newStatus: Vehicle['status']) => {
     try {
+      const token = localStorage.getItem('admin_token');
       const res = await fetch(`http://127.0.0.1:8000/api/vehicles/${id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({ status: newStatus }),
       });
 
@@ -115,8 +119,10 @@ export default function AdminVehiclesPage() {
     if (!confirm(`Are you sure you want to permanently delete "${title}"?`)) return;
 
     try {
+      const token = localStorage.getItem('admin_token');
       const res = await fetch(`http://127.0.0.1:8000/api/vehicles/${id}`, {
         method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
       });
 
       if (res.ok) {
@@ -202,6 +208,7 @@ export default function AdminVehiclesPage() {
     };
 
     try {
+      const token = localStorage.getItem('admin_token');
       const url = editingId
         ? `http://127.0.0.1:8000/api/vehicles/${editingId}`
         : 'http://127.0.0.1:8000/api/vehicles';
@@ -209,7 +216,10 @@ export default function AdminVehiclesPage() {
 
       const res = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify(payload),
       });
 
@@ -217,7 +227,11 @@ export default function AdminVehiclesPage() {
         setShowModal(false);
         fetchVehicles();
       } else {
-        alert('Operation failed. Please verify form values.');
+        const errorData = await res.json().catch(() => null);
+        const validationMessage = errorData?.errors
+          ? Object.values(errorData.errors).flat().join('\n')
+          : errorData?.message;
+        alert(validationMessage || `Operation failed (HTTP ${res.status}).`);
       }
     } catch {
       alert('Network error connecting to API.');
