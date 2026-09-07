@@ -157,8 +157,22 @@ export default async function HomePage({
       
       {/* 1. Hero Section */}
       <section className="relative overflow-hidden bg-slate-950 text-white py-20 lg:py-28 border-b border-slate-800">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]" />
+        {/* 1. Transparent Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 z-0"
+          style={{
+            backgroundImage: `url('/hero-cars4.jpeg')`,
+          }}
+        />
+
+        {/* 2. Gradient Overlay for soft fade and contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60 z-[1]" />
+
+        {/* 3. Subtle Dot Pattern */}
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px] z-[2]" />
         
+        {/* 4. Section Content */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wide">
@@ -170,7 +184,7 @@ export default async function HomePage({
               Find, inspect, and acquire your ideal vehicle.
             </h1>
 
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
               Browse thoroughly vetted Japanese and European vehicles with full service histories, certified odometer readings, and immediate island-wide inspection arrangements.
             </p>
 

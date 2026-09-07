@@ -11,7 +11,7 @@ export default function Navbar() {
 
   const leftLinks = [
     { name: 'Home', href: '/' },
-    { name: 'Inventory', href: '/#inventory' },
+    { name: 'Inventory', href: '/inventory' },
   ];
 
   const rightLinks = [
