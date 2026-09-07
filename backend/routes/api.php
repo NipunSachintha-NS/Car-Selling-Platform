@@ -17,6 +17,7 @@ Route::patch('/inquiries/{id}/status', [InquiryController::class, 'updateStatus'
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/vehicles', [VehicleController::class, 'store']);
     Route::match(['put', 'patch'], '/vehicles/{id}', [VehicleController::class, 'update']);
     Route::delete('/vehicles/{id}', [VehicleController::class, 'destroy']);
     Route::post('/logout', [AuthController::class, 'logout']);

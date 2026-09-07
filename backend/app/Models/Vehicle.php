@@ -9,7 +9,24 @@ class Vehicle extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'title',
+        'brand',
+        'model',
+        'manufacture_year',
+        'price',
+        'mileage',
+        'fuel_type',
+        'transmission',
+        'engine_capacity_cc',
+        'body_type',
+        'location',
+        'description',
+        'features',
+        'primary_image_url',
+        'gallery_images',
+        'status',
+    ];
 
     protected $casts = [
         'features' => 'array',

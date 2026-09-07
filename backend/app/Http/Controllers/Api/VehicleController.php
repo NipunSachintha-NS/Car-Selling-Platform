@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Vehicle;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class VehicleController extends Controller
@@ -18,8 +19,8 @@ class VehicleController extends Controller
             $search = $request->input('search');
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('brand', 'like', "%{$search}%")
-                  ->orWhere('model', 'like', "%{$search}%");
+                    ->orWhere('brand', 'like', "%{$search}%")
+                    ->orWhere('model', 'like', "%{$search}%");
             });
         }
 
@@ -57,7 +58,7 @@ class VehicleController extends Controller
     {
         $vehicle = Vehicle::find($id);
 
-        if (!$vehicle) {
+        if (! $vehicle) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Vehicle not found',
@@ -70,51 +71,87 @@ class VehicleController extends Controller
         ]);
     }
 
-    // PUT/PATCH /api/vehicles/{id} (Update vehicle details or price)
-public function update(Request $request, $id)
-{
-    $vehicle = Vehicle::find($id);
+    public function store(Request $request): JsonResponse
+    {
+        abort_unless($request->user()?->role === 'admin', 403);
 
-    if (!$vehicle) {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'brand' => ['required', 'string', 'max:100'],
+            'model' => ['required', 'string', 'max:100'],
+            'manufacture_year' => ['required', 'integer', 'min:1900', 'max:'.(now()->year + 1)],
+            'price' => ['required', 'numeric', 'min:0'],
+            'mileage' => ['required', 'integer', 'min:0'],
+            'fuel_type' => ['required', 'string', 'max:50'],
+            'transmission' => ['required', 'string', 'max:50'],
+            'engine_capacity_cc' => ['nullable', 'integer', 'min:0'],
+            'body_type' => ['nullable', 'string', 'max:100'],
+            'location' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'features' => ['nullable', 'array'],
+            'features.*' => ['string', 'max:100'],
+            'primary_image_url' => ['required', 'url', 'max:2048'],
+            'status' => ['required', 'in:Available,Reserved,Sold'],
+        ]);
+
+        $vehicle = Vehicle::create($validated);
+
         return response()->json([
-            'status' => 'error',
-            'message' => 'Vehicle record not found.',
-        ], 404);
+            'status' => 'success',
+            'message' => 'Vehicle published successfully.',
+            'data' => $vehicle,
+        ], 201);
     }
 
-    $validated = $request->validate([
-        'title' => 'sometimes|string|max:255',
-        'brand' => 'sometimes|string|max:100',
-        'model' => 'sometimes|string|max:100',
-        'manufacture_year' => 'sometimes|integer',
-        'price' => 'sometimes|numeric',
-        'mileage' => 'sometimes|integer',
-        'fuel_type' => 'sometimes|string',
-        'transmission' => 'sometimes|string',
-        'engine_capacity_cc' => 'nullable|integer',
-        'body_type' => 'nullable|string',
-        'location' => 'sometimes|string',
-        'description' => 'nullable|string',
-        'features' => 'nullable|array',
-        'primary_image_url' => 'sometimes|url',
-        'status' => 'sometimes|in:Available,Reserved,Sold',
-    ]);
-
-    $vehicle->update($validated);
-
-    return response()->json([
-        'status' => 'success',
-        'message' => 'Vehicle updated successfully.',
-        'data' => $vehicle,
-    ]);
-}
-
-    // DELETE /api/vehicles/{id} (Delist / remove from inventory)
-    public function destroy($id)
+    // PUT/PATCH /api/vehicles/{id} (Update vehicle details or price)
+    public function update(Request $request, $id)
     {
+        abort_unless($request->user()?->role === 'admin', 403);
+
         $vehicle = Vehicle::find($id);
 
-        if (!$vehicle) {
+        if (! $vehicle) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Vehicle record not found.',
+            ], 404);
+        }
+
+        $validated = $request->validate([
+            'title' => 'sometimes|string|max:255',
+            'brand' => 'sometimes|string|max:100',
+            'model' => 'sometimes|string|max:100',
+            'manufacture_year' => 'sometimes|integer',
+            'price' => 'sometimes|numeric',
+            'mileage' => 'sometimes|integer',
+            'fuel_type' => 'sometimes|string',
+            'transmission' => 'sometimes|string',
+            'engine_capacity_cc' => 'nullable|integer',
+            'body_type' => 'nullable|string',
+            'location' => 'sometimes|string',
+            'description' => 'nullable|string',
+            'features' => 'nullable|array',
+            'primary_image_url' => 'sometimes|url',
+            'status' => 'sometimes|in:Available,Reserved,Sold',
+        ]);
+
+        $vehicle->update($validated);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Vehicle updated successfully.',
+            'data' => $vehicle,
+        ]);
+    }
+
+    // DELETE /api/vehicles/{id} (Delist / remove from inventory)
+    public function destroy(Request $request, $id)
+    {
+        abort_unless($request->user()?->role === 'admin', 403);
+
+        $vehicle = Vehicle::find($id);
+
+        if (! $vehicle) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Vehicle not found.',
