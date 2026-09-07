@@ -1,24 +1,21 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { 
   LayoutDashboard, 
   Car, 
   Inbox, 
   TrendingUp, 
-  Clock, 
   DollarSign, 
   Eye, 
   Bell, 
   CheckCircle2, 
-  AlertCircle, 
-  Users, 
   ShieldCheck, 
   FileText, 
-  PlusCircle, 
   RefreshCw, 
-  ExternalLink,
+  LogOut,
   MessageSquare
 } from 'lucide-react';
 
@@ -41,12 +38,21 @@ interface Inquiry {
   vehicle_id: number | null;
 }
 
+interface AdminUser {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+}
+
 export default function AdminDashboardPage() {
+  const router = useRouter();
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  const [currentUser, setCurrentUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const [vehRes, inqRes] = await Promise.all([
@@ -67,11 +73,52 @@ export default function AdminDashboardPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchData();
   }, []);
+
+  // 1. Session Auth Verification
+  useEffect(() => {
+    const token = localStorage.getItem('admin_token');
+    const storedUser = localStorage.getItem('admin_user');
+
+    if (!token) {
+      router.replace('/admin/login');
+      return;
+    }
+
+    const sessionUpdate = window.setTimeout(() => {
+      if (storedUser) {
+        try {
+          setCurrentUser(JSON.parse(storedUser));
+        } catch (error) {
+          console.error('Failed to parse user session', error);
+        }
+      }
+      void fetchData();
+    }, 0);
+
+    return () => window.clearTimeout(sessionUpdate);
+  }, [fetchData, router]);
+
+  const handleLogout = async () => {
+    const token = localStorage.getItem('admin_token');
+    if (token) {
+      try {
+        await fetch('http://127.0.0.1:8000/api/logout', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+        });
+      } catch (err) {
+        console.error('Backend logout error', err);
+      }
+    }
+
+    localStorage.removeItem('admin_token');
+    localStorage.removeItem('admin_user');
+    router.push('/admin/login');
+  };
 
   const totalStock = vehicles.length;
   const availableStock = vehicles.filter((v) => v.status === 'Available').length;
@@ -192,17 +239,29 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* User Card */}
-        <div className="p-3 border-t border-[#1a1b22]">
+        {/* User Card & Logout Button */}
+        <div className="p-3 border-t border-[#1a1b22] space-y-2">
           <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-[#14151c] border border-white/5">
-            <div className="w-5 h-5 rounded-full bg-red-600 text-white font-bold flex items-center justify-center text-[10px]">
-              A
+            <div className="w-6 h-6 rounded-full bg-red-600 text-white font-bold flex items-center justify-center text-[10px] uppercase">
+              {currentUser?.name ? currentUser.name.charAt(0) : 'A'}
             </div>
             <div className="flex-1 truncate">
-              <span className="text-white block font-semibold leading-tight truncate">Operator</span>
-              <span className="text-[10px] text-slate-500 block leading-tight">Duty Manager</span>
+              <span className="text-white block font-semibold leading-tight truncate">
+                {currentUser?.name || 'Operator'}
+              </span>
+              <span className="text-[10px] text-slate-500 block leading-tight capitalize truncate">
+                {currentUser?.role ? `${currentUser.role} Desk` : 'Duty Manager'}
+              </span>
             </div>
           </div>
+
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-white/5 transition text-[11px]"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Sign Out</span>
+          </button>
         </div>
       </aside>
 
