@@ -5,8 +5,6 @@ use App\Http\Controllers\Api\InquiryController;
 use App\Http\Controllers\Api\VehicleController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/inquiries', [InquiryController::class, 'store']);
-
 Route::get('/vehicles', [VehicleController::class, 'index']);
 Route::get('/vehicles/{id}', [VehicleController::class, 'show']);
 

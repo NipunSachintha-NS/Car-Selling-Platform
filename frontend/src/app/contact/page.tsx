@@ -29,12 +29,10 @@ export default function ContactPage() {
     setSubmitting(true);
 
     try {
-      // Connects directly to backend inquiries or contact endpoint
       const res = await fetch('http://127.0.0.1:8000/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          vehicle_id: 1, // Default general desk reference
           customer_name: formData.customer_name,
           phone_number: formData.phone_number,
           email: formData.email,
@@ -45,7 +43,11 @@ export default function ContactPage() {
       if (res.ok) {
         setSubmitted(true);
       } else {
-        alert('Failed to submit message. Please connect via WhatsApp directly.');
+        const errorData = await res.json().catch(() => null);
+        const validationMessage = errorData?.errors
+          ? Object.values(errorData.errors).flat().join('\n')
+          : errorData?.message;
+        alert(validationMessage || `Failed to submit inquiry (HTTP ${res.status}).`);
       }
     } catch {
       alert('Could not reach the server. Please try WhatsApp.');
