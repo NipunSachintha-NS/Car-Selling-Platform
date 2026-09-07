@@ -10,12 +10,12 @@ return new class extends Migration
     {
         Schema::create('vehicle_inquiries', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('vehicle_id')->constrained('vehicles')->cascadeOnDelete();
+            $table->foreignId('vehicle_id')->nullable()->constrained('vehicles')->nullOnDelete();
             $table->string('customer_name');
             $table->string('phone_number');
             $table->string('email')->nullable();
             $table->text('message');
-            $table->enum('status', ['Pending', 'Contacted', 'Closed'])->default('Pending');
+            $table->string('status')->default('New'); // New, Contacted, Closed
             $table->timestamps();
         });
     }
