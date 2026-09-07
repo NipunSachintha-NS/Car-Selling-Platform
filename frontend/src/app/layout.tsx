@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Poppins, Playfair_Display } from 'next/font/google';
 import './globals.css';
-import Navbar from '@/components/Navbar';
+import ConditionalNavbar from '@/components/ConditionalNavbar';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${poppins.variable} ${playfair.variable}`}>
       <body className="font-poppins min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
-        <Navbar />
+        <ConditionalNavbar />
         <div className="flex-1">{children}</div>
       </body>
     </html>
