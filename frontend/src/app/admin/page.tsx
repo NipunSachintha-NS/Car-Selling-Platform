@@ -18,6 +18,7 @@ import {
   LogOut,
   MessageSquare
 } from 'lucide-react';
+import { authFetch } from '@/lib/api';
 
 interface Vehicle {
   id: number;
@@ -57,7 +58,7 @@ export default function AdminDashboardPage() {
     try {
       const [vehRes, inqRes] = await Promise.all([
         fetch('http://127.0.0.1:8000/api/vehicles', { cache: 'no-store' }),
-        fetch('http://127.0.0.1:8000/api/inquiries', { cache: 'no-store' }),
+        authFetch('http://127.0.0.1:8000/api/inquiries', { cache: 'no-store' }),
       ]);
 
       if (vehRes.ok) {

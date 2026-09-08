@@ -18,6 +18,7 @@ import {
   ImageIcon,
   LogOut
 } from 'lucide-react';
+import { authFetch } from '@/lib/api';
 
 interface Vehicle {
   id: number;
@@ -107,7 +108,7 @@ export default function AdminVehiclesPage() {
     const data = new FormData();
     data.append('image', file);
 
-    const res = await fetch('http://127.0.0.1:8000/api/upload', {
+    const res = await authFetch('http://127.0.0.1:8000/api/upload', {
       method: 'POST',
       body: data,
     });
