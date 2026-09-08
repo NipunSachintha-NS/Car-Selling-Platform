@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { 
@@ -14,7 +14,8 @@ import {
   ExternalLink, 
   RefreshCw, 
   X, 
-  Eye,
+  UploadCloud,
+  ImageIcon,
   LogOut
 } from 'lucide-react';
 
@@ -34,6 +35,7 @@ interface Vehicle {
   description?: string;
   features?: string[];
   primary_image_url: string;
+  gallery_images?: string[];
   status: 'Available' | 'Reserved' | 'Sold';
 }
 
@@ -48,6 +50,12 @@ export default function AdminVehiclesPage() {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [featureInput, setFeatureInput] = useState('');
+  const [uploadingPrimary, setUploadingPrimary] = useState(false);
+  const [uploadingGallery, setUploadingGallery] = useState(false);
+
+  const primaryFileInputRef = useRef<HTMLInputElement | null>(null);
+  const galleryFileInputRef = useRef<HTMLInputElement | null>(null);
+
   const [formData, setFormData] = useState({
     title: '',
     brand: 'Toyota',
@@ -63,6 +71,7 @@ export default function AdminVehiclesPage() {
     description: '',
     features: [] as string[],
     primary_image_url: '',
+    gallery_images: [] as string[],
     status: 'Available' as Vehicle['status'],
   });
 
@@ -93,12 +102,75 @@ export default function AdminVehiclesPage() {
     return () => window.clearTimeout(initialLoad);
   }, [fetchVehicles, router]);
 
+  // Upload a single file to /api/upload
+  const uploadFile = async (file: File): Promise<string | null> => {
+    const data = new FormData();
+    data.append('image', file);
+
+    const res = await fetch('http://127.0.0.1:8000/api/upload', {
+      method: 'POST',
+      body: data,
+    });
+
+    if (!res.ok) throw new Error('Upload failed');
+    const json = await res.json();
+    return json.url || null;
+  };
+
+  // Handle Primary Image Upload
+  const handlePrimaryFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingPrimary(true);
+    try {
+      const uploadedUrl = await uploadFile(file);
+      if (uploadedUrl) {
+        setFormData((prev) => ({ ...prev, primary_image_url: uploadedUrl }));
+      }
+    } catch {
+      alert('Failed to upload image. Ensure it is PNG/JPG under 5MB.');
+    } finally {
+      setUploadingPrimary(false);
+    }
+  };
+
+  // Handle Multi-Angle Gallery Image Upload
+  const handleGalleryFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setUploadingGallery(true);
+    try {
+      const uploadPromises = Array.from(files).map((f) => uploadFile(f));
+      const urls = await Promise.all(uploadPromises);
+      const validUrls = urls.filter((u): u is string => Boolean(u));
+
+      setFormData((prev) => ({
+        ...prev,
+        gallery_images: [...prev.gallery_images, ...validUrls],
+      }));
+    } catch {
+      alert('Error uploading one or more gallery photos.');
+    } finally {
+      setUploadingGallery(false);
+    }
+  };
+
+  const removeGalleryImage = (idxToRemove: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      gallery_images: prev.gallery_images.filter((_, idx) => idx !== idxToRemove),
+    }));
+  };
+
   const handleStatusToggle = async (id: number, newStatus: Vehicle['status']) => {
     try {
       const token = localStorage.getItem('admin_token');
       const res = await fetch(`http://127.0.0.1:8000/api/vehicles/${id}`, {
         method: 'PATCH',
         headers: {
+          Accept: 'application/json',
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
@@ -122,7 +194,10 @@ export default function AdminVehiclesPage() {
       const token = localStorage.getItem('admin_token');
       const res = await fetch(`http://127.0.0.1:8000/api/vehicles/${id}`, {
         method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
+        headers: {
+          Accept: 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
       });
 
       if (res.ok) {
@@ -152,6 +227,7 @@ export default function AdminVehiclesPage() {
       description: '',
       features: ['Push Start', 'Reverse Camera', 'Multifunction Steering'],
       primary_image_url: '',
+      gallery_images: [],
       status: 'Available',
     });
     setShowModal(true);
@@ -174,6 +250,7 @@ export default function AdminVehiclesPage() {
       description: car.description || '',
       features: Array.isArray(car.features) ? car.features : [],
       primary_image_url: car.primary_image_url,
+      gallery_images: Array.isArray(car.gallery_images) ? car.gallery_images : [],
       status: car.status,
     });
     setShowModal(true);
@@ -199,6 +276,11 @@ export default function AdminVehiclesPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!formData.primary_image_url) {
+      alert('Please upload or provide a primary cover photo for the vehicle.');
+      return;
+    }
+
     const payload = {
       ...formData,
       price: Number(formData.price),
@@ -209,6 +291,11 @@ export default function AdminVehiclesPage() {
 
     try {
       const token = localStorage.getItem('admin_token');
+      if (!token) {
+        router.replace('/admin/login');
+        return;
+      }
+
       const url = editingId
         ? `http://127.0.0.1:8000/api/vehicles/${editingId}`
         : 'http://127.0.0.1:8000/api/vehicles';
@@ -217,6 +304,7 @@ export default function AdminVehiclesPage() {
       const res = await fetch(url, {
         method,
         headers: {
+          Accept: 'application/json',
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
@@ -231,6 +319,14 @@ export default function AdminVehiclesPage() {
         const validationMessage = errorData?.errors
           ? Object.values(errorData.errors).flat().join('\n')
           : errorData?.message;
+
+        if (res.status === 401) {
+          localStorage.removeItem('admin_token');
+          localStorage.removeItem('admin_user');
+          router.replace('/admin/login');
+          return;
+        }
+
         alert(validationMessage || `Operation failed (HTTP ${res.status}).`);
       }
     } catch {
@@ -315,7 +411,7 @@ export default function AdminVehiclesPage() {
                   target="_blank"
                   className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
                 >
-                  <Eye className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5" />
                   <span>Public Catalog</span>
                 </Link>
               </div>
@@ -529,16 +625,16 @@ export default function AdminVehiclesPage() {
         </div>
       </main>
 
-      {/* 3. Add / Edit Vehicle Modal */}
+      {/* 3. Add / Edit Vehicle Modal with Drag-and-Drop / File Uploaders */}
       {showModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-3xl p-7 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+          <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-3xl p-7 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between pb-4 border-b border-[#181920] mb-5">
               <div>
                 <h3 className="font-playfair text-lg font-bold text-white">
-                  {editingId ? 'Edit Vehicle Details & Pricing' : 'Add New Inventory Vehicle'}
+                  {editingId ? 'Edit Vehicle Details & Photos' : 'Add New Inventory Vehicle'}
                 </h3>
-                <p className="text-[11px] text-slate-500">Provide direct specs and tags for catalog display</p>
+                <p className="text-[11px] text-slate-500">Provide direct specs and upload real vehicle images</p>
               </div>
               <button
                 onClick={() => setShowModal(false)}
@@ -548,8 +644,117 @@ export default function AdminVehiclesPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               
+              {/* PRIMARY IMAGE UPLOADER */}
+              <div className="p-4 bg-[#12131a] rounded-2xl border border-white/5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <label className="block text-slate-300 font-bold uppercase tracking-wider text-[11px]">
+                    Primary Cover Photo *
+                  </label>
+                  {uploadingPrimary && (
+                    <span className="text-[11px] text-red-500 animate-pulse font-medium">Uploading cover photo...</span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {/* Thumbnail Preview */}
+                  <div className="w-28 h-20 bg-[#1b1d26] rounded-xl overflow-hidden border border-white/10 flex items-center justify-center flex-shrink-0">
+                    {formData.primary_image_url ? (
+                      <img
+                        src={formData.primary_image_url}
+                        alt="Primary Cover"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <ImageIcon className="w-6 h-6 text-slate-600" />
+                    )}
+                  </div>
+
+                  {/* Upload Picker & URL Input */}
+                  <div className="flex-1 space-y-2">
+                    <input
+                      type="file"
+                      ref={primaryFileInputRef}
+                      accept="image/png, image/jpeg, image/webp"
+                      onChange={handlePrimaryFileChange}
+                      className="hidden"
+                    />
+
+                    <button
+                      type="button"
+                      disabled={uploadingPrimary}
+                      onClick={() => primaryFileInputRef.current?.click()}
+                      className="px-4 py-2 bg-white/10 hover:bg-white/15 text-white rounded-xl text-xs font-semibold flex items-center gap-2 transition disabled:opacity-50"
+                    >
+                      <UploadCloud className="w-4 h-4 text-red-500" />
+                      <span>{formData.primary_image_url ? 'Replace Cover Photo' : 'Upload Cover Photo'}</span>
+                    </button>
+
+                    <input
+                      type="text"
+                      placeholder="Or paste direct image URL (https://...)"
+                      value={formData.primary_image_url}
+                      onChange={(e) => setFormData({ ...formData, primary_image_url: e.target.value })}
+                      className="w-full bg-[#181a24] border border-slate-800 rounded-xl px-3 py-1.5 text-[11px] text-white focus:outline-none focus:border-red-600"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* MULTI-ANGLE GALLERY UPLOADER */}
+              <div className="p-4 bg-[#12131a] rounded-2xl border border-white/5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <label className="block text-slate-300 font-bold uppercase tracking-wider text-[11px]">
+                      Multi-Angle Gallery Photos
+                    </label>
+                    <span className="text-[10px] text-slate-500">Interior, dashboard, engine bay, rear angle</span>
+                  </div>
+
+                  <input
+                    type="file"
+                    multiple
+                    ref={galleryFileInputRef}
+                    accept="image/png, image/jpeg, image/webp"
+                    onChange={handleGalleryFileChange}
+                    className="hidden"
+                  />
+
+                  <button
+                    type="button"
+                    disabled={uploadingGallery}
+                    onClick={() => galleryFileInputRef.current?.click()}
+                    className="px-3 py-1.5 bg-red-600/10 hover:bg-red-600/20 text-red-400 border border-red-500/30 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50"
+                  >
+                    <PlusCircle className="w-3.5 h-3.5" />
+                    <span>{uploadingGallery ? 'Uploading...' : 'Add Gallery Photos'}</span>
+                  </button>
+                </div>
+
+                {/* Gallery Previews Grid */}
+                {formData.gallery_images.length > 0 ? (
+                  <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 pt-1">
+                    {formData.gallery_images.map((imgUrl, idx) => (
+                      <div key={idx} className="relative group w-full h-16 rounded-xl overflow-hidden border border-white/10 bg-[#1b1d26]">
+                        <img src={imgUrl} alt={`Angle ${idx + 1}`} className="w-full h-full object-cover" />
+                        <button
+                          type="button"
+                          onClick={() => removeGalleryImage(idx)}
+                          className="absolute top-1 right-1 p-1 bg-black/70 hover:bg-red-600 text-white rounded-md opacity-0 group-hover:opacity-100 transition"
+                          title="Remove photo"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-[11px] text-slate-600 italic">No additional gallery photos added yet.</p>
+                )}
+              </div>
+
+              {/* BASIC DETAILS */}
               <div>
                 <label className="block text-slate-400 uppercase tracking-wider font-semibold mb-1">Listing Title</label>
                 <input
@@ -667,19 +872,7 @@ export default function AdminVehiclesPage() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-slate-400 uppercase tracking-wider font-semibold mb-1">Primary Image URL</label>
-                <input
-                  type="url"
-                  required
-                  placeholder="https://..."
-                  value={formData.primary_image_url}
-                  onChange={(e) => setFormData({ ...formData, primary_image_url: e.target.value })}
-                  className="w-full bg-[#14151c] border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-red-600 transition"
-                />
-              </div>
-
-              {/* Feature Tags Adder */}
+              {/* FEATURES TAGS */}
               <div>
                 <label className="block text-slate-400 uppercase tracking-wider font-semibold mb-1">
                   Features &amp; Installed Options
@@ -740,7 +933,8 @@ export default function AdminVehiclesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold transition shadow-lg shadow-red-600/20"
+                  disabled={uploadingPrimary || uploadingGallery}
+                  className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold transition shadow-lg shadow-red-600/20 disabled:opacity-50"
                 >
                   {editingId ? 'Save Changes' : 'Publish Listing'}
                 </button>

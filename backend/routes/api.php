@@ -4,6 +4,8 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\InquiryController;
 use App\Http\Controllers\Api\VehicleController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\MediaController;
+
 
 Route::get('/vehicles', [VehicleController::class, 'index']);
 Route::get('/vehicles/{id}', [VehicleController::class, 'show']);
@@ -20,3 +22,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/vehicles/{id}', [VehicleController::class, 'destroy']);
     Route::post('/logout', [AuthController::class, 'logout']);
 });
+
+
+Route::post('/upload', [MediaController::class, 'upload']);

@@ -76,22 +76,22 @@ class VehicleController extends Controller
         abort_unless($request->user()?->role === 'admin', 403);
 
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'brand' => ['required', 'string', 'max:100'],
-            'model' => ['required', 'string', 'max:100'],
-            'manufacture_year' => ['required', 'integer', 'min:1900', 'max:'.(now()->year + 1)],
-            'price' => ['required', 'numeric', 'min:0'],
-            'mileage' => ['required', 'integer', 'min:0'],
-            'fuel_type' => ['required', 'string', 'max:50'],
-            'transmission' => ['required', 'string', 'max:50'],
-            'engine_capacity_cc' => ['nullable', 'integer', 'min:0'],
-            'body_type' => ['nullable', 'string', 'max:100'],
-            'location' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'features' => ['nullable', 'array'],
-            'features.*' => ['string', 'max:100'],
-            'primary_image_url' => ['required', 'url', 'max:2048'],
-            'status' => ['required', 'in:Available,Reserved,Sold'],
+            'title' => 'required|string|max:255',
+            'brand' => 'required|string|max:100',
+            'model' => 'required|string|max:100',
+            'manufacture_year' => 'required|integer',
+            'price' => 'required|numeric',
+            'mileage' => 'required|integer',
+            'fuel_type' => 'required|string',
+            'transmission' => 'required|string',
+            'engine_capacity_cc' => 'nullable|integer',
+            'body_type' => 'nullable|string',
+            'location' => 'required|string',
+            'primary_image_url' => 'required|string',
+            'gallery_images' => 'nullable|array',
+            'features' => 'nullable|array',
+            'description' => 'nullable|string',
+            'status' => 'nullable|string',
         ]);
 
         $vehicle = Vehicle::create($validated);
@@ -129,9 +129,10 @@ class VehicleController extends Controller
             'engine_capacity_cc' => 'nullable|integer',
             'body_type' => 'nullable|string',
             'location' => 'sometimes|string',
-            'description' => 'nullable|string',
+            'primary_image_url' => 'sometimes|string',
+            'gallery_images' => 'nullable|array',
             'features' => 'nullable|array',
-            'primary_image_url' => 'sometimes|url',
+            'description' => 'nullable|string',
             'status' => 'sometimes|in:Available,Reserved,Sold',
         ]);
 
