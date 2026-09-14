@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\VehicleController;
 use App\Http\Controllers\Api\InquiryController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\AiAssistantController;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,3 +44,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/inquiries', [InquiryController::class, 'index']); // Only admins should list all customer leads
     Route::patch('/inquiries/{id}/status', [InquiryController::class, 'updateStatus']);
 });
+
+Route::post('/ai/chat', [AiAssistantController::class, 'chat']);

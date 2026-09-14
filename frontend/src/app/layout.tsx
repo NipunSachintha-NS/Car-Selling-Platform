@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Poppins, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import ConditionalNavbar from '@/components/ConditionalNavbar';
+import AiAssistantDrawer from '@/components/AiAssistantDrawer';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -31,7 +32,10 @@ export default function RootLayout({
     <html lang="en" className={`${poppins.variable} ${playfair.variable}`}>
       <body className="font-poppins min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
         <ConditionalNavbar />
-        <div className="flex-1">{children}</div>
+        <div className="flex-1">
+          {children}
+          <AiAssistantDrawer />
+        </div>
       </body>
     </html>
   );
