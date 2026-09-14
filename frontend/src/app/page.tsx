@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ServicesCarousel from '@/components/ServicesCarousel';
+import { apiUrl } from '@/lib/api';
 import { 
   Fuel, 
   Gauge, 
@@ -10,10 +11,6 @@ import {
   Award, 
   Headphones, 
   Star, 
-  CarFront, 
-  FileCheck2, 
-  BadgePercent, 
-  Wrench,
   Quote
 } from 'lucide-react';
 
@@ -80,10 +77,11 @@ interface Vehicle {
 async function getVehicles(searchParams?: { [key: string]: string | undefined }): Promise<Vehicle[]> {
   try {
     const query = new URLSearchParams(
-      Object.entries(searchParams || {}).filter(([_, v]) => Boolean(v)) as [string, string][]
+      Object.entries(searchParams || {}).filter(([, v]) => Boolean(v)) as [string, string][]
     ).toString();
 
-    const res = await fetch(`http://127.0.0.1:8000/api/vehicles?${query}`, {
+    const endpoint = apiUrl(`/api/vehicles${query ? `?${query}` : ''}`);
+    const res = await fetch(endpoint, {
       cache: 'no-store',
     });
 
@@ -104,29 +102,6 @@ export default async function HomePage({
   const params = await searchParams;
   const rawVehicles = await getVehicles(params);
   const vehicles = Array.isArray(rawVehicles) ? rawVehicles : [];
-
-  const services = [
-    {
-      icon: CarFront,
-      title: 'Verified Direct Sales',
-      desc: 'Connect directly with verified vehicle owners. Transparent pricing with zero hidden intermediary broker markups.',
-    },
-    {
-      icon: FileCheck2,
-      title: 'Multi-Point Inspection',
-      desc: 'Detailed structural, mechanical, and hybrid battery health reports verified by licensed third-party automobile engineers.',
-    },
-    {
-      icon: BadgePercent,
-      title: 'Leasing & Financing Support',
-      desc: 'Expedited loan approvals with major local banking partners at competitive interest rates and flexible tenures.',
-    },
-    {
-      icon: Wrench,
-      title: 'Registration & Transfer',
-      desc: 'End-to-end documentation processing including RMV ownership transfer, revenue license clearance, and insurance setup.',
-    },
-  ];
 
   const testimonials = [
     {

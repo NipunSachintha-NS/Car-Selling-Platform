@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Send, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { apiFetch } from '@/lib/api';
 
 export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: number; vehicleTitle: string }) {
   const [formData, setFormData] = useState({
@@ -18,9 +19,8 @@ export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: nu
     setSubmitting(true);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/inquiries', {
+      const res = await apiFetch('/api/inquiries', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           vehicle_id: vehicleId,
           customer_name: formData.customer_name,

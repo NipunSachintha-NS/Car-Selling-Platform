@@ -19,7 +19,7 @@ import {
   FileText,
   LogOut
 } from 'lucide-react';
-import { authFetch } from '@/lib/api';
+import { apiFetch, authFetch } from '@/lib/api';
 
 interface Inquiry {
   id: number;
@@ -57,7 +57,7 @@ export default function AdminInquiriesPage() {
   const fetchInquiries = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await authFetch('http://127.0.0.1:8000/api/inquiries', { cache: 'no-store' });
+      const res = await authFetch('/api/inquiries', { cache: 'no-store' });
       if (res.ok) {
         const json = await res.json();
         setInquiries(json.data || []);
@@ -97,10 +97,9 @@ export default function AdminInquiriesPage() {
     const token = localStorage.getItem('admin_token');
     if (token) {
       try {
-        await fetch('http://127.0.0.1:8000/api/logout', {
+        await apiFetch('/api/logout', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`,
           },
         });
@@ -116,7 +115,7 @@ export default function AdminInquiriesPage() {
 
   const handleStatusChange = async (id: number, newStatus: string) => {
     try {
-      const res = await authFetch(`http://127.0.0.1:8000/api/inquiries/${id}/status`, {
+      const res = await authFetch(`/api/inquiries/${id}/status`, {
         method: 'PATCH',
         body: JSON.stringify({ status: newStatus }),
       });

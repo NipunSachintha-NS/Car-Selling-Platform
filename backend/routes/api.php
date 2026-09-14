@@ -46,3 +46,4 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 Route::post('/ai/chat', [AiAssistantController::class, 'chat']);
+

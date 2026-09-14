@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Gauge, Fuel, Calendar, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import InventoryFilters from '@/components/InventoryFilters';
+import { apiUrl } from '@/lib/api';
 
 interface Vehicle {
   id: number;
@@ -26,8 +27,7 @@ async function getInventory(searchParams?: { [key: string]: string | string[] | 
       if (normalizedValue?.trim()) query.set(key, normalizedValue.trim());
     }
 
-    const apiUrl = process.env.API_URL ?? 'http://127.0.0.1:8000';
-    const endpoint = `${apiUrl}/api/vehicles${query.size ? `?${query}` : ''}`;
+    const endpoint = apiUrl(`/api/vehicles${query.size ? `?${query}` : ''}`);
 
     const res = await fetch(endpoint, {
       cache: 'no-store',

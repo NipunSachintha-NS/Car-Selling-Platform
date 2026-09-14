@@ -18,7 +18,7 @@ import {
   LogOut,
   MessageSquare
 } from 'lucide-react';
-import { authFetch } from '@/lib/api';
+import { apiFetch, authFetch } from '@/lib/api';
 
 interface Vehicle {
   id: number;
@@ -54,11 +54,11 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
 
   const fetchData = useCallback(async () => {
-    setLoading(true);
+      setLoading(true);
     try {
       const [vehRes, inqRes] = await Promise.all([
-        fetch('http://127.0.0.1:8000/api/vehicles', { cache: 'no-store' }),
-        authFetch('http://127.0.0.1:8000/api/inquiries', { cache: 'no-store' }),
+        apiFetch('/api/vehicles', { cache: 'no-store' }),
+        authFetch('/api/inquiries', { cache: 'no-store' }),
       ]);
 
       if (vehRes.ok) {
@@ -104,10 +104,9 @@ export default function AdminDashboardPage() {
     const token = localStorage.getItem('admin_token');
     if (token) {
       try {
-        await fetch('http://127.0.0.1:8000/api/logout', {
+        await apiFetch('/api/logout', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`,
           },
         });

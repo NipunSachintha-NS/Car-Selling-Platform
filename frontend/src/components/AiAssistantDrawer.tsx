@@ -2,14 +2,12 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { apiFetch } from '@/lib/api';
 import { 
   Bot, 
   X, 
   Send, 
   Sparkles, 
-  ExternalLink, 
-  Phone, 
-  ArrowRight,
   RefreshCw
 } from 'lucide-react';
 
@@ -45,17 +43,23 @@ export default function AiAssistantDrawer() {
   ]);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const messageIdRef = useRef(1);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
+
+  const nextMessageId = () => {
+    messageIdRef.current += 1;
+    return `message-${messageIdRef.current}`;
+  };
 
   const handleSendMessage = async (textToSend?: string) => {
     const query = (textToSend || input).trim();
     if (!query || loading) return;
 
     const userMsg: Message = {
-      id: Date.now().toString(),
+      id: nextMessageId(),
       sender: 'user',
       text: query,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -66,16 +70,15 @@ export default function AiAssistantDrawer() {
     setLoading(true);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/ai/chat', {
+      const res = await apiFetch('/api/ai/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: query }),
       });
 
       if (res.ok) {
         const json = await res.json();
         const botMsg: Message = {
-          id: (Date.now() + 1).toString(),
+          id: nextMessageId(),
           sender: 'bot',
           text: json.reply,
           vehicles: json.vehicles || [],
@@ -83,15 +86,18 @@ export default function AiAssistantDrawer() {
         };
         setMessages((prev) => [...prev, botMsg]);
       } else {
-        throw new Error('Chat failed');
+        throw new Error(`Assistant API request failed with HTTP ${res.status}.`);
       }
     } catch {
       setMessages((prev) => [
         ...prev,
         {
-          id: (Date.now() + 1).toString(),
+          id: nextMessageId(),
           sender: 'bot',
-          text: 'Sorry, I had trouble connecting to the showroom database. Please try again shortly.',
+          text:
+            process.env.NODE_ENV === 'development'
+              ? 'Assistant API request failed. Check NEXT_PUBLIC_API_URL and confirm the AutoMart Laravel backend is running.'
+              : 'Sorry, the assistant service is unavailable right now. Please try again shortly.',
           timestamp: 'Just now',
         },
       ]);

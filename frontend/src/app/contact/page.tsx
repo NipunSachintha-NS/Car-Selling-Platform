@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { apiFetch } from '@/lib/api';
 import { 
   Phone, 
   Mail, 
@@ -29,9 +30,8 @@ export default function ContactPage() {
     setSubmitting(true);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/inquiries', {
+      const res = await apiFetch('/api/inquiries', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customer_name: formData.customer_name,
           phone_number: formData.phone_number,

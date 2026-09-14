@@ -18,7 +18,7 @@ import {
   ImageIcon,
   LogOut
 } from 'lucide-react';
-import { authFetch } from '@/lib/api';
+import { apiFetch, authFetch } from '@/lib/api';
 
 interface Vehicle {
   id: number;
@@ -79,7 +79,7 @@ export default function AdminVehiclesPage() {
   const fetchVehicles = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/vehicles', { cache: 'no-store' });
+      const res = await apiFetch('/api/vehicles', { cache: 'no-store' });
       if (res.ok) {
         const json = await res.json();
         setVehicles(json.data || []);
@@ -108,7 +108,7 @@ export default function AdminVehiclesPage() {
     const data = new FormData();
     data.append('image', file);
 
-    const res = await authFetch('http://127.0.0.1:8000/api/upload', {
+    const res = await authFetch('/api/upload', {
       method: 'POST',
       body: data,
     });
@@ -168,11 +168,9 @@ export default function AdminVehiclesPage() {
   const handleStatusToggle = async (id: number, newStatus: Vehicle['status']) => {
     try {
       const token = localStorage.getItem('admin_token');
-      const res = await fetch(`http://127.0.0.1:8000/api/vehicles/${id}`, {
+      const res = await apiFetch(`/api/vehicles/${id}`, {
         method: 'PATCH',
         headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ status: newStatus }),
@@ -193,10 +191,9 @@ export default function AdminVehiclesPage() {
 
     try {
       const token = localStorage.getItem('admin_token');
-      const res = await fetch(`http://127.0.0.1:8000/api/vehicles/${id}`, {
+      const res = await apiFetch(`/api/vehicles/${id}`, {
         method: 'DELETE',
         headers: {
-          Accept: 'application/json',
           Authorization: `Bearer ${token}`,
         },
       });
@@ -297,16 +294,12 @@ export default function AdminVehiclesPage() {
         return;
       }
 
-      const url = editingId
-        ? `http://127.0.0.1:8000/api/vehicles/${editingId}`
-        : 'http://127.0.0.1:8000/api/vehicles';
+      const url = editingId ? `/api/vehicles/${editingId}` : '/api/vehicles';
       const method = editingId ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         method,
         headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(payload),

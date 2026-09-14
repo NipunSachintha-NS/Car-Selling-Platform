@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { apiUrl } from '@/lib/api';
 import { 
   ArrowLeft, 
   Gauge, 
@@ -38,7 +39,7 @@ interface VehicleDetail {
 
 async function getVehicle(id: string): Promise<VehicleDetail | null> {
   try {
-    const res = await fetch(`http://127.0.0.1:8000/api/vehicles/${id}`, {
+    const res = await fetch(apiUrl(`/api/vehicles/${id}`), {
       cache: 'no-store',
     });
     if (!res.ok) return null;
