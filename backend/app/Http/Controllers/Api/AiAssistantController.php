@@ -14,53 +14,17 @@ class AiAssistantController extends Controller
             'message' => 'required|string|max:1000',
         ]);
 
-        $userMsg = strtolower($validated['message']);
+        $userMsg = strtolower(trim($validated['message']));
+        $matchedVehicles = collect();
 
-        // 1. Keyword & Spec Detection
-        $query = Vehicle::query()->where('status', 'Available');
-
-        if (str_contains($userMsg, 'toyota')) {
-            $query->where('brand', 'Toyota');
-        } elseif (str_contains($userMsg, 'honda')) {
-            $query->where('brand', 'Honda');
-        } elseif (str_contains($userMsg, 'suzuki')) {
-            $query->where('brand', 'Suzuki');
-        }
-
-        if (str_contains($userMsg, 'hybrid')) {
-            $query->where('fuel_type', 'Hybrid');
-        } elseif (str_contains($userMsg, 'petrol')) {
-            $query->where('fuel_type', 'Petrol');
-        } elseif (str_contains($userMsg, 'electric')) {
-            $query->where('fuel_type', 'Electric');
-        }
-
-        if (str_contains($userMsg, 'suv')) {
-            $query->where('body_type', 'SUV');
-        } elseif (str_contains($userMsg, 'sedan')) {
-            $query->where('body_type', 'Sedan');
-        } elseif (str_contains($userMsg, 'hatchback')) {
-            $query->where('body_type', 'Hatchback');
-        }
-
-        // Budget detection (e.g., "150 lakhs" or "100 lakhs")
-        if (preg_match('/(\d+)\s*(lakhs?|lkr)/i', $userMsg, $matches)) {
-            $maxPrice = (int)$matches[1] * 100000;
-            $query->where('price', '<=', $maxPrice);
-        }
-
-        $matchedVehicles = $query->latest()->take(3)->get();
-
-        // 2. Synthesize Contextual Bot Reply
-        if ($matchedVehicles->isNotEmpty()) {
-            $reply = "I found " . $matchedVehicles->count() . " verified vehicles in our Colombo & regional showrooms matching your criteria:";
-        } elseif (str_contains($userMsg, 'hi') || str_contains($userMsg, 'hello') || str_contains($userMsg, 'help')) {
-            $reply = "Hello! I am AutoMart's AI Showroom Assistant. You can ask me to find vehicles by budget, make, or fuel type (e.g., 'Show me hybrid SUVs under 150 Lakhs').";
-        } elseif (str_contains($userMsg, 'inspection') || str_contains($userMsg, 'warranty')) {
-            $reply = "All AutoMart fleet vehicles undergo our 150-point diagnostic inspection and include clear RMV title verification. Would you like to schedule an inspection booking?";
+        if ($this->isGreeting($userMsg)) {
+            $reply = "Hello! I am AutoMart's AI Showroom Assistant. Ask me about available vehicles, inspections, financing, warranty support, showroom locations, or how to book a viewing.";
+        } elseif ($platformReply = $this->platformReply($userMsg)) {
+            $reply = $platformReply;
+        } elseif ($this->looksLikeVehicleSearch($userMsg)) {
+            [$reply, $matchedVehicles] = $this->searchInventory($userMsg);
         } else {
-            $reply = "I couldn't find an exact match for that combination in stock right now, but here are our newest arrivals currently available for immediate dispatch:";
-            $matchedVehicles = Vehicle::where('status', 'Available')->latest()->take(2)->get();
+            $reply = "I can help with vehicle search, pricing, inspections, financing, warranty guidance, documentation, and showroom support. Try asking something like 'Show me hybrid SUVs under 150 Lakhs' or 'What inspection checks do you provide?'";
         }
 
         return response()->json([
@@ -68,5 +32,167 @@ class AiAssistantController extends Controller
             'reply' => $reply,
             'vehicles' => $matchedVehicles,
         ]);
+    }
+
+    private function isGreeting(string $message): bool
+    {
+        return (bool) preg_match('/^(hi|hello|hey|good morning|good afternoon|good evening)\b/', $message);
+    }
+
+    private function platformReply(string $message): ?string
+    {
+        if (str_contains($message, 'inspection') || str_contains($message, 'condition') || str_contains($message, 'check')) {
+            return "Every listed AutoMart vehicle goes through a multi-point inspection covering body condition, mileage verification, mechanical systems, and hybrid battery health where applicable. You can also request a private viewing or third-party inspection.";
+        }
+
+        if (str_contains($message, 'warranty') || str_contains($message, 'guarantee')) {
+            return "AutoMart offers guidance on available warranty packages and verifies vehicle condition before sale. For a specific unit, open the listing and send an inspection request so the team can explain the warranty options attached to that vehicle.";
+        }
+
+        if (str_contains($message, 'finance') || str_contains($message, 'leasing') || str_contains($message, 'loan')) {
+            return "We can help with leasing and financing support through partner banks. If you share your budget or preferred monthly range, I can show vehicles that fit before the sales team helps with finance options.";
+        }
+
+        if (str_contains($message, 'document') || str_contains($message, 'rmv') || str_contains($message, 'transfer') || str_contains($message, 'registration')) {
+            return "AutoMart assists with RMV documentation, ownership transfer steps, and title verification. If you are interested in a specific vehicle, the team can walk you through the exact transfer documents needed.";
+        }
+
+        if (str_contains($message, 'contact') || str_contains($message, 'phone') || str_contains($message, 'whatsapp')) {
+            return "You can reach AutoMart through the contact page, submit an inquiry from any vehicle page, or use the WhatsApp action in the platform for direct showroom follow-up.";
+        }
+
+        if (str_contains($message, 'where') || str_contains($message, 'address') || str_contains($message, 'showroom location')) {
+            return "The main showroom listed on the platform is at No. 245, Galle Road, Colombo 03, and inventory may also be available from regional locations like Kandy and Gampaha.";
+        }
+
+        if (str_contains($message, 'hour') || str_contains($message, 'open') || str_contains($message, 'close')) {
+            return "The platform lists showroom hours as Monday to Saturday from 8:30 AM to 6:30 PM and Sunday from 9:00 AM to 2:00 PM.";
+        }
+
+        if (str_contains($message, 'sell my') || str_contains($message, 'list my') || str_contains($message, 'sell vehicle')) {
+            return "AutoMart can also help you list or sell a vehicle. Use the contact page to send your vehicle details, budget expectations, and contact number so the team can follow up.";
+        }
+
+        return null;
+    }
+
+    private function looksLikeVehicleSearch(string $message): bool
+    {
+        $keywords = [
+            'vehicle', 'vehicles', 'car', 'cars', 'show me', 'find', 'looking for',
+            'available', 'stock', 'inventory', 'budget', 'under', 'less than',
+            'toyota', 'honda', 'suzuki', 'nissan', 'hybrid', 'petrol', 'diesel',
+            'electric', 'suv', 'sedan', 'hatchback', 'automatic', 'manual',
+            'colombo', 'kandy', 'gampaha', 'showroom',
+        ];
+
+        foreach ($keywords as $keyword) {
+            if (str_contains($message, $keyword)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function searchInventory(string $message): array
+    {
+        $query = Vehicle::query()->where('status', 'Available');
+        $filtersApplied = 0;
+
+        $brands = [
+            'toyota' => 'Toyota',
+            'honda' => 'Honda',
+            'suzuki' => 'Suzuki',
+            'nissan' => 'Nissan',
+        ];
+
+        foreach ($brands as $keyword => $brand) {
+            if (str_contains($message, $keyword)) {
+                $query->where('brand', $brand);
+                $filtersApplied++;
+                break;
+            }
+        }
+
+        $fuelTypes = [
+            'hybrid' => 'Hybrid',
+            'petrol' => 'Petrol',
+            'diesel' => 'Diesel',
+            'electric' => 'Electric',
+        ];
+
+        foreach ($fuelTypes as $keyword => $fuelType) {
+            if (str_contains($message, $keyword)) {
+                $query->where('fuel_type', $fuelType);
+                $filtersApplied++;
+                break;
+            }
+        }
+
+        $bodyTypes = [
+            'suv' => 'SUV',
+            'sedan' => 'Sedan',
+            'hatchback' => 'Hatchback',
+        ];
+
+        foreach ($bodyTypes as $keyword => $bodyType) {
+            if (str_contains($message, $keyword)) {
+                $query->where('body_type', $bodyType);
+                $filtersApplied++;
+                break;
+            }
+        }
+
+        $transmissions = [
+            'automatic' => 'Automatic',
+            'manual' => 'Manual',
+        ];
+
+        foreach ($transmissions as $keyword => $transmission) {
+            if (str_contains($message, $keyword)) {
+                $query->where('transmission', $transmission);
+                $filtersApplied++;
+                break;
+            }
+        }
+
+        $locations = ['colombo', 'kandy', 'gampaha'];
+        foreach ($locations as $location) {
+            if (str_contains($message, $location)) {
+                $query->where('location', 'like', '%' . ucfirst($location) . '%');
+                $filtersApplied++;
+                break;
+            }
+        }
+
+        if (preg_match('/(\d+)\s*(lakhs?|lkr)/i', $message, $matches)) {
+            $maxPrice = (int) $matches[1] * 100000;
+            $query->where('price', '<=', $maxPrice);
+            $filtersApplied++;
+        }
+
+        $matchedVehicles = $query->latest()->take(3)->get();
+
+        if ($matchedVehicles->isNotEmpty()) {
+            return [
+                "I found {$matchedVehicles->count()} verified vehicles matching your request:",
+                $matchedVehicles,
+            ];
+        }
+
+        $fallbackVehicles = Vehicle::where('status', 'Available')->latest()->take(2)->get();
+
+        if ($filtersApplied > 0) {
+            return [
+                "I could not find an exact in-stock match for that combination right now, but here are the newest available vehicles you can inspect:",
+                $fallbackVehicles,
+            ];
+        }
+
+        return [
+            "These are our latest available vehicles in stock right now:",
+            $fallbackVehicles,
+        ];
     }
 }
