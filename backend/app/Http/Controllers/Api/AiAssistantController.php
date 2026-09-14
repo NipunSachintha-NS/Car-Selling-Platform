@@ -41,6 +41,10 @@ class AiAssistantController extends Controller
 
     private function platformReply(string $message): ?string
     {
+        if (str_contains($message, 'book') || str_contains($message, 'booking') || str_contains($message, 'viewing') || str_contains($message, 'test drive')) {
+            return "To book a viewing, open any vehicle page and submit the inspection form, or use the contact page if you want help choosing a vehicle first. You can also continue here by telling me your budget, preferred brand, or fuel type.";
+        }
+
         if (str_contains($message, 'inspection') || str_contains($message, 'condition') || str_contains($message, 'check')) {
             return "Every listed AutoMart vehicle goes through a multi-point inspection covering body condition, mileage verification, mechanical systems, and hybrid battery health where applicable. You can also request a private viewing or third-party inspection.";
         }
@@ -59,6 +63,10 @@ class AiAssistantController extends Controller
 
         if (str_contains($message, 'contact') || str_contains($message, 'phone') || str_contains($message, 'whatsapp')) {
             return "You can reach AutoMart through the contact page, submit an inquiry from any vehicle page, or use the WhatsApp action in the platform for direct showroom follow-up.";
+        }
+
+        if (str_contains($message, 'about') || str_contains($message, 'what can you do') || str_contains($message, 'how can you help')) {
+            return "I can help you search available vehicles, narrow options by budget or fuel type, explain inspections and documentation, and guide you to the right next step like a viewing request, inquiry, or showroom contact.";
         }
 
         if (str_contains($message, 'where') || str_contains($message, 'address') || str_contains($message, 'showroom location')) {
@@ -176,7 +184,7 @@ class AiAssistantController extends Controller
 
         if ($matchedVehicles->isNotEmpty()) {
             return [
-                "I found {$matchedVehicles->count()} verified vehicles matching your request:",
+                "I found {$matchedVehicles->count()} verified vehicles matching your request. Open any result to inspect full details or submit a viewing inquiry:",
                 $matchedVehicles,
             ];
         }
