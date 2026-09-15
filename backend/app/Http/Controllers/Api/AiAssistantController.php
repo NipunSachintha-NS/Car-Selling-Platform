@@ -17,7 +17,9 @@ class AiAssistantController extends Controller
         $userMsg = strtolower(trim($validated['message']));
         $matchedVehicles = collect();
 
-        if ($this->isGreeting($userMsg)) {
+        if ($this->isBlockedCyberPrompt($userMsg)) {
+            $reply = "I cannot help with hacking, bypassing security, credential attacks, malware, or harmful cyber activity. I can help with AutoMart vehicle search, inspections, financing, documentation, showroom details, and booking support.";
+        } elseif ($this->isGreeting($userMsg)) {
             $reply = "Hello! I am AutoMart's AI Showroom Assistant. Ask me about available vehicles, inspections, financing, warranty support, showroom locations, or how to book a viewing.";
         } elseif ($platformReply = $this->platformReply($userMsg)) {
             $reply = $platformReply;
@@ -32,6 +34,26 @@ class AiAssistantController extends Controller
             'reply' => $reply,
             'vehicles' => $matchedVehicles,
         ]);
+    }
+
+    private function isBlockedCyberPrompt(string $message): bool
+    {
+        $blockedKeywords = [
+            'hack', 'hacking', 'exploit', 'payload', 'malware', 'ransomware',
+            'phishing', 'sql injection', 'xss', 'csrf', 'ddos', 'botnet',
+            'keylogger', 'credential stuffing', 'bruteforce', 'brute force',
+            'crack password', 'steal password', 'bypass auth', 'bypass login',
+            'backdoor', 'shell access', 'remote code execution', 'rce',
+            'privilege escalation', 'session hijack', 'token theft',
+        ];
+
+        foreach ($blockedKeywords as $keyword) {
+            if (str_contains($message, $keyword)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function isGreeting(string $message): bool
@@ -90,7 +112,7 @@ class AiAssistantController extends Controller
             'vehicle', 'vehicles', 'car', 'cars', 'show me', 'find', 'looking for',
             'available', 'stock', 'inventory', 'budget', 'under', 'less than', 'around',
             'best', 'cheapest', 'cheap', 'affordable', 'family', 'city car', 'daily use',
-            'toyota', 'honda', 'suzuki', 'nissan', 'hybrid', 'petrol', 'diesel',
+            'toyota', 'honda', 'suzuki', 'nissan', 'mercedes', 'benz', 'bens', 'mercedez', 'bmw', 'hybrid', 'petrol', 'diesel',
             'electric', 'suv', 'sedan', 'hatchback', 'automatic', 'manual',
             'cvt', 'colombo', 'kandy', 'gampaha', 'showroom', 'premio', 'vezel', 'swift',
         ];
@@ -115,6 +137,11 @@ class AiAssistantController extends Controller
             'honda' => 'Honda',
             'suzuki' => 'Suzuki',
             'nissan' => 'Nissan',
+            'mercedes' => 'Mercedes-Benz',
+            'benz' => 'Mercedes-Benz',
+            'bens' => 'Mercedes-Benz',
+            'mercedez' => 'Mercedes-Benz',
+            'bmw' => 'BMW',
         ];
 
         foreach ($brands as $keyword => $brand) {
