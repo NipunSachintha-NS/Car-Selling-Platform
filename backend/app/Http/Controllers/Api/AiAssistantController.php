@@ -222,6 +222,7 @@ class AiAssistantController extends Controller
         $matchedVehicles = $query->take(3)->get();
 
         if ($matchedVehicles->isNotEmpty()) {
+            $recommendedVehicles = $this->decorateRecommendations($matchedVehicles, $message);
             $reply = "I found {$matchedVehicles->count()} verified vehicles matching your request. Open any result to inspect full details or submit a viewing inquiry:";
 
             if ($sortLabel === 'lowest-price') {
@@ -234,22 +235,89 @@ class AiAssistantController extends Controller
 
             return [
                 $reply,
-                $matchedVehicles,
+                $recommendedVehicles,
             ];
         }
 
         $fallbackVehicles = Vehicle::where('status', 'Available')->latest()->take(2)->get();
+        $recommendedFallbackVehicles = $this->decorateRecommendations($fallbackVehicles, $message);
 
         if ($filtersApplied > 0) {
             return [
                 "I could not find an exact in-stock match for that combination right now, but here are the newest available vehicles you can inspect:",
-                $fallbackVehicles,
+                $recommendedFallbackVehicles,
             ];
         }
 
         return [
             "These are our latest available vehicles in stock right now:",
-            $fallbackVehicles,
+            $recommendedFallbackVehicles,
         ];
+    }
+
+    private function decorateRecommendations($vehicles, string $message)
+    {
+        return $vehicles->map(function (Vehicle $vehicle) use ($message) {
+            $payload = $vehicle->toArray();
+            $payload['recommendation_reason'] = $this->buildRecommendationReason($vehicle, $message);
+
+            return $payload;
+        })->values();
+    }
+
+    private function buildRecommendationReason(Vehicle $vehicle, string $message): string
+    {
+        $reasons = [];
+
+        if (preg_match('/(\d+)\s*(lakhs?|lkr)/i', $message, $matches)) {
+            $budget = (int) $matches[1] * 100000;
+
+            if ($vehicle->price <= $budget) {
+                $reasons[] = 'fits your stated budget';
+            } elseif (str_contains($message, 'around') && abs($vehicle->price - $budget) <= 1000000) {
+                $reasons[] = 'sits close to your target budget';
+            }
+        }
+
+        if (str_contains($message, 'family') && in_array($vehicle->body_type, ['SUV', 'Sedan'], true)) {
+            $reasons[] = "works well as a family {$vehicle->body_type}";
+        }
+
+        if ((str_contains($message, 'city car') || str_contains($message, 'daily use')) && in_array($vehicle->body_type, ['Hatchback', 'Sedan'], true)) {
+            $reasons[] = "fits city-friendly daily use";
+        }
+
+        if (str_contains($message, 'hybrid') && $vehicle->fuel_type === 'Hybrid') {
+            $reasons[] = 'matches your hybrid preference';
+        }
+
+        if (str_contains($message, 'automatic') && $vehicle->transmission === 'Automatic') {
+            $reasons[] = 'includes automatic transmission';
+        }
+
+        if (str_contains($message, 'manual') && $vehicle->transmission === 'Manual') {
+            $reasons[] = 'includes manual transmission';
+        }
+
+        foreach (['colombo', 'kandy', 'gampaha'] as $location) {
+            if (str_contains($message, $location) && str_contains(strtolower($vehicle->location), $location)) {
+                $reasons[] = "available in {$vehicle->location}";
+                break;
+            }
+        }
+
+        if (str_contains($message, 'best')) {
+            $reasons[] = "{$vehicle->manufacture_year} model with {$vehicle->mileage} km";
+        }
+
+        if (str_contains($message, 'cheap') || str_contains($message, 'cheapest') || str_contains($message, 'affordable')) {
+            $reasons[] = 'one of the lower-priced options in stock';
+        }
+
+        if (empty($reasons)) {
+            $reasons[] = "{$vehicle->fuel_type} {$vehicle->body_type} available from {$vehicle->location}";
+        }
+
+        return ucfirst(implode(', ', array_slice($reasons, 0, 2))) . '.';
     }
 }

@@ -19,6 +19,7 @@ interface MatchedVehicle {
   fuel_type: string;
   transmission: string;
   primary_image_url: string;
+  recommendation_reason?: string;
 }
 
 interface Message {
@@ -198,6 +199,11 @@ export default function AiAssistantDrawer() {
                             <span className="font-semibold text-white block truncate group-hover:text-red-400 transition">
                               {car.title}
                             </span>
+                            {car.recommendation_reason && (
+                              <p className="mt-1 text-[10px] text-slate-500 line-clamp-2">
+                                {car.recommendation_reason}
+                              </p>
+                            )}
                             <div className="flex items-center justify-between mt-0.5">
                               <span className="text-[10px] text-slate-400">
                                 {car.fuel_type} &bull; {car.transmission}
