@@ -88,10 +88,11 @@ class AiAssistantController extends Controller
     {
         $keywords = [
             'vehicle', 'vehicles', 'car', 'cars', 'show me', 'find', 'looking for',
-            'available', 'stock', 'inventory', 'budget', 'under', 'less than',
+            'available', 'stock', 'inventory', 'budget', 'under', 'less than', 'around',
+            'best', 'cheapest', 'cheap', 'affordable', 'family', 'city car', 'daily use',
             'toyota', 'honda', 'suzuki', 'nissan', 'hybrid', 'petrol', 'diesel',
             'electric', 'suv', 'sedan', 'hatchback', 'automatic', 'manual',
-            'colombo', 'kandy', 'gampaha', 'showroom',
+            'cvt', 'colombo', 'kandy', 'gampaha', 'showroom', 'premio', 'vezel', 'swift',
         ];
 
         foreach ($keywords as $keyword) {
@@ -107,6 +108,7 @@ class AiAssistantController extends Controller
     {
         $query = Vehicle::query()->where('status', 'Available');
         $filtersApplied = 0;
+        $sortLabel = null;
 
         $brands = [
             'toyota' => 'Toyota',
@@ -118,6 +120,15 @@ class AiAssistantController extends Controller
         foreach ($brands as $keyword => $brand) {
             if (str_contains($message, $keyword)) {
                 $query->where('brand', $brand);
+                $filtersApplied++;
+                break;
+            }
+        }
+
+        $models = ['premio', 'vezel', 'swift'];
+        foreach ($models as $model) {
+            if (str_contains($message, $model)) {
+                $query->where('model', 'like', '%' . ucfirst($model) . '%');
                 $filtersApplied++;
                 break;
             }
@@ -152,9 +163,20 @@ class AiAssistantController extends Controller
             }
         }
 
+        if (str_contains($message, 'family')) {
+            $query->whereIn('body_type', ['SUV', 'Sedan']);
+            $filtersApplied++;
+        }
+
+        if (str_contains($message, 'city car') || str_contains($message, 'daily use')) {
+            $query->whereIn('body_type', ['Hatchback', 'Sedan']);
+            $filtersApplied++;
+        }
+
         $transmissions = [
             'automatic' => 'Automatic',
             'manual' => 'Manual',
+            'cvt' => 'CVT',
         ];
 
         foreach ($transmissions as $keyword => $transmission) {
@@ -174,17 +196,44 @@ class AiAssistantController extends Controller
             }
         }
 
-        if (preg_match('/(\d+)\s*(lakhs?|lkr)/i', $message, $matches)) {
+        if (preg_match('/(?:under|below|less than|max(?:imum)?|budget(?: is)?|around)?\s*(\d+)\s*(lakhs?|lkr)/i', $message, $matches)) {
             $maxPrice = (int) $matches[1] * 100000;
-            $query->where('price', '<=', $maxPrice);
+            if (str_contains($message, 'around')) {
+                $query->whereBetween('price', [
+                    max(0, $maxPrice - 1000000),
+                    $maxPrice + 1000000,
+                ]);
+            } else {
+                $query->where('price', '<=', $maxPrice);
+            }
             $filtersApplied++;
         }
 
-        $matchedVehicles = $query->latest()->take(3)->get();
+        if (str_contains($message, 'cheap') || str_contains($message, 'cheapest') || str_contains($message, 'affordable')) {
+            $query->orderBy('price');
+            $sortLabel = 'lowest-price';
+        } elseif (str_contains($message, 'best')) {
+            $query->orderByDesc('manufacture_year')->orderBy('mileage');
+            $sortLabel = 'best-match';
+        } else {
+            $query->latest();
+        }
+
+        $matchedVehicles = $query->take(3)->get();
 
         if ($matchedVehicles->isNotEmpty()) {
+            $reply = "I found {$matchedVehicles->count()} verified vehicles matching your request. Open any result to inspect full details or submit a viewing inquiry:";
+
+            if ($sortLabel === 'lowest-price') {
+                $reply = "I found {$matchedVehicles->count()} of the most affordable verified vehicles matching your request. Open any result to inspect full details or submit a viewing inquiry:";
+            } elseif ($sortLabel === 'best-match' && str_contains($message, 'hybrid')) {
+                $reply = "I found {$matchedVehicles->count()} of our strongest hybrid matches based on model year and mileage. Open any result to inspect full details or submit a viewing inquiry:";
+            } elseif ($sortLabel === 'best-match') {
+                $reply = "I found {$matchedVehicles->count()} of our strongest matches based on model year and mileage. Open any result to inspect full details or submit a viewing inquiry:";
+            }
+
             return [
-                "I found {$matchedVehicles->count()} verified vehicles matching your request. Open any result to inspect full details or submit a viewing inquiry:",
+                $reply,
                 $matchedVehicles,
             ];
         }
