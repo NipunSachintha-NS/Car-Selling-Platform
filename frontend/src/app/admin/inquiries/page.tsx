@@ -13,10 +13,7 @@ import {
   Phone, 
   Mail, 
   ExternalLink, 
-  Eye, 
   Search,
-  ShieldCheck,
-  FileText,
   LogOut
 } from 'lucide-react';
 import { apiFetch, authFetch } from '@/lib/api';
@@ -220,48 +217,6 @@ export default function AdminInquiriesPage() {
                       {countNew}
                     </span>
                   )}
-                </Link>
-
-                <Link 
-                  href="/services" 
-                  target="_blank"
-                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Inspections &amp; RMV</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Public Links */}
-            <div>
-              <span className="text-[10px] uppercase font-bold text-slate-600 px-2 tracking-wider block mb-1">
-                Quick Shortcuts
-              </span>
-              <div className="space-y-0.5">
-                <Link 
-                  href="/" 
-                  target="_blank"
-                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Live Marketplace</span>
-                </Link>
-                <Link 
-                  href="/inventory" 
-                  target="_blank"
-                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
-                >
-                  <Car className="w-3.5 h-3.5" />
-                  <span>Public Catalog</span>
-                </Link>
-                <Link 
-                  href="/contact" 
-                  target="_blank"
-                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Lead Entry Form</span>
                 </Link>
               </div>
             </div>

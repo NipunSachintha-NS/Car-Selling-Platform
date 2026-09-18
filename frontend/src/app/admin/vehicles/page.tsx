@@ -394,22 +394,6 @@ export default function AdminVehiclesPage() {
                 </Link>
               </div>
             </div>
-
-            <div>
-              <span className="text-[10px] uppercase font-bold text-slate-600 px-2 tracking-wider block mb-1">
-                Shortcuts
-              </span>
-              <div className="space-y-0.5">
-                <Link 
-                  href="/inventory" 
-                  target="_blank"
-                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Public Catalog</span>
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
 
