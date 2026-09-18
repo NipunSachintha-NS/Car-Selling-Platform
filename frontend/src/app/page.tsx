@@ -5,11 +5,6 @@ import {
   Fuel, 
   Gauge, 
   Calendar, 
-  ShieldCheck, 
-  Sparkles, 
-  ArrowUpRight, 
-  Award, 
-  Headphones, 
   Star, 
   Quote
 } from 'lucide-react';
@@ -131,30 +126,25 @@ export default async function HomePage({
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-poppins">
       
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-[#0b0c10] text-white py-20 lg:py-28 border-b border-slate-900">
+      <section className="relative flex min-h-[calc(100svh-5rem-1px)] items-center overflow-hidden bg-[#0b0c10] text-white py-16 lg:py-20 border-b border-slate-900">
         {/* 1. Transparent Background Image */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 z-0"
           style={{
-            backgroundImage: `url('/hero-cars4.jpeg')`,
+            backgroundImage: `url('/hero-cars3.jpeg')`,
           }}
         />
 
         {/* 2. Gradient Overlay for soft fade and contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0b0c10] via-[#0b0c10]/80 to-transparent z-[1]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c10] via-transparent to-[#0b0c10]/60 z-[1]" />
+        <div className="absolute inset-0  z-[1]" />
+        <div className="absolute inset-0 z-[1]" />
 
         {/* 3. Subtle Dot Pattern */}
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ef4444_1px,transparent_1px)] [background-size:16px_16px] z-[2]" />
         
         {/* 4. Section Content */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold tracking-wide">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Verified Direct Vehicle Inventory</span>
-            </div>
-
             <h1 className="font-playfair text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
               Find, inspect, and acquire your ideal vehicle<span className="text-red-600">.</span>
             </h1>
@@ -274,8 +264,7 @@ export default async function HomePage({
                     href={`/vehicles/${car.id}`}
                     className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-red-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-sm"
                   >
-                    <span>Inspect</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <span>View</span>
                   </Link>
                 </div>
               </div>
@@ -338,50 +327,6 @@ export default async function HomePage({
           </div>
         </div>
       </section>
-
-      {/* 5. Trust & Assurance Strip */}
-      <section className="bg-[#0b0c10] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                <ShieldCheck className="w-6 h-6 text-red-400" />
-              </div>
-              <div>
-                <h4 className="font-playfair font-bold text-base text-white">Physical Inspection Guarantee</h4>
-                <p className="text-xs text-slate-400 mt-1 font-normal leading-relaxed">
-                  Every listed car is verified for clear chassis and mechanical integrity.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                <Award className="w-6 h-6 text-red-400" />
-              </div>
-              <div>
-                <h4 className="font-playfair font-bold text-base text-white">Clear Documentation</h4>
-                <p className="text-xs text-slate-400 mt-1 font-normal leading-relaxed">
-                  Ownership titles, VIC history, and revenue licenses verified beforehand.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                <Headphones className="w-6 h-6 text-red-400" />
-              </div>
-              <div>
-                <h4 className="font-playfair font-bold text-base text-white">Dedicated Sales Desk</h4>
-                <p className="text-xs text-slate-400 mt-1 font-normal leading-relaxed">
-                  Fast inquiries handling with direct seller contacts and WhatsApp handoffs.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </div>
   );
 }

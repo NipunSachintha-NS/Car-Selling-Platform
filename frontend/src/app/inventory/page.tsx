@@ -135,7 +135,7 @@ export default async function InventoryPage({
                           </span>
                         </div>
 
-                        <h2 className="font-playfair text-base font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-red-600 transition-colors">
+                        <h2 className="font-poppins text-base font-normal text-slate-900 leading-snug line-clamp-1 group-hover:text-red-600 transition-colors">
                           {car.title}
                         </h2>
 
@@ -162,7 +162,7 @@ export default async function InventoryPage({
                         <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block leading-tight">
                           Price
                         </span>
-                        <span className="font-playfair text-lg font-black text-slate-900">
+                        <span className="font-poppins text-lg font-normal text-slate-900">
                           LKR {(car.price / 100000).toFixed(2)} Lakhs
                         </span>
                       </div>
