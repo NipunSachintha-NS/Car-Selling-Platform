@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
 import { 
   Bot, 
@@ -31,6 +32,16 @@ interface Message {
 }
 
 export default function AiAssistantDrawer() {
+  const pathname = usePathname();
+
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return null;
+  }
+
+  return <AssistantDrawerContent />;
+}
+
+function AssistantDrawerContent() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
