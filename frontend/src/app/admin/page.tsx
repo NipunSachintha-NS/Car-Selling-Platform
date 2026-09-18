@@ -34,6 +34,7 @@ interface Inquiry {
   id: number;
   customer_name: string;
   phone_number: string;
+  message: string;
   status: string;
   created_at: string;
   vehicle_id: number | null;
@@ -52,14 +53,19 @@ export default function AdminDashboardPage() {
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [currentUser, setCurrentUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
-  const fetchData = useCallback(async () => {
-      setLoading(true);
+  const fetchData = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
       const [vehRes, inqRes] = await Promise.all([
         apiFetch('/api/vehicles', { cache: 'no-store' }),
         authFetch('/api/inquiries', { cache: 'no-store' }),
       ]);
+
+      if (!vehRes.ok || !inqRes.ok) {
+        throw new Error('Unable to load admin data.');
+      }
 
       if (vehRes.ok) {
         const json = await vehRes.json();
@@ -69,8 +75,9 @@ export default function AdminDashboardPage() {
         const json = await inqRes.json();
         setInquiries(json.data || []);
       }
-    } catch (err) {
-      console.error('Failed to load dashboard metrics:', err);
+      setLoadError('');
+    } catch {
+      setLoadError('Could not load dashboard data. Check the backend connection and try Sync Data.');
     } finally {
       setLoading(false);
     }
@@ -99,6 +106,20 @@ export default function AdminDashboardPage() {
 
     return () => window.clearTimeout(sessionUpdate);
   }, [fetchData, router]);
+
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === 'visible' && localStorage.getItem('admin_token')) {
+        void fetchData(true);
+      }
+    };
+    const interval = window.setInterval(refresh, 15000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [fetchData]);
 
   const handleLogout = async () => {
     const token = localStorage.getItem('admin_token');
@@ -303,6 +324,30 @@ export default function AdminDashboardPage() {
 
         {/* Content Container */}
         <div className="p-8 space-y-6 max-w-[1550px]">
+          {loadError && <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-300">{loadError}</p>}
+
+          <section className="rounded-xl border border-[#1b1d26] bg-[#0e0f14] p-5">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <h2 className="text-lg font-bold text-white">Recent Inquiries</h2>
+              <Link href="/admin/inquiries" className="text-red-400 hover:text-red-300">View all inquiries</Link>
+            </div>
+            {inquiries.length === 0 ? (
+              <p className="text-slate-400">{loading ? 'Loading inquiries…' : loadError ? 'Inquiries are unavailable.' : 'No inquiries yet. Contact form submissions will appear here.'}</p>
+            ) : (
+              <div className="divide-y divide-white/5">
+                {inquiries.slice(0, 5).map((inquiry) => (
+                  <div key={inquiry.id} className="py-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-semibold text-white">{inquiry.customer_name}</span>
+                      <span className="text-amber-300">{inquiry.status}</span>
+                    </div>
+                    <p className="mt-1 text-slate-400">{inquiry.phone_number} · {inquiry.vehicle_id ? 'Vehicle inquiry' : 'Contact inquiry'}</p>
+                    <p className="mt-2 line-clamp-2 text-slate-300">{inquiry.message}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
           
           {/* Top 4 KPI Metric Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

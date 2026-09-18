@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Car, Menu, X, PhoneCall } from 'lucide-react';
+import { Car, Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -66,7 +66,7 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Right Navigation Links + Call-To-Action */}
+          {/* Right Navigation Links */}
           <nav className="hidden md:flex items-center justify-end space-x-8 flex-1">
             {rightLinks.map((link) => {
               const active = isLinkActive(link.href);
@@ -85,13 +85,6 @@ export default function Navbar() {
               );
             })}
 
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all"
-            >
-              <PhoneCall className="w-3.5 h-3.5 text-blue-400" />
-              <span>Inquire Now</span>
-            </Link>
           </nav>
 
           {/* Mobile Hamburger Button */}
@@ -124,16 +117,6 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="pt-2">
-            <Link
-              href="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-3 rounded-xl transition shadow-sm"
-            >
-              <PhoneCall className="w-3.5 h-3.5" />
-              <span>Inquire Now</span>
-            </Link>
-          </div>
         </div>
       )}
     </header>

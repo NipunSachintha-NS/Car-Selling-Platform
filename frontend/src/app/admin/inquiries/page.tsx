@@ -51,19 +51,22 @@ export default function AdminInquiriesPage() {
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [currentUser, setCurrentUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'All' | 'New' | 'Contacted' | 'Closed'>('All');
 
-  const fetchInquiries = useCallback(async () => {
-    setLoading(true);
+  const fetchInquiries = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
       const res = await authFetch('/api/inquiries', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Unable to load inquiries.');
       if (res.ok) {
         const json = await res.json();
         setInquiries(json.data || []);
       }
-    } catch (err) {
-      console.error('Failed to load inquiries:', err);
+      setLoadError('');
+    } catch {
+      setLoadError('Could not load inquiries. Check the backend connection and try Refresh Inquiries.');
     } finally {
       setLoading(false);
     }
@@ -92,6 +95,20 @@ export default function AdminInquiriesPage() {
 
     return () => window.clearTimeout(sessionUpdate);
   }, [fetchInquiries, router]);
+
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === 'visible' && localStorage.getItem('admin_token')) {
+        void fetchInquiries(true);
+      }
+    };
+    const interval = window.setInterval(refresh, 15000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [fetchInquiries]);
 
   const handleLogout = async () => {
     const token = localStorage.getItem('admin_token');
@@ -297,6 +314,7 @@ export default function AdminInquiriesPage() {
         </header>
 
         <div className="p-8 space-y-6 max-w-[1550px]">
+          {loadError && <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-300">{loadError}</p>}
           
           {/* 3. Metric KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

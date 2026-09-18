@@ -40,7 +40,11 @@ export default function ContactPage() {
         }),
       });
 
-      if (res.ok) {
+      if (res.status === 201 && res.headers.get('content-type')?.includes('application/json')) {
+        const result = await res.json();
+        if (result.status !== 'success' || !result.data?.id) {
+          throw new Error('The server did not confirm the inquiry was saved.');
+        }
         setSubmitted(true);
       } else {
         const errorData = await res.json().catch(() => null);
