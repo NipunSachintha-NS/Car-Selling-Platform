@@ -148,6 +148,7 @@ export default function InventoryFilters() {
             onChange={(e) => setMaxPrice(e.target.value)}
             className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-red-600 transition"
           />
+          <p className="mt-1.5 text-[11px] text-slate-500">Enter the full LKR amount: 100 Lakhs = 10,000,000 LKR.</p>
         </div>
 
         <button
