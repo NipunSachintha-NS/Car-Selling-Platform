@@ -36,7 +36,7 @@ export default function Footer() {
               <span className="font-playfair text-2xl font-black text-white tracking-wider">
                 Auto<span className="text-red-600">Mart</span>
               </span>
-              <span className="text-[9px] font-mono font-bold bg-[#141620] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
+              <span className="text-[9px] font-poppins font-bold bg-[#141620] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
                 SHOWROOM
               </span>
             </Link>

@@ -8,8 +8,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-poppins-loaded), "Poppins", sans-serif;
+  --font-serif: var(--font-playfair-loaded), "Playfair Display", serif;
+  --font-poppins: var(--font-poppins-loaded), "Poppins", sans-serif;
+  --font-playfair: var(--font-playfair-loaded), "Playfair Display", serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,17 +21,17 @@
   }
 }
 
-@theme {
-  --font-poppins: var(--font-poppins), "Poppins", sans-serif;
-  --font-playfair: var(--font-playfair), "Playfair Display", serif;
-}
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-poppins-loaded), "Poppins", sans-serif;
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-poppins);
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair-loaded), "Playfair Display", serif;
+  }
 }
-
 
 
 

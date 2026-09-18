@@ -23,12 +23,12 @@ function FilterBar() {
       <input
         name="brand"
         placeholder="Brand"
-        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
+        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-red-500"
       />
       <select
         name="fuel_type"
         defaultValue=""
-        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
+        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-red-500"
       >
         <option value="">Any fuel type</option>
         <option value="Petrol">Petrol</option>
@@ -39,7 +39,7 @@ function FilterBar() {
       <select
         name="transmission"
         defaultValue=""
-        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
+        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-red-500"
       >
         <option value="">Any transmission</option>
         <option value="Automatic">Automatic</option>
@@ -48,11 +48,11 @@ function FilterBar() {
       <input
         name="location"
         placeholder="Location"
-        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
+        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-red-500"
       />
       <button
         type="submit"
-        className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+        className="rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700"
       >
         Apply filters
       </button>
@@ -131,7 +131,7 @@ export default async function HomePage({
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-poppins">
       
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-slate-950 text-white py-20 lg:py-28 border-b border-slate-800">
+      <section className="relative overflow-hidden bg-[#0b0c10] text-white py-20 lg:py-28 border-b border-slate-900">
         {/* 1. Transparent Background Image */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 z-0"
@@ -141,22 +141,22 @@ export default async function HomePage({
         />
 
         {/* 2. Gradient Overlay for soft fade and contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent z-[1]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60 z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b0c10] via-[#0b0c10]/80 to-transparent z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c10] via-transparent to-[#0b0c10]/60 z-[1]" />
 
         {/* 3. Subtle Dot Pattern */}
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px] z-[2]" />
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ef4444_1px,transparent_1px)] [background-size:16px_16px] z-[2]" />
         
         {/* 4. Section Content */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold tracking-wide">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Verified Direct Vehicle Inventory</span>
             </div>
 
             <h1 className="font-playfair text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-              Find, inspect, and acquire your ideal vehicle.
+              Find, inspect, and acquire your ideal vehicle<span className="text-red-600">.</span>
             </h1>
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
@@ -186,7 +186,7 @@ export default async function HomePage({
       <section id="inventory" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block mb-1">
+            <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-1">
               Available Inventory
             </span>
             <h2 className="font-playfair text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -208,7 +208,7 @@ export default async function HomePage({
               <p className="text-slate-500 text-sm font-medium">No vehicles matched your current filter selection.</p>
               <Link
                 href="/"
-                className="mt-4 inline-block text-xs font-semibold text-blue-600 hover:underline"
+                className="mt-4 inline-block text-xs font-semibold text-red-600 hover:underline"
               >
                 Clear all filters
               </Link>
@@ -233,24 +233,24 @@ export default async function HomePage({
 
                   <div className="p-6">
                     <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
-                      <span className="text-blue-600 uppercase tracking-wider">{car.brand}</span>
+                      <span className="text-red-600 uppercase tracking-wider">{car.brand}</span>
                       <span className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-slate-400" />
                         {car.manufacture_year}
                       </span>
                     </div>
 
-                    <h3 className="font-playfair text-lg font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-blue-600 transition-colors">
+                    <h3 className="font-playfair text-lg font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-red-600 transition-colors">
                       {car.title}
                     </h3>
 
                     <div className="mt-5 grid grid-cols-3 gap-2 py-3 border-y border-slate-100 text-[11px] font-medium text-slate-600 text-center">
                       <div className="flex items-center justify-center gap-1.5">
-                        <Gauge className="w-3.5 h-3.5 text-blue-500" />
+                        <Gauge className="w-3.5 h-3.5 text-red-500" />
                         <span>{car.mileage.toLocaleString()} km</span>
                       </div>
                       <div className="flex items-center justify-center gap-1.5 border-x border-slate-100">
-                        <Fuel className="w-3.5 h-3.5 text-blue-500" />
+                        <Fuel className="w-3.5 h-3.5 text-red-500" />
                         <span>{car.fuel_type}</span>
                       </div>
                       <div className="flex items-center justify-center">
@@ -265,14 +265,14 @@ export default async function HomePage({
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block leading-tight">
                       Price
                     </span>
-                    <span className="font-playfair text-xl font-extrabold text-blue-600">
+                    <span className="font-playfair text-xl font-extrabold text-slate-900">
                       LKR {(car.price / 100000).toFixed(2)} Lakhs
                     </span>
                   </div>
 
                   <Link
                     href={`/vehicles/${car.id}`}
-                    className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-red-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-sm"
                   >
                     <span>Inspect</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -292,7 +292,7 @@ export default async function HomePage({
       <section className="py-20 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">
+            <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-2">
               Customer Experiences
             </span>
             <h2 className="font-playfair text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -310,7 +310,7 @@ export default async function HomePage({
                 className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow duration-300 relative"
               >
                 <div>
-                  <Quote className="w-8 h-8 text-blue-100 absolute top-6 right-6" />
+                  <Quote className="w-8 h-8 text-red-100 absolute top-6 right-6" />
                   
                   {/* Star Rating */}
                   <div className="flex items-center gap-1 mb-5">
@@ -340,12 +340,12 @@ export default async function HomePage({
       </section>
 
       {/* 5. Trust & Assurance Strip */}
-      <section className="bg-slate-900 text-white py-14">
+      <section className="bg-[#0b0c10] text-white py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                <ShieldCheck className="w-6 h-6 text-blue-400" />
+                <ShieldCheck className="w-6 h-6 text-red-400" />
               </div>
               <div>
                 <h4 className="font-playfair font-bold text-base text-white">Physical Inspection Guarantee</h4>
@@ -357,7 +357,7 @@ export default async function HomePage({
 
             <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                <Award className="w-6 h-6 text-blue-400" />
+                <Award className="w-6 h-6 text-red-400" />
               </div>
               <div>
                 <h4 className="font-playfair font-bold text-base text-white">Clear Documentation</h4>
@@ -369,7 +369,7 @@ export default async function HomePage({
 
             <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                <Headphones className="w-6 h-6 text-blue-400" />
+                <Headphones className="w-6 h-6 text-red-400" />
               </div>
               <div>
                 <h4 className="font-playfair font-bold text-base text-white">Dedicated Sales Desk</h4>

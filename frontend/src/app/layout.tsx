@@ -8,14 +8,14 @@ import Footer from '@/components/Footer';
 const poppins = Poppins({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-poppins',
+  variable: '--font-poppins-loaded',
   display: 'swap',
 });
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
   weight: ['600', '700', '800', '900'],
-  variable: '--font-playfair',
+  variable: '--font-playfair-loaded',
   display: 'swap',
 });
 

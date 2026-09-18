@@ -153,7 +153,7 @@ export default function AdminInquiriesPage() {
           <div className="h-14 px-4 flex items-center justify-between border-b border-[#1a1b22]">
             <Link href="/admin" className="font-playfair text-base font-black text-white tracking-wider flex items-center gap-1.5">
               <span>Auto</span><span className="text-red-600">Mart</span>
-              <span className="text-[9px] font-mono font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
+              <span className="text-[9px] font-poppins font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
                 ERP
               </span>
             </Link>

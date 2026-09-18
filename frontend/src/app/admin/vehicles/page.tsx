@@ -347,7 +347,7 @@ export default function AdminVehiclesPage() {
           <div className="h-14 px-4 flex items-center justify-between border-b border-[#1a1b22]">
             <Link href="/admin" className="font-playfair text-base font-black text-white tracking-wider flex items-center gap-1.5">
               <span>Auto</span><span className="text-red-600">Mart</span>
-              <span className="text-[9px] font-mono font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
+              <span className="text-[9px] font-poppins font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
                 ERP
               </span>
             </Link>
@@ -380,7 +380,7 @@ export default function AdminVehiclesPage() {
                     <Car className="w-3.5 h-3.5 text-red-500" />
                     <span>Manage Stock</span>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400">{vehicles.length}</span>
+                  <span className="text-[10px] font-poppins text-slate-400">{vehicles.length}</span>
                 </Link>
 
                 <Link 
@@ -545,7 +545,7 @@ export default function AdminVehiclesPage() {
                         </td>
 
                         {/* Mileage */}
-                        <td className="py-4 px-6 text-slate-300 font-mono">
+                        <td className="py-4 px-6 text-slate-300 font-poppins">
                           {car.mileage.toLocaleString()} km
                         </td>
 
@@ -554,7 +554,7 @@ export default function AdminVehiclesPage() {
                           <span className="font-bold text-red-400 font-playfair text-sm block">
                             LKR {(car.price / 100000).toFixed(2)} Lakhs
                           </span>
-                          <span className="text-[10px] text-slate-500 font-mono">
+                          <span className="text-[10px] text-slate-500 font-poppins">
                             Rs. {Number(car.price).toLocaleString()}
                           </span>
                         </td>
