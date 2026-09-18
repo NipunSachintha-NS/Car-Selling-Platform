@@ -107,12 +107,6 @@ export default function AiAssistantDrawer() {
     }
   };
 
-  const samplePrompts = [
-    'Show me hybrid SUVs',
-    'Toyota cars under 140 Lakhs',
-    'Vehicles in Colombo showroom',
-  ];
-
   return (
     <>
       {/* 1. Floating Trigger Button */}
@@ -231,19 +225,6 @@ export default function AiAssistantDrawer() {
           )}
 
           <div ref={messagesEndRef} />
-        </div>
-
-        {/* Prompt Suggestions */}
-        <div className="p-3 border-t border-[#1a1b22] bg-[#0e0f16]/60 flex gap-2 overflow-x-auto no-scrollbar">
-          {samplePrompts.map((p) => (
-            <button
-              key={p}
-              onClick={() => handleSendMessage(p)}
-              className="flex-shrink-0 px-2.5 py-1 bg-white/5 hover:bg-white/10 text-[10px] text-slate-300 rounded-lg border border-white/5 transition"
-            >
-              {p}
-            </button>
-          ))}
         </div>
 
         {/* Input Bar */}
