@@ -30,17 +30,17 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-20">
           
           {/* Left Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-8 flex-1">
+          <nav className="hidden md:contents">
             {leftLinks.map((link) => {
               const active = isLinkActive(link.href);
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium tracking-wide transition-colors duration-150 ${
+                  className={`text-base lg:text-lg font-medium tracking-wide transition-colors duration-150 ${
                     active
-                      ? 'text-blue-600 font-semibold'
-                      : 'text-slate-600 hover:text-blue-600'
+                      ? 'text-red-600 font-semibold'
+                      : 'text-slate-600 hover:text-red-600'
                   }`}
                 >
                   {link.name}
@@ -52,12 +52,12 @@ export default function Navbar() {
           {/* Centered Brand Logo */}
           <div className="flex-shrink-0 flex items-center justify-center">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-2xl bg-red-600 flex items-center justify-center shadow-md shadow-red-500/20 group-hover:scale-105 transition-transform">
                 <Car className="w-5 h-5 text-white" />
               </div>
               <div className="text-center sm:text-left">
                 <span className="font-playfair text-2xl font-black tracking-tight text-slate-900 block leading-none">
-                  AUTO<span className="text-blue-600">MART</span>
+                  AUTO<span className="text-red-600">MART</span>
                 </span>
                 <span className="font-poppins text-[9px] font-semibold text-slate-400 uppercase tracking-widest block mt-1">
                   Car Selling Platform
@@ -67,17 +67,17 @@ export default function Navbar() {
           </div>
 
           {/* Right Navigation Links */}
-          <nav className="hidden md:flex items-center justify-end space-x-8 flex-1">
+          <nav className="hidden md:contents">
             {rightLinks.map((link) => {
               const active = isLinkActive(link.href);
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium tracking-wide transition-colors duration-150 ${
+                  className={`text-base lg:text-lg font-medium tracking-wide transition-colors duration-150 ${
                     active
-                      ? 'text-blue-600 font-semibold'
-                      : 'text-slate-600 hover:text-blue-600'
+                      ? 'text-red-600 font-semibold'
+                      : 'text-slate-600 hover:text-red-600'
                   }`}
                 >
                   {link.name}
@@ -91,7 +91,7 @@ export default function Navbar() {
           <div className="flex md:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition"
+              className="p-2 rounded-xl text-slate-600 hover:text-red-600 hover:bg-red-50 transition"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -110,7 +110,12 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition"
+                aria-current={isLinkActive(link.href) ? 'page' : undefined}
+                className={`block px-3 py-2.5 rounded-xl text-lg font-medium transition ${
+                  isLinkActive(link.href)
+                    ? 'bg-red-50 text-red-600 font-semibold'
+                    : 'text-slate-700 hover:bg-red-50 hover:text-red-600'
+                }`}
               >
                 {link.name}
               </Link>

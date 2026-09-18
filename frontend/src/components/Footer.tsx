@@ -8,10 +8,8 @@ import {
   Mail, 
   MapPin, 
   Clock, 
-  ShieldCheck, 
   ArrowUpRight, 
   Lock,
-  ChevronRight
 } from 'lucide-react';
 
 export default function Footer() {
@@ -46,41 +44,32 @@ export default function Footer() {
               Delivering verified mileage, RMV title certainty, and end-to-end aftercare since 2018.
             </p>
 
-            <div className="pt-2 flex items-center gap-3">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#10121a] border border-white/5 text-[11px] text-slate-300">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>150-Point Certified Inspection</span>
-              </div>
-            </div>
           </div>
 
           {/* Col 2: Navigation Links (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
             <span className="text-[11px] font-bold text-white uppercase tracking-wider block">
-              Navigation
+              Quick Links
             </span>
             <ul className="space-y-2.5">
               <li>
                 <Link href="/" className="hover:text-red-400 transition flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-slate-600" />
                   <span>Home</span>
                 </Link>
               </li>
               <li>
                 <Link href="/inventory" className="hover:text-red-400 transition flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-slate-600" />
                   <span>Inventory</span>
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-red-400 transition flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-slate-600" />
+
                   <span>Services</span>
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-red-400 transition flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-slate-600" />
                   <span>Contact</span>
                 </Link>
               </li>
