@@ -12,6 +12,10 @@ class AiAssistantController extends Controller
     {
         $validated = $request->validate([
             'message' => 'required|string|max:1000',
+            'context_vehicle_ids' => 'sometimes|array|max:10',
+            'context_vehicle_ids.*' => 'integer',
+            'list_vehicle_ids' => 'sometimes|array|max:10',
+            'list_vehicle_ids.*' => 'integer',
         ]);
 
         $userMsg = strtolower(trim($validated['message']));
@@ -21,6 +25,10 @@ class AiAssistantController extends Controller
             $reply = "I cannot help with hacking, bypassing security, credential attacks, malware, or harmful cyber activity. I can help with AutoMart vehicle search, inspections, financing, documentation, showroom details, and booking support.";
         } elseif ($this->isGreeting($userMsg)) {
             $reply = "Hello! I am AutoMart's AI Showroom Assistant. Ask me about available vehicles, inspections, financing, warranty support, showroom locations, or how to book a viewing.";
+        } elseif ($this->isPurchaseIntent($userMsg)) {
+            [$reply, $matchedVehicles] = $this->purchaseReply($userMsg, $validated['context_vehicle_ids'] ?? [], $validated['list_vehicle_ids'] ?? []);
+        } elseif ($this->isVehicleDetailQuestion($userMsg) && ($detailVehicle = $this->resolveVehicle($userMsg, $validated['context_vehicle_ids'] ?? [], $validated['list_vehicle_ids'] ?? []))) {
+            [$reply, $matchedVehicles] = $this->detailReply($detailVehicle, $userMsg);
         } elseif ($platformReply = $this->platformReply($userMsg)) {
             $reply = $platformReply;
         } elseif ($this->looksLikeVehicleSearch($userMsg)) {
@@ -59,6 +67,89 @@ class AiAssistantController extends Controller
     private function isGreeting(string $message): bool
     {
         return (bool) preg_match('/^(hi|hello|hey|good morning|good afternoon|good evening)\b/', $message);
+    }
+
+    private function isPurchaseIntent(string $message): bool
+    {
+        return (bool) preg_match('/\b(buy|purchase|order|reserve|book it|take it|i want (?:it|this|that|the|to)|i.?ll take|interested in)\b/', $message);
+    }
+
+    private function resolveVehicle(string $message, array $contextIds, array $listIds): ?Vehicle
+    {
+        // 1) A vehicle named in the message (brand or model) wins.
+        foreach (Vehicle::where('status', 'Available')->get() as $candidate) {
+            if (str_contains($message, strtolower($candidate->model)) || str_contains($message, strtolower($candidate->brand))) {
+                return $candidate;
+            }
+        }
+
+        // 2) "first / 2nd / last" refers to the list last shown in chat.
+        $listIds = array_values($listIds ?: $contextIds);
+        $ordinals = ['first' => 0, '1st' => 0, 'second' => 1, '2nd' => 1, 'third' => 2, '3rd' => 2, 'last' => count($listIds) - 1];
+
+        foreach ($ordinals as $word => $position) {
+            if (str_contains($message, $word) && isset($listIds[$position])) {
+                return Vehicle::where('status', 'Available')->find($listIds[$position]);
+            }
+        }
+
+        // 3) "that car / this one / it" refers to the car(s) shown most recently.
+        $contextIds = array_values($contextIds);
+        if (count($contextIds) === 1) {
+            return Vehicle::where('status', 'Available')->find($contextIds[0]);
+        }
+
+        return null;
+    }
+
+    private function isVehicleDetailQuestion(string $message): bool
+    {
+        return (bool) preg_match('/\b(price|cost|how much|mileage|km|kilometers?|year|fuel|transmission|gearbox|engine|features?|details?|specs?|tell me (?:more )?about|location|where is)\b/', $message);
+    }
+
+    private function detailReply(Vehicle $vehicle, string $message): array
+    {
+        $price = number_format($vehicle->price / 100000, 2);
+        $mileage = number_format($vehicle->mileage);
+        $summary = "{$vehicle->title}: LKR {$price} Lakhs, {$vehicle->manufacture_year} model, {$mileage} km, {$vehicle->fuel_type}, {$vehicle->transmission}, located in {$vehicle->location}.";
+
+        if (preg_match('/\b(price|cost|how much)\b/', $message)) {
+            $reply = "The {$vehicle->title} is priced at LKR {$price} Lakhs (LKR " . number_format($vehicle->price) . "). It is a {$vehicle->manufacture_year} {$vehicle->fuel_type} with {$mileage} km, available in {$vehicle->location}.";
+        } elseif (preg_match('/\b(mileage|km|kilometers?)\b/', $message)) {
+            $reply = "The {$vehicle->title} has run {$mileage} km. {$summary}";
+        } else {
+            $reply = $summary . (! empty($vehicle->features) ? ' Key features: ' . implode(', ', (array) $vehicle->features) . '.' : '');
+        }
+
+        return [$reply . ' Open the listing below to see the full details or send a viewing inquiry.', $this->decorateRecommendations(collect([$vehicle]), $message)];
+    }
+
+    private function purchaseReply(string $message, array $contextIds, array $listIds = []): array
+    {
+        $vehicle = $this->resolveVehicle($message, $contextIds, $listIds);
+
+        if (! $vehicle && count($contextIds) > 1) {
+            $options = Vehicle::whereIn('id', $contextIds)->get();
+
+            return [
+                'Which vehicle would you like to buy? Tell me the name (for example "' . $options->first()->model . '") or say "first", "second" or "third" one from the list above.',
+                $this->decorateRecommendations($options, $message),
+            ];
+        }
+
+        if (! $vehicle) {
+            return [
+                "Purchases are not completed inside this chat. Tell me which vehicle you like (or your budget, brand or fuel type) and I will show matching cars. Then open the vehicle page and submit the inquiry form, and our sales team will contact you to arrange a viewing, inspection and payment.",
+                collect(),
+            ];
+        }
+
+        $price = number_format($vehicle->price / 100000, 2);
+
+        return [
+            "Great choice! The {$vehicle->title} (LKR {$price} Lakhs, {$vehicle->location}) is available. I can't complete the payment inside this chat, but here is how to buy it: 1) Open the vehicle page below and submit the inquiry form with your name and phone number. 2) Our sales team will call you to confirm availability and arrange a viewing or inspection. 3) After you are happy with the car, they handle the payment, RMV documents and ownership transfer. You can also ask me about financing or leasing options for it.",
+            $this->decorateRecommendations(collect([$vehicle]), $message),
+        ];
     }
 
     private function platformReply(string $message): ?string

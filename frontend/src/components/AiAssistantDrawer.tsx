@@ -81,10 +81,19 @@ function AssistantDrawerContent() {
     setInput('');
     setLoading(true);
 
+    const shownLists = [...messages].reverse().filter((m) => m.sender === 'bot' && m.vehicles?.length);
+    const latestShown = shownLists[0];
+    // Keep the latest multi-car list so "2nd one" still works after a single car was shown
+    const latestList = shownLists.find((m) => (m.vehicles?.length ?? 0) > 1);
+
     try {
       const res = await apiFetch('/api/ai/chat', {
         method: 'POST',
-        body: JSON.stringify({ message: query }),
+        body: JSON.stringify({
+          message: query,
+          context_vehicle_ids: latestShown?.vehicles?.map((v) => v.id) ?? [],
+          list_vehicle_ids: latestList?.vehicles?.map((v) => v.id) ?? [],
+        }),
       });
 
       if (res.ok) {
