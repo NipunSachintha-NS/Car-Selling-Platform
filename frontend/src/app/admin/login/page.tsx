@@ -74,7 +74,7 @@ export default function AdminLoginPage() {
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-              Operator Email
+              Email
             </label>
             <div className="relative">
               <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
@@ -111,7 +111,7 @@ export default function AdminLoginPage() {
             disabled={loading}
             className="w-full mt-2 py-3.5 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white text-xs font-bold uppercase tracking-widest rounded-xl transition shadow-lg shadow-red-600/20 flex items-center justify-center gap-2"
           >
-            <span>{loading ? 'Authenticating...' : 'Sign In to Workspace'}</span>
+            <span>{loading ? 'Authenticating...' : 'Sign In'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>

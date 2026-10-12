@@ -139,7 +139,7 @@ export default function Footer() {
             {/* Operator Portal Link */}
             <div className="pt-3">
               <Link 
-                href="/admin" 
+                href="/admin/login" 
                 className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#12141c] hover:bg-[#1a1c27] text-slate-400 hover:text-white border border-white/5 transition text-[11px]"
               >
                 <Lock className="w-3.5 h-3.5 text-red-500" />
