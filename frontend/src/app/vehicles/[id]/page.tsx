@@ -122,7 +122,7 @@ export default async function VehicleDetailPage({
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
                     Direct Asking Price
                   </span>
-                  <span className="font-playfair text-3xl font-black text-red-600">
+                  <span className="font-poppins text-3xl font-bold text-red-600">
                     LKR {(vehicle.price / 100000).toFixed(2)} Lakhs
                   </span>
                   <span className="text-[11px] font-medium text-slate-400 block mt-0.5">

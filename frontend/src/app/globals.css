@@ -28,6 +28,12 @@
     font-family: var(--font-poppins-loaded), "Poppins", sans-serif;
   }
 
+  /* Use lining (uniform-height) numerals everywhere, including Playfair headings */
+  * {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-playfair-loaded), "Playfair Display", serif;
   }

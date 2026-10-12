@@ -165,7 +165,7 @@ export default async function InventoryPage({
                         <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block leading-tight">
                           Price
                         </span>
-                        <span className="font-poppins text-lg text-slate-900">
+                        <span className="font-poppins text-lg font-bold text-slate-900">
                           LKR {(car.price / 100000).toFixed(2)} Lakhs
                         </span>
                       </div>

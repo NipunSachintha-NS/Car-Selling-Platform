@@ -535,7 +535,7 @@ export default function AdminVehiclesPage() {
 
                         {/* Price */}
                         <td className="py-4 px-6">
-                          <span className="font-bold text-red-400 font-playfair text-sm block">
+                          <span className="font-bold text-red-400 font-poppins text-sm block">
                             LKR {(car.price / 100000).toFixed(2)} Lakhs
                           </span>
                           <span className="text-[10px] text-slate-500 font-poppins">

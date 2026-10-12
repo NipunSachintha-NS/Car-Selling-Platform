@@ -255,7 +255,7 @@ export default async function HomePage({
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block leading-tight">
                       Price
                     </span>
-                    <span className="font-playfair text-xl font-extrabold text-slate-900">
+                    <span className="font-poppins text-xl font-bold text-slate-900">
                       LKR {(car.price / 100000).toFixed(2)} Lakhs
                     </span>
                   </div>
