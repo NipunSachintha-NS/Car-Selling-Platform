@@ -55,16 +55,6 @@ NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 API_URL=http://127.0.0.1:8000
 ```
 
-## 🔑 Staff Login
-Click **Staff ERP Portal** in the footer, or open `/admin/login`.
-
-| Email | Password |
-|-------|----------|
-| `admin@automart.lk` | `Admin@1234` |
-
-> ⚠️ Change this password before deploying. It is set in `backend/database/seeders/DatabaseSeeder.php`.
-> The seeder only creates the admin user, so add your first vehicles from `/admin/vehicles`.
-
 ## 📂 Project Structure
 ```
 Car-Selling-Platform/
@@ -72,33 +62,6 @@ Car-Selling-Platform/
 └── frontend/    # Next.js app (pages, components, API helpers)
 ```
 
-## 🔌 API Endpoints
-Base URL: `http://127.0.0.1:8000/api`
-
-| Method | Endpoint | Access | Description |
-|--------|----------|--------|-------------|
-| POST | `/login` | Public | Staff login, returns a token |
-| GET | `/vehicles` | Public | List and filter vehicles |
-| GET | `/vehicles/{id}` | Public | Vehicle details |
-| POST | `/inquiries` | Public | Send a customer inquiry |
-| POST | `/ai/chat` | Public | AI assistant chat |
-| POST/PUT/DELETE | `/vehicles` | Staff | Manage vehicles |
-| POST | `/upload` | Staff | Upload a vehicle image |
-| GET | `/inquiries` | Staff | List leads |
-| PATCH | `/inquiries/{id}/status` | Staff | Update lead status |
-
-## 🧪 Testing
-```sh
-cd backend
-composer test
-```
-
-## 🩺 Troubleshooting
-- **"Unable to load inventory"** → the API URL in `frontend/.env.local` doesn't match the running backend. Fix it and restart `npm run dev`.
-- **Images not loading** → run `php artisan storage:link`.
-- **Footer portal goes straight to the dashboard** → you are still signed in. Log out inside the ERP.
-
-<!--
 ## 🎨 Screenshots
 Add screenshots to docs/screenshots/ and uncomment:
 
