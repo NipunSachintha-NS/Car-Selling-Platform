@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070709] flex flex-col justify-center items-center px-4 font-poppins relative overflow-hidden">
+    <div className="min-h-screen bg-[#070709] flex flex-col justify-center items-center px-4 font-sans relative overflow-hidden">
       
       {/* Background Ambience */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-[140px] pointer-events-none" />
@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#14151c] border border-white/5 text-red-500 mb-4 shadow-inner">
             <ShieldCheck className="w-6 h-6" />
           </div>
-          <h1 className="font-playfair text-2xl font-black text-white tracking-wide">
+          <h1 className="font-display text-2xl font-black text-white tracking-wide">
             Auto<span className="text-red-600">Mart</span> ERP
           </h1>
           <p className="text-xs text-slate-500 mt-1">Authorized Showroom Staff & Operator Access</p>

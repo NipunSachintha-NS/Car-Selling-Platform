@@ -339,15 +339,15 @@ export default function AdminVehiclesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#070709] text-slate-200 flex font-poppins text-xs select-none antialiased">
+    <div className="min-h-screen bg-[#070709] text-slate-200 flex font-sans text-xs select-none antialiased">
       
       {/* 1. Left ERP Sidebar */}
       <aside className="w-56 bg-[#0c0d11] border-r border-[#1a1b22] flex flex-col justify-between flex-shrink-0">
         <div>
           <div className="h-14 px-4 flex items-center justify-between border-b border-[#1a1b22]">
-            <Link href="/admin" className="font-playfair text-base font-black text-white tracking-wider flex items-center gap-1.5">
+            <Link href="/admin" className="font-display text-base font-black text-white tracking-wider flex items-center gap-1.5">
               <span>Auto</span><span className="text-red-600">Mart</span>
-              <span className="text-[9px] font-poppins font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
+              <span className="text-[9px] font-sans font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
                 ERP
               </span>
             </Link>
@@ -380,7 +380,7 @@ export default function AdminVehiclesPage() {
                     <Car className="w-3.5 h-3.5 text-red-500" />
                     <span>Manage Stock</span>
                   </div>
-                  <span className="text-[10px] font-poppins text-slate-400">{vehicles.length}</span>
+                  <span className="text-[10px] font-sans text-slate-400">{vehicles.length}</span>
                 </Link>
 
                 <Link 
@@ -529,16 +529,16 @@ export default function AdminVehiclesPage() {
                         </td>
 
                         {/* Mileage */}
-                        <td className="py-4 px-6 text-slate-300 font-poppins">
+                        <td className="py-4 px-6 text-slate-300 font-sans">
                           {car.mileage.toLocaleString()} km
                         </td>
 
                         {/* Price */}
                         <td className="py-4 px-6">
-                          <span className="font-bold text-red-400 font-poppins text-sm block">
+                          <span className="font-bold text-red-400 font-sans text-sm block">
                             LKR {(car.price / 100000).toFixed(2)} Lakhs
                           </span>
-                          <span className="text-[10px] text-slate-500 font-poppins">
+                          <span className="text-[10px] text-slate-500 font-sans">
                             Rs. {Number(car.price).toLocaleString()}
                           </span>
                         </td>
@@ -609,7 +609,7 @@ export default function AdminVehiclesPage() {
           <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-3xl p-7 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between pb-4 border-b border-[#181920] mb-5">
               <div>
-                <h3 className="font-playfair text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-bold text-white">
                   {editingId ? 'Edit Vehicle Details & Photos' : 'Add New Inventory Vehicle'}
                 </h3>
                 <p className="text-[11px] text-slate-500">Provide direct specs and upload real vehicle images</p>

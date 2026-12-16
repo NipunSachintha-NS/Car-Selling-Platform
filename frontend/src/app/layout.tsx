@@ -1,21 +1,21 @@
 import type { Metadata } from 'next';
-import { Poppins, Playfair_Display } from 'next/font/google';
+import { Anybody, Host_Grotesk } from 'next/font/google';
 import './globals.css';
 import ConditionalNavbar from '@/components/ConditionalNavbar';
 import AiAssistantDrawer from '@/components/AiAssistantDrawer';
 import Footer from '@/components/Footer';
 
-const poppins = Poppins({
+// Body text. Variable font, so every weight comes from one file.
+const hostGrotesk = Host_Grotesk({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-poppins-loaded',
+  variable: '--font-host-grotesk',
   display: 'swap',
 });
 
-const playfair = Playfair_Display({
+// Headings, logo and large numbers.
+const anybody = Anybody({
   subsets: ['latin'],
-  weight: ['600', '700', '800', '900'],
-  variable: '--font-playfair-loaded',
+  variable: '--font-anybody',
   display: 'swap',
 });
 
@@ -30,8 +30,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${playfair.variable}`}>
-      <body className="font-poppins min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+    <html lang="en" className={`${hostGrotesk.variable} ${anybody.variable}`}>
+      <body className="font-sans min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
         <ConditionalNavbar />
         <div className="flex-1">
           {children}

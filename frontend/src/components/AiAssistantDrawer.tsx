@@ -148,7 +148,7 @@ function AssistantDrawerContent() {
 
       {/* 3. Slide-over AI Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-full sm:w-[420px] bg-[#0c0d12] border-l border-[#1a1b22] z-50 flex flex-col shadow-2xl transition-transform duration-300 font-poppins text-xs ${
+        className={`fixed top-0 right-0 h-full w-full sm:w-[420px] bg-[#0c0d12] border-l border-[#1a1b22] z-50 flex flex-col shadow-2xl transition-transform duration-300 font-sans text-xs ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -159,7 +159,7 @@ function AssistantDrawerContent() {
               <Bot className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-playfair text-sm font-bold text-white flex items-center gap-1.5">
+              <h3 className="font-display text-sm font-bold text-white flex items-center gap-1.5">
                 AutoMart AI Assistant
               </h3>
               <span className="text-[10px] text-emerald-400 flex items-center gap-1">

@@ -52,7 +52,7 @@ export default async function InventoryPage({
   const vehicles = inventory ?? [];
 
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-poppins pb-20">
+    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans pb-20">
       
       {/* 1. Header Banner */}
       <section className="bg-[#0b0c10] text-white py-14 border-b border-slate-900 relative overflow-hidden">
@@ -60,7 +60,7 @@ export default async function InventoryPage({
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl">
-            <h1 className="font-playfair text-4xl sm:text-5xl font-black tracking-tight text-white">
+            <h1 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-white">
               Vehicle Inventory<span className="text-red-600">.</span>
             </h1>
             <p className="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
@@ -98,7 +98,7 @@ export default async function InventoryPage({
               </div>
             ) : vehicles.length === 0 ? (
               <div className="py-24 bg-white border border-slate-200/90 rounded-3xl text-center p-8 shadow-sm">
-                <p className="font-playfair text-xl font-bold text-slate-800">No vehicles match your search</p>
+                <p className="font-display text-xl font-bold text-slate-800">No vehicles match your search</p>
                 <p className="text-xs text-slate-500 mt-2">Try relaxing your budget or powertrain criteria to see more units.</p>
                 <Link
                   href="/inventory"
@@ -138,7 +138,7 @@ export default async function InventoryPage({
                           </span>
                         </div>
 
-                        <h2 className="font-poppins text-base text-slate-900 leading-snug line-clamp-1 group-hover:text-red-600 transition-colors">
+                        <h2 className="font-sans text-base text-slate-900 leading-snug line-clamp-1 group-hover:text-red-600 transition-colors">
                           {car.title}
                         </h2>
 
@@ -165,7 +165,7 @@ export default async function InventoryPage({
                         <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block leading-tight">
                           Price
                         </span>
-                        <span className="font-poppins text-lg font-bold text-slate-900">
+                        <span className="font-sans text-lg font-bold text-slate-900">
                           LKR {(car.price / 100000).toFixed(2)} Lakhs
                         </span>
                       </div>

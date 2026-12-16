@@ -69,7 +69,7 @@ export default async function VehicleDetailPage({
   const waUrl = `https://wa.me/94771234567?text=${waMessage}`;
 
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-poppins pb-24">
+    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans pb-24">
       
       {/* Top Breadcrumb Bar */}
       <div className="bg-white border-b border-slate-200">
@@ -109,7 +109,7 @@ export default async function VehicleDetailPage({
                     <span className="text-slate-300">&bull;</span>
                     <span className="text-xs font-medium text-slate-500">{vehicle.model}</span>
                   </div>
-                  <h1 className="font-playfair text-2xl sm:text-4xl font-extrabold text-slate-900">
+                  <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-slate-900">
                     {vehicle.title}
                   </h1>
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2">
@@ -122,7 +122,7 @@ export default async function VehicleDetailPage({
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
                     Direct Asking Price
                   </span>
-                  <span className="font-poppins text-3xl font-bold text-red-600">
+                  <span className="font-sans text-3xl font-bold text-red-600">
                     LKR {(vehicle.price / 100000).toFixed(2)} Lakhs
                   </span>
                   <span className="text-[11px] font-medium text-slate-400 block mt-0.5">
@@ -168,7 +168,7 @@ export default async function VehicleDetailPage({
 
               {/* Extended Technical Specs Table */}
               <div className="py-6 border-b border-slate-100">
-                <h3 className="font-playfair text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <h3 className="font-display text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <Car className="w-5 h-5 text-red-600" />
                   <span>Technical Specifications</span>
                 </h3>
@@ -196,7 +196,7 @@ export default async function VehicleDetailPage({
 
               {/* Seller Notes & Description */}
               <div className="py-6 border-b border-slate-100">
-                <h3 className="font-playfair text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                <h3 className="font-display text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
                   <FileText className="w-5 h-5 text-red-600" />
                   <span>Vehicle Overview &amp; History</span>
                 </h3>
@@ -208,7 +208,7 @@ export default async function VehicleDetailPage({
               {/* Equipment & Features */}
               {vehicle.features && vehicle.features.length > 0 && (
                 <div className="pt-6">
-                  <h3 className="font-playfair text-lg font-bold text-slate-900 mb-4">
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-4">
                     Features &amp; Installed Options
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -246,7 +246,7 @@ export default async function VehicleDetailPage({
                 <span className="text-[10px] font-bold text-red-600 uppercase tracking-widest block mb-1">
                   Schedule an Inspection
                 </span>
-                <h3 className="font-playfair text-xl font-bold text-slate-900">
+                <h3 className="font-display text-xl font-bold text-slate-900">
                   Book a Viewing
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">

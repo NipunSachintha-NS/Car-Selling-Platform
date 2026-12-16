@@ -25,7 +25,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 font-poppins">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
@@ -56,10 +56,10 @@ export default function Navbar() {
                 <Car className="w-5 h-5 text-white" />
               </div>
               <div className="text-center sm:text-left">
-                <span className="font-playfair text-2xl font-black tracking-tight text-slate-900 block leading-none">
+                <span className="font-display text-2xl font-black tracking-tight text-slate-900 block leading-none">
                   AUTO<span className="text-red-600">MART</span>
                 </span>
-                <span className="font-poppins text-[9px] font-semibold text-slate-400 uppercase tracking-widest block mt-1">
+                <span className="font-sans text-[9px] font-semibold text-slate-400 uppercase tracking-widest block mt-1">
                   Car Selling Platform
                 </span>
               </div>
@@ -103,7 +103,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 space-y-3 font-poppins">
+        <div className="md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 space-y-3 font-sans">
           <div className="space-y-1">
             {[...leftLinks, ...rightLinks].map((link) => (
               <Link

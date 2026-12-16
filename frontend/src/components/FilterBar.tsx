@@ -35,7 +35,7 @@ export default function FilterBar() {
   };
 
   return (
-    <form onSubmit={applyFilters} className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm mb-10 font-poppins">
+    <form onSubmit={applyFilters} className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm mb-10 font-sans">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
         <div>
           <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">Brand</label>

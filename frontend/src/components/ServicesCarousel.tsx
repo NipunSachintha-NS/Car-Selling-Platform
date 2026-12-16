@@ -101,7 +101,7 @@ export default function ServicesCarousel() {
   };
 
   return (
-    <section id="services" className="bg-[#0b0c10] text-white py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden font-poppins scroll-mt-10">
+    <section id="services" className="bg-[#0b0c10] text-white py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden font-sans scroll-mt-10">
       
       {/* Background glow accents matching the reference image */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-red-600/10 rounded-full blur-[120px] pointer-events-none" />
@@ -111,7 +111,7 @@ export default function ServicesCarousel() {
         
         {/* Section Header with Red Underline */}
         <div className="mb-12">
-          <h2 className="font-playfair text-4xl sm:text-5xl font-black text-white tracking-tight">
+          <h2 className="font-display text-4xl sm:text-5xl font-black text-white tracking-tight">
             Our Services
           </h2>
           <div className="w-16 h-1.5 bg-red-600 mt-3 rounded-full" />
@@ -123,7 +123,7 @@ export default function ServicesCarousel() {
           {/* Left Column: Glassmorphic Content Card */}
           <div className="bg-[#15161c]/90 border border-white/10 rounded-[2rem] p-8 sm:p-12 flex flex-col justify-between shadow-2xl backdrop-blur-md">
             <div>
-              <h3 className="font-playfair text-2xl sm:text-3xl font-bold text-center text-white mb-8 tracking-wide">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-center text-white mb-8 tracking-wide">
                 {current.title}
               </h3>
 
@@ -191,7 +191,7 @@ export default function ServicesCarousel() {
             </button>
 
             {/* Slide Index Counter Pill (e.g. 03 / 08) */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/75 backdrop-blur-md border border-white/10 px-5 py-2 rounded-2xl text-white font-poppins font-medium text-sm tracking-widest shadow-lg">
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/75 backdrop-blur-md border border-white/10 px-5 py-2 rounded-2xl text-white font-sans font-medium text-sm tracking-widest shadow-lg">
               <span className="font-bold text-white">{(currentIndex + 1).toString().padStart(2, '0')}</span>
               <span className="text-slate-400 mx-2">/</span>
               <span className="text-slate-400">{total.toString().padStart(2, '0')}</span>

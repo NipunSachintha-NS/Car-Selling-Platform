@@ -156,16 +156,16 @@ export default function AdminDashboardPage() {
   const maxBrandCount = Math.max(...brandsDistribution.map((b) => b.count), 1);
 
   return (
-    <div className="min-h-screen bg-[#070709] text-slate-200 flex font-poppins text-xs select-none">
+    <div className="min-h-screen bg-[#070709] text-slate-200 flex font-sans text-xs select-none">
       
       {/* 1. Precise ERP Sidebar */}
       <aside className="w-56 bg-[#0c0d11] border-r border-[#1a1b22] flex flex-col justify-between flex-shrink-0">
         <div>
           {/* Brand Header */}
           <div className="h-14 px-4 flex items-center justify-between border-b border-[#1a1b22]">
-            <Link href="/admin" className="font-playfair text-base font-black text-white tracking-wider flex items-center gap-1.5">
+            <Link href="/admin" className="font-display text-base font-black text-white tracking-wider flex items-center gap-1.5">
               <span>Auto</span><span className="text-red-600">Mart</span>
-              <span className="text-[9px] font-poppins font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
+              <span className="text-[9px] font-sans font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
                 ERP
               </span>
             </Link>
@@ -200,7 +200,7 @@ export default function AdminDashboardPage() {
                     <Car className="w-3.5 h-3.5" />
                     <span>Manage Stock</span>
                   </div>
-                  <span className="text-[10px] font-poppins text-slate-500">{totalStock}</span>
+                  <span className="text-[10px] font-sans text-slate-500">{totalStock}</span>
                 </Link>
 
                 <Link 
@@ -313,7 +313,7 @@ export default function AdminDashboardPage() {
                 <Car className="w-4 h-4 text-slate-600" />
               </div>
               <div className="mt-3">
-                <span className="font-playfair text-2xl font-black text-white">{totalStock}</span>
+                <span className="font-display text-2xl font-black text-white">{totalStock}</span>
                 <span className="text-[11px] text-slate-500 block mt-0.5">{availableStock} units ready for delivery</span>
               </div>
             </div>
@@ -324,7 +324,7 @@ export default function AdminDashboardPage() {
                 <Inbox className="w-4 h-4 text-slate-600" />
               </div>
               <div className="mt-3">
-                <span className="font-playfair text-2xl font-black text-red-500">{newLeads}</span>
+                <span className="font-display text-2xl font-black text-red-500">{newLeads}</span>
                 <span className="text-[11px] text-slate-500 block mt-0.5">Awaiting first contact</span>
               </div>
             </div>
@@ -335,7 +335,7 @@ export default function AdminDashboardPage() {
                 <TrendingUp className="w-4 h-4 text-slate-600" />
               </div>
               <div className="mt-3">
-                <span className="font-playfair text-2xl font-black text-blue-400">{contactedLeads}</span>
+                <span className="font-display text-2xl font-black text-blue-400">{contactedLeads}</span>
                 <span className="text-[11px] text-slate-500 block mt-0.5">Negotiating / Scheduled viewing</span>
               </div>
             </div>
@@ -346,7 +346,7 @@ export default function AdminDashboardPage() {
                 <DollarSign className="w-4 h-4 text-slate-600" />
               </div>
               <div className="mt-3">
-                <span className="font-playfair text-2xl font-black text-white">
+                <span className="font-display text-2xl font-black text-white">
                   {(totalValuation / 10000000).toFixed(2)} <span className="text-xs font-normal text-slate-400">Cr LKR</span>
                 </span>
                 <span className="text-[11px] text-slate-500 block mt-0.5">Cumulative showroom value</span>
@@ -505,9 +505,9 @@ export default function AdminDashboardPage() {
 
                 <div className="h-44 flex flex-col justify-between">
                   <div className="flex-1 border-b border-[#1a1b22] flex items-end relative pb-0 px-2">
-                    <div className="absolute left-0 top-0 text-[10px] text-slate-600 font-poppins">10</div>
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 text-[10px] text-slate-600 font-poppins">5</div>
-                    <div className="absolute left-0 bottom-0 text-[10px] text-slate-600 font-poppins">0</div>
+                    <div className="absolute left-0 top-0 text-[10px] text-slate-600 font-sans">10</div>
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 text-[10px] text-slate-600 font-sans">5</div>
+                    <div className="absolute left-0 bottom-0 text-[10px] text-slate-600 font-sans">0</div>
 
                     <div className="w-full h-full flex items-end justify-between pl-6 gap-2">
                       {[...Array(12)].map((_, i) => (
@@ -543,7 +543,7 @@ export default function AdminDashboardPage() {
                           className="h-3 bg-red-600/80 rounded-[2px] transition-all"
                           style={{ width: `${Math.max((item.count / maxBrandCount) * 100, 10)}%` }}
                         />
-                        <span className="text-[10px] text-slate-400 ml-2 font-poppins">
+                        <span className="text-[10px] text-slate-400 ml-2 font-sans">
                           {item.count}
                         </span>
                       </div>

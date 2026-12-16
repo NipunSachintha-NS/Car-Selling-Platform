@@ -17,7 +17,7 @@ export default function VehicleGallery({ primaryImage, galleryImages, title }: G
   const [activeImage, setActiveImage] = useState(allImages[0] || primaryImage);
 
   return (
-    <div className="space-y-4 font-poppins">
+    <div className="space-y-4 font-sans">
       {/* Main Large Display Image */}
       <div className="relative h-80 sm:h-[480px] w-full rounded-3xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm">
         <img

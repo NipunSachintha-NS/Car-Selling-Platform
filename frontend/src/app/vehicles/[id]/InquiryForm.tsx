@@ -44,9 +44,9 @@ export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: nu
 
   if (submitted) {
     return (
-      <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-3xl text-center space-y-3 font-poppins">
+      <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-3xl text-center space-y-3 font-sans">
         <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-        <h4 className="font-playfair text-lg font-bold text-emerald-950">Inquiry Received</h4>
+        <h4 className="font-display text-lg font-bold text-emerald-950">Inquiry Received</h4>
         <p className="text-xs text-emerald-700 leading-relaxed">
           Your inspection request for this vehicle has been routed to our duty manager. We will contact your phone number shortly.
         </p>
@@ -55,7 +55,7 @@ export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: nu
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 font-poppins">
+    <form onSubmit={handleSubmit} className="space-y-4 font-sans">
       <div>
         <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
           Full Name *

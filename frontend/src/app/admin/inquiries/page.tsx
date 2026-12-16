@@ -158,16 +158,16 @@ export default function AdminInquiriesPage() {
   const countClosed = inquiries.filter((i) => i.status === 'Closed').length;
 
   return (
-    <div className="min-h-screen bg-[#070709] text-slate-200 flex font-poppins text-xs select-none">
+    <div className="min-h-screen bg-[#070709] text-slate-200 flex font-sans text-xs select-none">
       
       {/* 1. Standardized ERP Sidebar */}
       <aside className="w-56 bg-[#0c0d11] border-r border-[#1a1b22] flex flex-col justify-between flex-shrink-0">
         <div>
           {/* Logo Brand Header */}
           <div className="h-14 px-4 flex items-center justify-between border-b border-[#1a1b22]">
-            <Link href="/admin" className="font-playfair text-base font-black text-white tracking-wider flex items-center gap-1.5">
+            <Link href="/admin" className="font-display text-base font-black text-white tracking-wider flex items-center gap-1.5">
               <span>Auto</span><span className="text-red-600">Mart</span>
-              <span className="text-[9px] font-poppins font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
+              <span className="text-[9px] font-sans font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
                 ERP
               </span>
             </Link>
@@ -275,13 +275,13 @@ export default function AdminInquiriesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-xl p-5">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Total Inquiries</span>
-              <p className="font-playfair text-2xl font-black text-white mt-3">{inquiries.length}</p>
+              <p className="font-display text-2xl font-black text-white mt-3">{inquiries.length}</p>
               <span className="text-[11px] text-slate-500 mt-1 block">All registered prospective leads</span>
             </div>
 
             <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-xl p-5">
               <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">Needs Action (New)</span>
-              <p className="font-playfair text-2xl font-black text-amber-400 mt-3">{countNew}</p>
+              <p className="font-display text-2xl font-black text-amber-400 mt-3">{countNew}</p>
               <span className="text-[11px] text-amber-400/80 flex items-center gap-1 mt-1">
                 <Clock className="w-3 h-3" /> Awaiting sales team call
               </span>
@@ -289,13 +289,13 @@ export default function AdminInquiriesPage() {
 
             <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-xl p-5">
               <span className="text-[10px] font-bold text-blue-400 uppercase tracking-wider block">In Negotiation</span>
-              <p className="font-playfair text-2xl font-black text-blue-400 mt-3">{countContacted}</p>
+              <p className="font-display text-2xl font-black text-blue-400 mt-3">{countContacted}</p>
               <span className="text-[11px] text-slate-500 mt-1 block">Customer contacted / viewing set</span>
             </div>
 
             <div className="bg-[#0e0f14] border border-[#1b1d26] rounded-xl p-5">
               <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Resolved / Closed</span>
-              <p className="font-playfair text-2xl font-black text-emerald-400 mt-3">{countClosed}</p>
+              <p className="font-display text-2xl font-black text-emerald-400 mt-3">{countClosed}</p>
               <span className="text-[11px] text-emerald-400/80 flex items-center gap-1 mt-1">
                 <CheckCircle2 className="w-3 h-3" /> Deal completed or closed
               </span>

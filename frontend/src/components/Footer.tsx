@@ -22,7 +22,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[#08090d] border-t border-[#181a24] text-slate-400 font-poppins text-xs select-none">
+    <footer className="bg-[#08090d] border-t border-[#181a24] text-slate-400 font-sans text-xs select-none">
       
       {/* Upper Main Footer Grid */}
       <div className="max-w-7xl mx-auto px-6 sm:px-10 py-16">
@@ -31,10 +31,10 @@ export default function Footer() {
           {/* Col 1: Brand & Philosophy (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2">
-              <span className="font-playfair text-2xl font-black text-white tracking-wider">
+              <span className="font-display text-2xl font-black text-white tracking-wider">
                 Auto<span className="text-red-600">Mart</span>
               </span>
-              <span className="text-[9px] font-poppins font-bold bg-[#141620] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
+              <span className="text-[9px] font-sans font-bold bg-[#141620] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
                 SHOWROOM
               </span>
             </Link>

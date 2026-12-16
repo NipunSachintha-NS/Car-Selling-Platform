@@ -64,7 +64,7 @@ export default function ContactPage() {
   const waUrl = `https://wa.me/94771234567?text=${waMessage}`;
 
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-poppins pb-24">
+    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans pb-24">
       
       {/* 1. Header Banner */}
       <section className="bg-[#0b0c10] text-white py-16 lg:py-20 border-b border-slate-900 relative overflow-hidden">
@@ -79,7 +79,7 @@ export default function ContactPage() {
               </span>
             </div>
 
-            <h1 className="font-playfair text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+            <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
               Get in Touch<span className="text-red-600">.</span>
             </h1>
 
@@ -106,7 +106,7 @@ export default function ContactPage() {
                 <span>Instant Messaging</span>
               </div>
               
-              <h3 className="font-playfair text-2xl font-bold text-white mb-2">
+              <h3 className="font-display text-2xl font-bold text-white mb-2">
                 Speak on WhatsApp
               </h3>
               <p className="text-xs text-slate-400 leading-relaxed mb-6 font-light">
@@ -194,7 +194,7 @@ export default function ContactPage() {
               <span className="text-xs font-bold uppercase tracking-wider">Leave a Message</span>
             </div>
             
-            <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
               Send Your Inquiry
             </h2>
             <p className="text-xs text-slate-500 mb-8 leading-relaxed">
@@ -204,7 +204,7 @@ export default function ContactPage() {
             {submitted ? (
               <div className="py-12 px-6 bg-emerald-50 border border-emerald-200 rounded-2xl text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h3 className="font-playfair text-xl font-bold text-emerald-950">Inquiry Received Successfully</h3>
+                <h3 className="font-display text-xl font-bold text-emerald-950">Inquiry Received Successfully</h3>
                 <p className="text-xs text-emerald-700 max-w-md mx-auto">
                   Thank you, {formData.customer_name}. Our dealership team has received your message and will reach out to your phone number shortly.
                 </p>

@@ -42,11 +42,11 @@ export default function InventoryFilters() {
   };
 
   return (
-    <aside className="bg-white border border-slate-200/90 rounded-3xl p-6 shadow-sm font-poppins space-y-6">
+    <aside className="bg-white border border-slate-200/90 rounded-3xl p-6 shadow-sm font-sans space-y-6">
       <div className="flex items-center justify-between pb-4 border-b border-slate-100">
         <div className="flex items-center gap-2">
           <Filter className="w-4 h-4 text-red-600" />
-          <h2 className="font-playfair text-lg font-bold text-slate-900">Filter Stock</h2>
+          <h2 className="font-display text-lg font-bold text-slate-900">Filter Stock</h2>
         </div>
         <button
           type="button"

@@ -123,7 +123,7 @@ export default async function HomePage({
   ];
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-poppins">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
       
       {/* 1. Hero Section */}
       <section className="relative flex min-h-[calc(100svh-5rem-1px)] items-center overflow-hidden bg-[#0b0c10] text-white py-16 lg:py-20 border-b border-slate-900">
@@ -145,7 +145,7 @@ export default async function HomePage({
         {/* 4. Section Content */}
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
-            <h1 className="font-playfair text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
               Find, inspect, and acquire your ideal vehicle<span className="text-red-600">.</span>
             </h1>
 
@@ -156,15 +156,15 @@ export default async function HomePage({
             {/* Quick Metrics */}
             <div className="pt-4 grid grid-cols-3 gap-6 border-t border-slate-800/80 max-w-lg">
               <div>
-                <span className="font-playfair text-2xl font-black text-white block">100%</span>
+                <span className="font-display text-2xl font-black text-white block">100%</span>
                 <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Inspected</span>
               </div>
               <div>
-                <span className="font-playfair text-2xl font-black text-white block">Direct</span>
+                <span className="font-display text-2xl font-black text-white block">Direct</span>
                 <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Owner Pricing</span>
               </div>
               <div>
-                <span className="font-playfair text-2xl font-black text-white block">Instant</span>
+                <span className="font-display text-2xl font-black text-white block">Instant</span>
                 <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Inquiry Response</span>
               </div>
             </div>
@@ -179,7 +179,7 @@ export default async function HomePage({
             <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-1">
               Available Inventory
             </span>
-            <h2 className="font-playfair text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="font-display text-3xl font-extrabold text-slate-900 tracking-tight">
               Featured Cars on Sale
             </h2>
           </div>
@@ -230,7 +230,7 @@ export default async function HomePage({
                       </span>
                     </div>
 
-                    <h3 className="font-playfair text-lg font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-red-600 transition-colors">
+                    <h3 className="font-display text-lg font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-red-600 transition-colors">
                       {car.title}
                     </h3>
 
@@ -255,7 +255,7 @@ export default async function HomePage({
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block leading-tight">
                       Price
                     </span>
-                    <span className="font-poppins text-xl font-bold text-slate-900">
+                    <span className="font-sans text-xl font-bold text-slate-900">
                       LKR {(car.price / 100000).toFixed(2)} Lakhs
                     </span>
                   </div>
@@ -284,7 +284,7 @@ export default async function HomePage({
             <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-2">
               Customer Experiences
             </span>
-            <h2 className="font-playfair text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               What Our Clients Say About Us
             </h2>
             <p className="text-sm text-slate-500 mt-3 leading-relaxed">
@@ -314,7 +314,7 @@ export default async function HomePage({
                 </div>
 
                 <div className="pt-5 border-t border-slate-100">
-                  <h4 className="font-playfair font-bold text-base text-slate-900">
+                  <h4 className="font-display font-bold text-base text-slate-900">
                     {t.name}
                   </h4>
                   <div className="flex items-center justify-between mt-1 text-[11px] text-slate-500">

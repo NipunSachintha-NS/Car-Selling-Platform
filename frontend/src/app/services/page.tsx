@@ -155,7 +155,7 @@ const processSteps = [
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-poppins pb-24">
+    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans pb-24">
       
       {/* 1. Header Banner */}
       <section className="bg-[#0b0c10] text-white py-16 lg:py-20 border-b border-slate-900 relative overflow-hidden">
@@ -170,7 +170,7 @@ export default function ServicesPage() {
               </span>
             </div>
 
-            <h1 className="font-playfair text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+            <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
               Our Professional Services<span className="text-red-600">.</span>
             </h1>
 
@@ -187,7 +187,7 @@ export default function ServicesPage() {
           <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-2">
             Automotive Capabilities
           </span>
-          <h2 className="font-playfair text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             How We Assist You
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-2">
@@ -217,7 +217,7 @@ export default function ServicesPage() {
                       {svc.category}
                     </span>
 
-                    <span className="absolute bottom-4 right-4 text-white/50 font-playfair font-black text-2xl">
+                    <span className="absolute bottom-4 right-4 text-white/50 font-display font-black text-2xl">
                       {svc.id}
                     </span>
                   </div>
@@ -228,7 +228,7 @@ export default function ServicesPage() {
                       <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <h3 className="font-playfair text-xl font-bold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+                      <h3 className="font-display text-xl font-bold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
                         {svc.title}
                       </h3>
                     </div>
@@ -271,7 +271,7 @@ export default function ServicesPage() {
             <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-2">
               Simple & Transparent
             </span>
-            <h2 className="font-playfair text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Our 4-Step Workflow
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-2">
@@ -286,10 +286,10 @@ export default function ServicesPage() {
                 className="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 relative flex flex-col justify-between"
               >
                 <div>
-                  <span className="font-playfair text-3xl font-black text-red-600/30 block mb-4">
+                  <span className="font-display text-3xl font-black text-red-600/30 block mb-4">
                     {step.step}
                   </span>
-                  <h4 className="font-playfair font-bold text-base text-slate-900 mb-2">
+                  <h4 className="font-display font-bold text-base text-slate-900 mb-2">
                     {step.title}
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -311,7 +311,7 @@ export default function ServicesPage() {
             <span className="text-xs font-bold text-red-500 uppercase tracking-widest block">
               Direct Service Desk
             </span>
-            <h3 className="font-playfair text-3xl sm:text-4xl font-black text-white leading-tight">
+            <h3 className="font-display text-3xl sm:text-4xl font-black text-white leading-tight">
               Need custom consultation for your vehicle?
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-light">
