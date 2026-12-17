@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${hostGrotesk.variable} ${anybody.variable}`}>
-      <body className="font-sans min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+      <body className="font-sans min-h-screen flex flex-col bg-background text-foreground antialiased">
         <ConditionalNavbar />
         <div className="flex-1">
           {children}

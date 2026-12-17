@@ -35,14 +35,14 @@ export default function FilterBar() {
   };
 
   return (
-    <form onSubmit={applyFilters} className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm mb-10 font-sans">
+    <form onSubmit={applyFilters} className="bg-card border border-border rounded-3xl p-5 shadow-sm mb-10 font-sans">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
         <div>
-          <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">Brand</label>
+          <label className="block text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">Brand</label>
           <select
             value={brand}
             onChange={(e) => setBrand(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 text-xs font-medium rounded-xl px-3.5 py-3 text-slate-800 focus:outline-none focus:border-blue-600 transition"
+            className="w-full bg-muted border border-border text-xs font-medium rounded-xl px-3.5 py-3 text-foreground focus:outline-none focus:border-blue-600 transition"
           >
             <option value="">All Brands</option>
             <option value="Toyota">Toyota</option>
@@ -52,11 +52,11 @@ export default function FilterBar() {
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">Fuel Type</label>
+          <label className="block text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">Fuel Type</label>
           <select
             value={fuelType}
             onChange={(e) => setFuelType(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 text-xs font-medium rounded-xl px-3.5 py-3 text-slate-800 focus:outline-none focus:border-blue-600 transition"
+            className="w-full bg-muted border border-border text-xs font-medium rounded-xl px-3.5 py-3 text-foreground focus:outline-none focus:border-blue-600 transition"
           >
             <option value="">All Fuel Types</option>
             <option value="Petrol">Petrol</option>
@@ -67,13 +67,13 @@ export default function FilterBar() {
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">Max Budget (LKR)</label>
+          <label className="block text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">Max Budget (LKR)</label>
           <input
             type="number"
             placeholder="e.g. 10000000"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 text-xs font-medium rounded-xl px-3.5 py-3 text-slate-800 focus:outline-none focus:border-blue-600 transition"
+            className="w-full bg-muted border border-border text-xs font-medium rounded-xl px-3.5 py-3 text-foreground focus:outline-none focus:border-blue-600 transition"
           />
         </div>
 
@@ -88,7 +88,7 @@ export default function FilterBar() {
           <button
             type="button"
             onClick={resetFilters}
-            className="px-4 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition flex items-center justify-center"
+            className="px-4 bg-muted hover:bg-slate-200 text-muted-foreground rounded-xl transition flex items-center justify-center"
             title="Reset Filters"
           >
             <RotateCcw className="w-4 h-4" />

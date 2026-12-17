@@ -5,124 +5,75 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Car, Menu, X } from 'lucide-react';
 
+const links = [
+  { name: 'Home', href: '/' },
+  { name: 'Inventory', href: '/inventory' },
+  { name: 'Services', href: '/services' },
+  { name: 'Contact', href: '/contact' },
+];
+
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const leftLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Inventory', href: '/inventory' },
-  ];
-
-  const rightLinks = [
-    { name: 'Services', href: '/services' },
-    { name: 'Contact', href: '/contact' },
-  ];
-
-  const isLinkActive = (href: string) => {
-    if (href === '/') return pathname === '/';
-    return pathname.startsWith(href);
-  };
+  const isLinkActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          
-          {/* Left Navigation Links */}
-          <nav className="hidden md:contents">
-            {leftLinks.map((link) => {
-              const active = isLinkActive(link.href);
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-base lg:text-lg font-medium tracking-wide transition-colors duration-150 ${
-                    active
-                      ? 'text-red-600 font-semibold'
-                      : 'text-slate-600 hover:text-red-600'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </nav>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="AutoMart home">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-strong">
+            <Car className="h-5 w-5 text-white" aria-hidden="true" />
+          </span>
+          <span className="font-display text-xl font-bold leading-none tracking-tight">
+            AUTO<span className="text-brand">MART</span>
+          </span>
+        </Link>
 
-          {/* Centered Brand Logo */}
-          <div className="flex-shrink-0 flex items-center justify-center">
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-10 h-10 rounded-2xl bg-red-600 flex items-center justify-center shadow-md shadow-red-500/20 group-hover:scale-105 transition-transform">
-                <Car className="w-5 h-5 text-white" />
-              </div>
-              <div className="text-center sm:text-left">
-                <span className="font-display text-2xl font-black tracking-tight text-slate-900 block leading-none">
-                  AUTO<span className="text-red-600">MART</span>
-                </span>
-                <span className="font-sans text-[9px] font-semibold text-slate-400 uppercase tracking-widest block mt-1">
-                  Car Selling Platform
-                </span>
-              </div>
-            </Link>
-          </div>
-
-          {/* Right Navigation Links */}
-          <nav className="hidden md:contents">
-            {rightLinks.map((link) => {
-              const active = isLinkActive(link.href);
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-base lg:text-lg font-medium tracking-wide transition-colors duration-150 ${
-                    active
-                      ? 'text-red-600 font-semibold'
-                      : 'text-slate-600 hover:text-red-600'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-
-          </nav>
-
-          {/* Mobile Hamburger Button */}
-          <div className="flex md:hidden">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-slate-600 hover:text-red-600 hover:bg-red-50 transition"
-              aria-label="Toggle menu"
+        <nav aria-label="Main" className="ml-6 hidden items-center gap-1 md:flex">
+          {links.map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              aria-current={isLinkActive(link.href) ? 'page' : undefined}
+              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-white/5 hover:text-foreground aria-[current=page]:text-brand"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+              {link.name}
+            </Link>
+          ))}
+        </nav>
 
-        </div>
+        <Link
+          href="/inventory"
+          className="ml-auto inline-flex h-9 items-center rounded-lg bg-brand-strong px-4 text-sm font-bold text-white transition-colors hover:bg-red-700"
+        >
+          Buy a car
+        </Link>
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="-mr-2 rounded-lg p-2 hover:bg-white/5 md:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
+        >
+          {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
 
-      {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 space-y-3 font-sans">
-          <div className="space-y-1">
-            {[...leftLinks, ...rightLinks].map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                aria-current={isLinkActive(link.href) ? 'page' : undefined}
-                className={`block px-3 py-2.5 rounded-xl text-lg font-medium transition ${
-                  isLinkActive(link.href)
-                    ? 'bg-red-50 text-red-600 font-semibold'
-                    : 'text-slate-700 hover:bg-red-50 hover:text-red-600'
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
-
-        </div>
+        <nav aria-label="Mobile" className="space-y-1 border-t border-border bg-background px-4 py-3 md:hidden">
+          {links.map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              aria-current={isLinkActive(link.href) ? 'page' : undefined}
+              className="block rounded-lg px-3 py-3 text-base font-medium hover:bg-white/5 aria-[current=page]:text-brand"
+            >
+              {link.name}
+            </Link>
+          ))}
+        </nav>
       )}
     </header>
   );

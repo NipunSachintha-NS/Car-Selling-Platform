@@ -155,26 +155,26 @@ const processSteps = [
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans pb-24">
+    <main className="min-h-screen bg-background text-foreground font-sans pb-24">
       
       {/* 1. Header Banner */}
-      <section className="bg-[#0b0c10] text-white py-16 lg:py-20 border-b border-slate-900 relative overflow-hidden">
+      <section className="bg-surface-section text-white py-16 lg:py-20 border-b border-border relative overflow-hidden">
         <div className="absolute top-1/2 right-10 -translate-y-1/2 w-96 h-96 bg-red-600/10 rounded-full blur-[130px] pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-8 h-0.5 bg-red-600" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400">
+              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted-foreground">
                 End-To-End Automotive Solutions
               </span>
             </div>
 
             <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
-              Our Professional Services<span className="text-red-600">.</span>
+              Our Professional Services<span className="text-brand">.</span>
             </h1>
 
-            <p className="text-slate-400 text-xs sm:text-sm mt-4 leading-relaxed max-w-2xl font-normal">
+            <p className="text-muted-foreground text-xs sm:text-sm mt-4 leading-relaxed max-w-2xl font-normal">
               Whether you are acquiring a verified Japanese hybrid, arranging credit facilities, or handling complex RMV documentation, AutoMart provides transparent end-to-end execution.
             </p>
           </div>
@@ -184,13 +184,13 @@ export default function ServicesPage() {
       {/* 2. Comprehensive Service Offerings */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-2">
+          <span className="text-xs font-bold text-brand uppercase tracking-widest block mb-2">
             Automotive Capabilities
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
             How We Assist You
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-2">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-2">
             Every service is calibrated to ensure maximum buyer transparency and complete peace of mind.
           </p>
         </div>
@@ -201,11 +201,11 @@ export default function ServicesPage() {
             return (
               <article
                 key={svc.id}
-                className="bg-white border border-slate-200/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/60 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-card border border-border rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-brand/40 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   {/* Service Image Banner */}
-                  <div className="relative h-48 sm:h-56 w-full bg-slate-900 overflow-hidden">
+                  <div className="relative h-48 sm:h-56 w-full bg-muted overflow-hidden">
                     <img
                       src={svc.image}
                       alt={svc.title}
@@ -225,23 +225,23 @@ export default function ServicesPage() {
                   {/* Body Content */}
                   <div className="p-7">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
+                      <div className="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <h3 className="font-display text-xl font-bold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+                      <h3 className="font-display text-xl font-bold text-foreground leading-snug group-hover:text-brand transition-colors">
                         {svc.title}
                       </h3>
                     </div>
 
-                    <p className="text-xs text-slate-600 leading-relaxed mt-3">
+                    <p className="text-xs text-muted-foreground leading-relaxed mt-3">
                       {svc.summary}
                     </p>
 
                     {/* Feature Highlights */}
-                    <div className="mt-5 pt-5 border-t border-slate-100 space-y-2.5">
+                    <div className="mt-5 pt-5 border-t border-border space-y-2.5">
                       {svc.highlights.map((point, idx) => (
-                        <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+                        <div key={idx} className="flex items-start gap-2.5 text-xs text-foreground/80">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
                           <span>{point}</span>
                         </div>
                       ))}
@@ -249,10 +249,10 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                <div className="px-7 pb-6 pt-2 border-t border-slate-50 flex items-center justify-between">
+                <div className="px-7 pb-6 pt-2 border-t border-border flex items-center justify-between">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 hover:text-red-700 uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:text-brand uppercase tracking-wider transition-colors"
                   >
                     <span>Request Service</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -265,16 +265,16 @@ export default function ServicesPage() {
       </section>
 
       {/* 3. The 4-Step Process Strip */}
-      <section className="bg-white border-y border-slate-200 mt-24 py-20">
+      <section className="bg-card border-y border-border mt-24 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-2">
+            <span className="text-xs font-bold text-brand uppercase tracking-widest block mb-2">
               Simple & Transparent
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
               Our 4-Step Workflow
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-2">
+            <p className="text-xs sm:text-sm text-muted-foreground mt-2">
               From the initial inquiry to final handover, every milestone is monitored for your security.
             </p>
           </div>
@@ -283,16 +283,16 @@ export default function ServicesPage() {
             {processSteps.map((step) => (
               <div 
                 key={step.step}
-                className="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 relative flex flex-col justify-between"
+                className="bg-muted border border-border rounded-3xl p-6 relative flex flex-col justify-between"
               >
                 <div>
-                  <span className="font-display text-3xl font-black text-red-600/30 block mb-4">
+                  <span className="font-display text-3xl font-black text-brand/40 block mb-4">
                     {step.step}
                   </span>
-                  <h4 className="font-display font-bold text-base text-slate-900 mb-2">
+                  <h4 className="font-display font-bold text-base text-foreground mb-2">
                     {step.title}
                   </h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-muted-foreground leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
@@ -304,17 +304,17 @@ export default function ServicesPage() {
 
       {/* 4. Bottom Call-To-Action Card */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
-        <div className="bg-[#0b0c10] text-white rounded-[2.5rem] p-8 sm:p-14 border border-white/10 relative overflow-hidden shadow-2xl">
+        <div className="bg-surface-section text-white rounded-[2.5rem] p-8 sm:p-14 border border-white/10 relative overflow-hidden shadow-2xl">
           <div className="absolute -bottom-10 -right-10 w-96 h-96 bg-red-600/20 rounded-full blur-[120px] pointer-events-none" />
           
           <div className="relative z-10 max-w-2xl space-y-4">
-            <span className="text-xs font-bold text-red-500 uppercase tracking-widest block">
+            <span className="text-xs font-bold text-brand uppercase tracking-widest block">
               Direct Service Desk
             </span>
             <h3 className="font-display text-3xl sm:text-4xl font-black text-white leading-tight">
               Need custom consultation for your vehicle?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-light">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-light">
               Speak directly with our automobile technicians and finance advisors to discuss leasing, inspections, or auction sheet audits.
             </p>
 

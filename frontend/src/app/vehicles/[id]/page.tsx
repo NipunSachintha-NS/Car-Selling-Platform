@@ -69,19 +69,19 @@ export default async function VehicleDetailPage({
   const waUrl = `https://wa.me/94771234567?text=${waMessage}`;
 
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans pb-24">
+    <main className="min-h-screen bg-background text-foreground font-sans pb-24">
       
       {/* Top Breadcrumb Bar */}
-      <div className="bg-white border-b border-slate-200">
+      <div className="bg-card border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link
             href="/inventory"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-red-600 transition"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-brand transition"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Inventory</span>
           </Link>
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+          <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
             Stock Ref #{vehicle.id.toString().padStart(4, '0')}
           </span>
         </div>
@@ -101,93 +101,93 @@ export default async function VehicleDetailPage({
             />
 
             {/* Vehicle Title & Header Details */}
-            <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-border">
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
-                    <span className="text-xs font-bold text-red-600 uppercase tracking-wider">{vehicle.brand}</span>
+                    <span className="text-xs font-bold text-brand uppercase tracking-wider">{vehicle.brand}</span>
                     <span className="text-slate-300">&bull;</span>
-                    <span className="text-xs font-medium text-slate-500">{vehicle.model}</span>
+                    <span className="text-xs font-medium text-muted-foreground">{vehicle.model}</span>
                   </div>
-                  <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-slate-900">
+                  <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-foreground">
                     {vehicle.title}
                   </h1>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-2">
+                    <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
                     <span>Location: <strong>{vehicle.location}</strong></span>
                   </div>
                 </div>
 
                 <div className="text-left sm:text-right">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block leading-tight">
                     Direct Asking Price
                   </span>
-                  <span className="font-sans text-3xl font-bold text-red-600">
+                  <span className="font-sans text-3xl font-bold text-brand">
                     LKR {(vehicle.price / 100000).toFixed(2)} Lakhs
                   </span>
-                  <span className="text-[11px] font-medium text-slate-400 block mt-0.5">
+                  <span className="text-[11px] font-medium text-muted-foreground block mt-0.5">
                     Rs. {Number(vehicle.price).toLocaleString()}
                   </span>
                 </div>
               </div>
 
               {/* Primary Key Specifications Bar */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6 border-b border-slate-100">
-                <div className="p-4 bg-slate-50 rounded-2xl">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Mileage</span>
-                  <span className="text-sm font-bold text-slate-800 mt-1 flex items-center gap-1.5">
-                    <Gauge className="w-4 h-4 text-red-600" />
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6 border-b border-border">
+                <div className="p-4 bg-muted rounded-2xl">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Mileage</span>
+                  <span className="text-sm font-bold text-foreground mt-1 flex items-center gap-1.5">
+                    <Gauge className="w-4 h-4 text-brand" />
                     {vehicle.mileage.toLocaleString()} km
                   </span>
                 </div>
 
-                <div className="p-4 bg-slate-50 rounded-2xl">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Powertrain</span>
-                  <span className="text-sm font-bold text-slate-800 mt-1 flex items-center gap-1.5">
-                    <Fuel className="w-4 h-4 text-red-600" />
+                <div className="p-4 bg-muted rounded-2xl">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Powertrain</span>
+                  <span className="text-sm font-bold text-foreground mt-1 flex items-center gap-1.5">
+                    <Fuel className="w-4 h-4 text-brand" />
                     {vehicle.fuel_type}
                   </span>
                 </div>
 
-                <div className="p-4 bg-slate-50 rounded-2xl">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Year</span>
-                  <span className="text-sm font-bold text-slate-800 mt-1 flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-red-600" />
+                <div className="p-4 bg-muted rounded-2xl">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Year</span>
+                  <span className="text-sm font-bold text-foreground mt-1 flex items-center gap-1.5">
+                    <Calendar className="w-4 h-4 text-brand" />
                     {vehicle.manufacture_year}
                   </span>
                 </div>
 
-                <div className="p-4 bg-slate-50 rounded-2xl">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Gearbox</span>
-                  <span className="text-sm font-bold text-slate-800 mt-1 flex items-center gap-1.5">
-                    <Settings className="w-4 h-4 text-red-600" />
+                <div className="p-4 bg-muted rounded-2xl">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Gearbox</span>
+                  <span className="text-sm font-bold text-foreground mt-1 flex items-center gap-1.5">
+                    <Settings className="w-4 h-4 text-brand" />
                     {vehicle.transmission}
                   </span>
                 </div>
               </div>
 
               {/* Extended Technical Specs Table */}
-              <div className="py-6 border-b border-slate-100">
-                <h3 className="font-display text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                  <Car className="w-5 h-5 text-red-600" />
+              <div className="py-6 border-b border-border">
+                <h3 className="font-display text-lg font-bold text-foreground mb-4 flex items-center gap-2">
+                  <Car className="w-5 h-5 text-brand" />
                   <span>Technical Specifications</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-xs">
-                  <div className="flex justify-between py-2 border-b border-slate-100">
-                    <span className="text-slate-500 font-medium">Body Type</span>
-                    <span className="font-semibold text-slate-900">{vehicle.body_type || 'Sedan'}</span>
+                  <div className="flex justify-between py-2 border-b border-border">
+                    <span className="text-muted-foreground font-medium">Body Type</span>
+                    <span className="font-semibold text-foreground">{vehicle.body_type || 'Sedan'}</span>
                   </div>
-                  <div className="flex justify-between py-2 border-b border-slate-100">
-                    <span className="text-slate-500 font-medium">Displacement</span>
-                    <span className="font-semibold text-slate-900">{vehicle.engine_capacity_cc || '1500'} CC</span>
+                  <div className="flex justify-between py-2 border-b border-border">
+                    <span className="text-muted-foreground font-medium">Displacement</span>
+                    <span className="font-semibold text-foreground">{vehicle.engine_capacity_cc || '1500'} CC</span>
                   </div>
-                  <div className="flex justify-between py-2 border-b border-slate-100">
-                    <span className="text-slate-500 font-medium">Registration Status</span>
-                    <span className="font-semibold text-slate-900">{vehicle.status}</span>
+                  <div className="flex justify-between py-2 border-b border-border">
+                    <span className="text-muted-foreground font-medium">Registration Status</span>
+                    <span className="font-semibold text-foreground">{vehicle.status}</span>
                   </div>
-                  <div className="flex justify-between py-2 border-b border-slate-100">
-                    <span className="text-slate-500 font-medium">Inspection Status</span>
-                    <span className="font-semibold text-emerald-600 flex items-center gap-1">
+                  <div className="flex justify-between py-2 border-b border-border">
+                    <span className="text-muted-foreground font-medium">Inspection Status</span>
+                    <span className="font-semibold text-emerald-400 flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Certified Clean
                     </span>
                   </div>
@@ -195,12 +195,12 @@ export default async function VehicleDetailPage({
               </div>
 
               {/* Seller Notes & Description */}
-              <div className="py-6 border-b border-slate-100">
-                <h3 className="font-display text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-red-600" />
+              <div className="py-6 border-b border-border">
+                <h3 className="font-display text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-brand" />
                   <span>Vehicle Overview &amp; History</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line font-normal">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-line font-normal">
                   {vehicle.description || 'Verified unit with authentic mileage records, original documentation, and clear transfer titles ready for immediate handover.'}
                 </p>
               </div>
@@ -208,13 +208,13 @@ export default async function VehicleDetailPage({
               {/* Equipment & Features */}
               {vehicle.features && vehicle.features.length > 0 && (
                 <div className="pt-6">
-                  <h3 className="font-display text-lg font-bold text-slate-900 mb-4">
+                  <h3 className="font-display text-lg font-bold text-foreground mb-4">
                     Features &amp; Installed Options
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     {vehicle.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-xs font-medium text-slate-700 bg-slate-50 px-3 py-2 rounded-xl">
-                        <CheckCircle2 className="w-4 h-4 text-red-600 flex-shrink-0" />
+                      <div key={idx} className="flex items-center gap-2 text-xs font-medium text-foreground/80 bg-muted px-3 py-2 rounded-xl">
+                        <CheckCircle2 className="w-4 h-4 text-brand flex-shrink-0" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -241,15 +241,15 @@ export default async function VehicleDetailPage({
             </a>
 
             {/* Inquiry Card Form */}
-            <div className="bg-white border border-slate-200/90 rounded-3xl p-7 shadow-sm">
+            <div className="bg-card border border-border rounded-3xl p-7 shadow-sm">
               <div className="mb-6">
-                <span className="text-[10px] font-bold text-red-600 uppercase tracking-widest block mb-1">
+                <span className="text-[10px] font-bold text-brand uppercase tracking-widest block mb-1">
                   Schedule an Inspection
                 </span>
-                <h3 className="font-display text-xl font-bold text-slate-900">
+                <h3 className="font-display text-xl font-bold text-foreground">
                   Book a Viewing
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Submit your contact details and our manager will arrange an on-site mechanical inspection.
                 </p>
               </div>
@@ -258,20 +258,20 @@ export default async function VehicleDetailPage({
             </div>
 
             {/* Assurance Card */}
-            <div className="bg-[#0b0c10] text-white border border-white/10 rounded-3xl p-6 space-y-4 shadow-xl">
-              <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest block">
+            <div className="bg-surface-section text-white border border-white/10 rounded-3xl p-6 space-y-4 shadow-xl">
+              <span className="text-[10px] font-bold text-brand uppercase tracking-widest block">
                 AutoMart Inspection Seal
               </span>
 
               <div className="flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                <ShieldCheck className="w-5 h-5 text-brand flex-shrink-0 mt-0.5" />
                 <p className="text-[11px] text-slate-300 leading-snug">
                   Chassis and original odometer verified. Any third-party inspection center welcomed.
                 </p>
               </div>
 
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-brand flex-shrink-0 mt-0.5" />
                 <p className="text-[11px] text-slate-300 leading-snug">
                   Transfer documents pre-checked with no outstanding financial liens or taxes.
                 </p>

@@ -19,7 +19,7 @@ export default function VehicleGallery({ primaryImage, galleryImages, title }: G
   return (
     <div className="space-y-4 font-sans">
       {/* Main Large Display Image */}
-      <div className="relative h-80 sm:h-[480px] w-full rounded-3xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm">
+      <div className="relative h-80 sm:h-[480px] w-full rounded-3xl overflow-hidden bg-muted border border-border shadow-sm">
         <img
           src={activeImage}
           alt={title}
@@ -38,7 +38,7 @@ export default function VehicleGallery({ primaryImage, galleryImages, title }: G
               className={`relative h-20 w-28 flex-shrink-0 rounded-2xl overflow-hidden border-2 transition-all ${
                 activeImage === img
                   ? 'border-red-600 ring-2 ring-red-600/30 scale-95'
-                  : 'border-slate-200 opacity-70 hover:opacity-100'
+                  : 'border-border opacity-70 hover:opacity-100'
               }`}
             >
               <img src={img} alt={`Preview ${idx + 1}`} className="w-full h-full object-cover" />

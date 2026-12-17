@@ -44,10 +44,10 @@ export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: nu
 
   if (submitted) {
     return (
-      <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-3xl text-center space-y-3 font-sans">
-        <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-        <h4 className="font-display text-lg font-bold text-emerald-950">Inquiry Received</h4>
-        <p className="text-xs text-emerald-700 leading-relaxed">
+      <div className="p-6 bg-emerald-500/10 border border-emerald-500/30 rounded-3xl text-center space-y-3 font-sans">
+        <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
+        <h4 className="font-display text-lg font-bold text-emerald-400">Inquiry Received</h4>
+        <p className="text-xs text-emerald-400 leading-relaxed">
           Your inspection request for this vehicle has been routed to our duty manager. We will contact your phone number shortly.
         </p>
       </div>
@@ -57,7 +57,7 @@ export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: nu
   return (
     <form onSubmit={handleSubmit} className="space-y-4 font-sans">
       <div>
-        <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+        <label className="block text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1.5">
           Full Name *
         </label>
         <input
@@ -66,12 +66,12 @@ export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: nu
           value={formData.customer_name}
           onChange={(e) => setFormData({ ...formData, customer_name: e.target.value })}
           placeholder="e.g. Kasun Fernando"
-          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs font-medium text-slate-800 focus:outline-none focus:border-red-600 transition"
+          className="w-full bg-muted border border-border rounded-xl px-3.5 py-3 text-xs font-medium text-foreground focus:outline-none focus:border-red-600 transition"
         />
       </div>
 
       <div>
-        <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+        <label className="block text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1.5">
           Phone Number *
         </label>
         <input
@@ -80,12 +80,12 @@ export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: nu
           value={formData.phone_number}
           onChange={(e) => setFormData({ ...formData, phone_number: e.target.value })}
           placeholder="077 123 4567"
-          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs font-medium text-slate-800 focus:outline-none focus:border-red-600 transition"
+          className="w-full bg-muted border border-border rounded-xl px-3.5 py-3 text-xs font-medium text-foreground focus:outline-none focus:border-red-600 transition"
         />
       </div>
 
       <div>
-        <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+        <label className="block text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1.5">
           Email Address
         </label>
         <input
@@ -93,12 +93,12 @@ export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: nu
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           placeholder="name@email.com"
-          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs font-medium text-slate-800 focus:outline-none focus:border-red-600 transition"
+          className="w-full bg-muted border border-border rounded-xl px-3.5 py-3 text-xs font-medium text-foreground focus:outline-none focus:border-red-600 transition"
         />
       </div>
 
       <div>
-        <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+        <label className="block text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1.5">
           Inquiry Message
         </label>
         <textarea
@@ -106,21 +106,21 @@ export default function InquiryForm({ vehicleId, vehicleTitle }: { vehicleId: nu
           required
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs font-medium text-slate-800 focus:outline-none focus:border-red-600 transition resize-none"
+          className="w-full bg-muted border border-border rounded-xl p-3.5 text-xs font-medium text-foreground focus:outline-none focus:border-red-600 transition resize-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full py-3.5 bg-slate-900 hover:bg-red-600 disabled:opacity-50 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-md flex items-center justify-center gap-2"
+        className="w-full py-3.5 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-md flex items-center justify-center gap-2"
       >
         <Send className="w-4 h-4" />
         <span>{submitting ? 'Submitting...' : 'Submit Inspection Request'}</span>
       </button>
 
-      <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400 pt-1">
-        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+      <div className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground pt-1">
+        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
         <span>Your data is protected. Zero broker harassment.</span>
       </div>
     </form>
