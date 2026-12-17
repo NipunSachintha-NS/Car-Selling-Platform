@@ -9,6 +9,7 @@ import {
   Settings, 
   MapPin, 
   CheckCircle2, 
+  CreditCard,
   MessageSquare, 
   ShieldCheck, 
   Car,
@@ -16,6 +17,8 @@ import {
 } from 'lucide-react';
 import VehicleGallery from './VehicleGallery';
 import InquiryForm from './InquiryForm';
+import CardMarks from '@/components/CardMarks';
+import { formatLakhs } from '@/lib/catalog';
 
 interface VehicleDetail {
   id: number;
@@ -229,6 +232,30 @@ export default async function VehicleDetailPage({
           {/* Right Column: Inquiries, WhatsApp & Buyer Assurances (4 cols) */}
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
             
+            {/* Buy by card */}
+            <div className="bg-surface-raised border border-border rounded-3xl p-6">
+              <span className="text-sm text-muted-foreground">Price</span>
+              <p className="text-2xl font-bold">{formatLakhs(vehicle.price)}</p>
+              {vehicle.status === 'Available' ? (
+                <>
+                  <Link
+                    href={`/checkout/${vehicle.id}`}
+                    className="mt-4 flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-brand-strong text-base font-bold text-white transition-colors hover:bg-red-700"
+                  >
+                    <CreditCard className="h-5 w-5" /> Buy now
+                  </Link>
+                  <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+                    <span>Secure card payment by PayHere</span>
+                    <CardMarks />
+                  </div>
+                </>
+              ) : (
+                <p className="mt-4 rounded-2xl bg-muted py-3.5 text-center font-bold">
+                  {vehicle.status === 'Sold' ? 'This car has been sold' : 'This car is reserved'}
+                </p>
+              )}
+            </div>
+
             {/* Quick WhatsApp Chat Button */}
             <a
               href={waUrl}

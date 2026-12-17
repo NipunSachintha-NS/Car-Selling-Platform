@@ -7,6 +7,7 @@
 - 🔍 **Smart Inventory Search** - Filter by keyword, brand, fuel type, transmission and budget (LKR).
 - 🚘 **Vehicle Details** - Full specs, features, photos and a viewing request form.
 - 🤖 **AI Showroom Assistant** - Chat to find cars ("hybrid SUV under 150 lakhs"), ask follow-ups ("price of that car") and get buying guidance.
+- 💳 **Card Payment** - Buy a car online with Visa or Mastercard through PayHere.
 - 📩 **Inquiry & Lead Management** - Customer inquiries go to staff, who track them as New → Contacted → Closed.
 - 🧑‍💼 **Staff ERP Dashboard** - Add, edit and delete vehicles, upload images and view stock and lead stats.
 - 💬 **WhatsApp Action** - Contact the showroom directly about a vehicle.
@@ -53,6 +54,22 @@ Make sure `frontend/.env.local` points to your backend, then restart `npm run de
 ```env
 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 API_URL=http://127.0.0.1:8000
+```
+
+## 💳 Card Payments (PayHere)
+**Buy now** → buyer details → PayHere card page → the order is marked paid and the car is marked Sold. Staff see orders at `/admin/orders`.
+
+To try it locally without a PayHere account, set `PAYHERE_FAKE=true` in `backend/.env`. Card `4111 1111 1111 1111` is approved and `4000 0000 0000 0002` is declined.
+
+To take real payments, set these in `backend/.env`:
+```env
+APP_ENV=production
+APP_URL=https://your-public-api        # PayHere sends results to APP_URL/api/payhere/notify
+FRONTEND_URL=https://your-website
+PAYHERE_MERCHANT_ID=
+PAYHERE_MERCHANT_SECRET=
+PAYHERE_SANDBOX=false
+PAYHERE_FAKE=false
 ```
 
 ## 📂 Project Structure
