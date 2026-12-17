@@ -3,21 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { 
-  LayoutDashboard, 
-  Car, 
-  Inbox, 
-  PlusCircle, 
-  Search, 
-  Trash2, 
-  Edit3, 
-  ExternalLink, 
-  RefreshCw, 
-  X, 
+import {
+  Car,
+  PlusCircle,
+  Search,
+  Trash2,
+  Edit3,
+  ExternalLink,
+  RefreshCw,
+  X,
   UploadCloud,
   ImageIcon,
-  LogOut
 } from 'lucide-react';
+import AdminSidebar from '@/components/AdminSidebar';
 import { apiFetch, authFetch } from '@/lib/api';
 
 interface Vehicle {
@@ -342,75 +340,15 @@ export default function AdminVehiclesPage() {
     <div className="min-h-screen bg-[#070709] text-slate-200 flex font-sans text-xs select-none antialiased">
       
       {/* 1. Left ERP Sidebar */}
-      <aside className="w-56 bg-[#0c0d11] border-r border-[#1a1b22] flex flex-col justify-between flex-shrink-0">
-        <div>
-          <div className="h-14 px-4 flex items-center justify-between border-b border-[#1a1b22]">
-            <Link href="/admin" className="font-display text-base font-black text-white tracking-wider flex items-center gap-1.5">
-              <span>Auto</span><span className="text-red-600">Mart</span>
-              <span className="text-[9px] font-sans font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
-                ERP
-              </span>
-            </Link>
-          </div>
-
-          <div className="p-3 space-y-5">
-            <div>
-              <span className="text-[10px] uppercase font-bold text-slate-600 px-2 tracking-wider block mb-1">
-                Main
-              </span>
-              <Link 
-                href="/admin" 
-                className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
-              >
-                <LayoutDashboard className="w-3.5 h-3.5" />
-                <span>Dashboard</span>
-              </Link>
-            </div>
-
-            <div>
-              <span className="text-[10px] uppercase font-bold text-slate-600 px-2 tracking-wider block mb-1">
-                Dealership
-              </span>
-              <div className="space-y-0.5">
-                <Link 
-                  href="/admin/vehicles" 
-                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#181a24] text-white font-semibold"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Car className="w-3.5 h-3.5 text-red-500" />
-                    <span>Manage Stock</span>
-                  </div>
-                  <span className="text-[10px] font-sans text-slate-400">{vehicles.length}</span>
-                </Link>
-
-                <Link 
-                  href="/admin/inquiries" 
-                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Inbox className="w-3.5 h-3.5" />
-                    <span>Inquiries Desk</span>
-                  </div>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="p-3 border-t border-[#1a1b22]">
-          <Link
-            href="/admin/login"
-            onClick={() => {
-              localStorage.removeItem('admin_token');
-              localStorage.removeItem('admin_user');
-            }}
-            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-white/5 transition"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Logout</span>
-          </Link>
-        </div>
-      </aside>
+      <AdminSidebar
+        active="vehicles"
+        stockCount={vehicles.length}
+        onLogout={() => {
+          localStorage.removeItem('admin_token');
+          localStorage.removeItem('admin_user');
+          router.push('/admin/login');
+        }}
+      />
 
       {/* 2. Main Desk View */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">

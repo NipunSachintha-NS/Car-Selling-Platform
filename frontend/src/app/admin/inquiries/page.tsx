@@ -3,19 +3,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { 
-  LayoutDashboard,
-  Car, 
-  Inbox, 
-  RefreshCw, 
-  CheckCircle2, 
-  Clock, 
-  Phone, 
-  Mail, 
-  ExternalLink, 
+import {
+  Inbox,
+  RefreshCw,
+  CheckCircle2,
+  Clock,
+  Phone,
+  Mail,
+  ExternalLink,
   Search,
-  LogOut
 } from 'lucide-react';
+import AdminSidebar from '@/components/AdminSidebar';
 import { apiFetch, authFetch } from '@/lib/api';
 
 interface Inquiry {
@@ -161,93 +159,7 @@ export default function AdminInquiriesPage() {
     <div className="min-h-screen bg-[#070709] text-slate-200 flex font-sans text-xs select-none">
       
       {/* 1. Standardized ERP Sidebar */}
-      <aside className="w-56 bg-[#0c0d11] border-r border-[#1a1b22] flex flex-col justify-between flex-shrink-0">
-        <div>
-          {/* Logo Brand Header */}
-          <div className="h-14 px-4 flex items-center justify-between border-b border-[#1a1b22]">
-            <Link href="/admin" className="font-display text-base font-black text-white tracking-wider flex items-center gap-1.5">
-              <span>Auto</span><span className="text-red-600">Mart</span>
-              <span className="text-[9px] font-sans font-bold bg-[#1b1d26] text-slate-400 px-1.5 py-0.5 rounded border border-white/5">
-                ERP
-              </span>
-            </Link>
-          </div>
-
-          <div className="p-3 space-y-5">
-            {/* Core Section */}
-            <div>
-              <span className="text-[10px] uppercase font-bold text-slate-600 px-2 tracking-wider block mb-1">
-                Main
-              </span>
-              <Link 
-                href="/admin" 
-                className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
-              >
-                <LayoutDashboard className="w-3.5 h-3.5" />
-                <span>Dashboard</span>
-              </Link>
-            </div>
-
-            {/* Dealership Operations */}
-            <div>
-              <span className="text-[10px] uppercase font-bold text-slate-600 px-2 tracking-wider block mb-1">
-                Dealership
-              </span>
-              <div className="space-y-0.5">
-                <Link 
-                  href="/admin/vehicles" 
-                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Car className="w-3.5 h-3.5" />
-                    <span>Manage Stock</span>
-                  </div>
-                </Link>
-
-                <Link 
-                  href="/admin/inquiries" 
-                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#181a24] text-white font-semibold"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Inbox className="w-3.5 h-3.5 text-red-500" />
-                    <span>Inquiries Desk</span>
-                  </div>
-                  {countNew > 0 && (
-                    <span className="text-[9px] font-bold bg-red-600/20 text-red-400 px-1.5 py-0.2 rounded-full">
-                      {countNew}
-                    </span>
-                  )}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* User Card & Logout */}
-        <div className="p-3 border-t border-[#1a1b22] space-y-2">
-          <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-[#14151c] border border-white/5">
-            <div className="w-6 h-6 rounded-full bg-red-600 text-white font-bold flex items-center justify-center text-[10px] uppercase">
-              {currentUser?.name ? currentUser.name.charAt(0) : 'A'}
-            </div>
-            <div className="flex-1 truncate">
-              <span className="text-white block font-semibold leading-tight truncate">
-                {currentUser?.name || 'Operator'}
-              </span>
-              <span className="text-[10px] text-slate-500 block leading-tight capitalize truncate">
-                {currentUser?.role ? `${currentUser.role} Desk` : 'Duty Manager'}
-              </span>
-            </div>
-          </div>
-
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-white/5 transition text-[11px]"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
-          </button>
-        </div>
-      </aside>
+      <AdminSidebar active="inquiries" user={currentUser} newLeads={countNew} onLogout={handleLogout} />
 
       {/* 2. Main Dashboard Area */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
