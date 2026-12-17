@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { FlaskConical, Lock } from 'lucide-react';
 import CardMarks from '@/components/CardMarks';
 import CheckoutSteps from '@/components/CheckoutSteps';
+import Logo from '@/components/Logo';
 import { apiFetch } from '@/lib/api';
 import { formatRupees } from '@/lib/catalog';
 import type { OrderStatus } from '@/lib/orders';
@@ -95,8 +96,11 @@ export default function TestCardForm({ order }: { order: OrderStatus }) {
 
   return (
     <main className="mx-auto max-w-xl px-4 py-8 sm:px-6 lg:py-12">
-      <CheckoutSteps current={1} />
-      <h1 className="mt-4 text-3xl font-bold tracking-tight">Card payment</h1>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <Logo />
+        <CheckoutSteps current={1} />
+      </div>
+      <h1 className="text-3xl font-bold tracking-tight">Card payment</h1>
 
       <p className="mt-5 flex items-start gap-2 rounded-xl bg-amber-500/15 px-4 py-3 text-sm text-amber-300">
         <FlaskConical className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

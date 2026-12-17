@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { isStandalonePage } from '@/lib/site-chrome';
 import { apiFetch } from '@/lib/api';
 import { 
   Bot, 
@@ -41,7 +42,7 @@ export function askAssistant(question: string) {
 export default function AiAssistantDrawer() {
   const pathname = usePathname();
 
-  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+  if (isStandalonePage(pathname)) {
     return null;
   }
 

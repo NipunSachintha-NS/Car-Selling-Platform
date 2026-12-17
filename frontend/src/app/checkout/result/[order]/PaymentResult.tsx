@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CircleAlert, CircleCheck, CircleX, LoaderCircle } from 'lucide-react';
 import CheckoutSteps from '@/components/CheckoutSteps';
+import Logo from '@/components/Logo';
 import { formatRupees } from '@/lib/catalog';
 import { fetchOrder, type OrderStatus } from '@/lib/orders';
 
@@ -77,8 +78,11 @@ export default function PaymentResult({ initialOrder, cancelled }: { initialOrde
 
   return (
     <main className="mx-auto max-w-xl px-4 py-10 sm:px-6 lg:py-16">
-      <CheckoutSteps current={2} />
-      <div className="mt-6 rounded-2xl border border-border bg-card p-6 sm:p-10">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <Logo />
+        <CheckoutSteps current={2} />
+      </div>
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-10">
         <div role="status">
           <Icon className={`h-12 w-12 ${tone}`} aria-hidden="true" />
           <h1 className="mt-5 text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>

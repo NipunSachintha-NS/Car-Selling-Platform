@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { isStandalonePage } from '@/lib/site-chrome';
 import { 
   Car, 
   Phone, 
@@ -17,7 +18,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   // Hide footer inside the admin ERP workspace
-  if (pathname?.startsWith('/admin')) {
+  if (isStandalonePage(pathname)) {
     return null;
   }
 
