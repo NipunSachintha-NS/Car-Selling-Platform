@@ -6,6 +6,8 @@ use App\Http\Controllers\Api\InquiryController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\AiAssistantController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\PayHereController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,6 +23,12 @@ Route::get('/vehicles/{id}', [VehicleController::class, 'show']);
 
 // Public Lead Ingestion (Contact & Vehicle Details inquiry submissions)
 Route::post('/inquiries', [InquiryController::class, 'store']);
+
+// Card checkout (PayHere)
+Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:10,1');
+Route::get('/orders/{orderId}', [OrderController::class, 'show'])->middleware('throttle:60,1');
+Route::post('/payhere/notify', [PayHereController::class, 'notify'])->name('payhere.notify');
+Route::post('/payhere/test/complete', [PayHereController::class, 'completeTest']); // 404 unless PAYHERE_FAKE=true
 
 
 /*
@@ -39,6 +47,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/vehicles', [VehicleController::class, 'store']);
     Route::match(['put', 'patch'], '/vehicles/{id}', [VehicleController::class, 'update']);
     Route::delete('/vehicles/{id}', [VehicleController::class, 'destroy']);
+
+    // Card Orders
+    Route::get('/orders', [OrderController::class, 'index']);
 
     // Inquiries Desk Management
     Route::get('/inquiries', [InquiryController::class, 'index']); // Only admins should list all customer leads
