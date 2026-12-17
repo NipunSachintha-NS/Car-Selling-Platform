@@ -29,6 +29,11 @@ class VehicleController extends Controller
             $query->where('brand', $request->input('brand'));
         }
 
+        // Filter by Body Type
+        if ($request->filled('body_type')) {
+            $query->where('body_type', $request->input('body_type'));
+        }
+
         // Filter by Fuel Type
         if ($request->filled('fuel_type')) {
             $query->where('fuel_type', $request->input('fuel_type'));
