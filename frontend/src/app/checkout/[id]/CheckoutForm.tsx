@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Lock } from 'lucide-react';
-import { apiFetch } from '@/lib/api';
+import { customerFetch, signOut, useCustomer, type CustomerSession } from '@/lib/customer';
 
 const FIELDS = [
   { name: 'customer_name', label: 'Full name', type: 'text', autoComplete: 'name', maxLength: 255, wide: true },
@@ -29,10 +29,18 @@ function postToGateway(action: string, fields: Record<string, string>) {
   form.submit();
 }
 
+/** Rendered inside RequireCustomer, so there is always a customer. The API checks this too. */
 export default function CheckoutForm({ vehicleId }: { vehicleId: number }) {
+  const customer = useCustomer();
+
+  return customer ? <DetailsForm key={customer.token} vehicleId={vehicleId} customer={customer} /> : null;
+}
+
+function DetailsForm({ vehicleId, customer }: { vehicleId: number; customer: CustomerSession }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const known: Record<string, string> = { customer_name: customer.user.name, email: customer.user.email };
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -43,7 +51,7 @@ export default function CheckoutForm({ vehicleId }: { vehicleId: number }) {
     setFieldErrors({});
 
     try {
-      const res = await apiFetch('/api/orders', {
+      const res = await customerFetch('/api/orders', customer, {
         method: 'POST',
         body: JSON.stringify({ ...details, vehicle_id: vehicleId }),
       });
@@ -73,6 +81,12 @@ export default function CheckoutForm({ vehicleId }: { vehicleId: number }) {
     <form onSubmit={submit}>
       <h2 className="text-xl font-bold">Your details</h2>
       <p className="mt-1 text-sm text-muted-foreground">We use these for the payment and to arrange the handover.</p>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Signed in as <span className="font-semibold break-all text-foreground">{customer.user.email}</span>.{' '}
+        <button type="button" onClick={signOut} className="font-semibold underline underline-offset-2 hover:text-foreground">
+          Use another account
+        </button>
+      </p>
 
       {error && (
         <p role="alert" className="mt-5 rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 text-sm">
@@ -91,6 +105,7 @@ export default function CheckoutForm({ vehicleId }: { vehicleId: number }) {
               name={f.name}
               type={f.type}
               autoComplete={f.autoComplete}
+              defaultValue={known[f.name]}
               required
               maxLength={f.maxLength}
               aria-invalid={Boolean(fieldErrors[f.name])}

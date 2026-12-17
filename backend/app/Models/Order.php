@@ -53,6 +53,16 @@ class Order extends Model
     }
 
     /**
+     * The signed-in buyer.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
      * @return BelongsTo<Vehicle, $this>
      */
     public function vehicle(): BelongsTo

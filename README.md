@@ -88,7 +88,7 @@ NEXT_PUBLIC_GOOGLE_CLIENT_ID=xxxx.apps.googleusercontent.com
 No client secret is needed.
 
 ## 💳 Card Payments (PayHere)
-**Buy now** → buyer details → PayHere card page → the order is marked paid and the car is marked Sold. Staff see orders at `/admin/orders`.
+**Buy now** → sign in → buyer details → PayHere card page → the order is marked paid and the car is marked Sold. Staff see orders at `/admin/orders`.
 
 To try it locally without a PayHere account, set `PAYHERE_FAKE=true` in `backend/.env`. Card `4111 1111 1111 1111` is approved and `4000 0000 0000 0002` is declined.
 

@@ -32,7 +32,6 @@ Route::get('/vehicles/{id}', [VehicleController::class, 'show']);
 Route::post('/inquiries', [InquiryController::class, 'store']);
 
 // Card checkout (PayHere)
-Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:10,1,checkout');
 Route::get('/orders/{orderId}', [OrderController::class, 'show'])->middleware('throttle:60,1,order-status');
 Route::post('/payhere/notify', [PayHereController::class, 'notify'])->name('payhere.notify');
 Route::post('/payhere/test/complete', [PayHereController::class, 'completeTest']); // 404 unless PAYHERE_FAKE=true
@@ -44,6 +43,7 @@ Route::post('/payhere/test/complete', [PayHereController::class, 'completeTest']
 */
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:10,1,checkout');
 });
 
 /*

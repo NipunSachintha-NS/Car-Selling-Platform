@@ -21,7 +21,7 @@ class OrderController extends Controller
         ]);
     }
 
-    // POST /api/orders (Start a card payment for a vehicle)
+    // POST /api/orders (Start a card payment for a vehicle; buyer must be signed in)
     public function store(Request $request, PayHere $payhere): JsonResponse
     {
         $validated = $request->validate([
@@ -37,7 +37,7 @@ class OrderController extends Controller
             return $this->error('Card payments are not available right now. Please contact the showroom.', 503);
         }
 
-        return DB::transaction(function () use ($validated, $payhere): JsonResponse {
+        return DB::transaction(function () use ($request, $validated, $payhere): JsonResponse {
             $vehicle = Vehicle::lockForUpdate()->findOrFail($validated['vehicle_id']);
 
             if ($vehicle->status !== 'Available') {
@@ -48,8 +48,7 @@ class OrderController extends Controller
 
             // The same buyer starting again replaces their own unpaid order.
             (clone $unpaid)
-                ->where('email', $validated['email'])
-                ->where('phone', $validated['phone'])
+                ->where('user_id', $request->user()->id)
                 ->update(['status' => Order::STATUS_CANCELLED]);
 
             if ((clone $unpaid)->where('created_at', '>', now()->subMinutes(Order::HOLD_MINUTES))->exists()) {
@@ -60,6 +59,7 @@ class OrderController extends Controller
             $order = Order::create([
                 ...$validated,
                 'order_id' => Order::newOrderId(),
+                'user_id' => $request->user()->id,
                 'vehicle_title' => $vehicle->title,
                 'amount' => $vehicle->price,
                 'currency' => 'LKR',

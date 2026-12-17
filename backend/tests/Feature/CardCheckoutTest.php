@@ -16,6 +16,8 @@ class CardCheckoutTest extends TestCase
 {
     use RefreshDatabase;
 
+    private User $customer;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -24,6 +26,8 @@ class CardCheckoutTest extends TestCase
             'app.frontend_url' => 'https://shop.test',
             'services.payhere' => ['merchant_id' => '1211149', 'merchant_secret' => 'secret', 'sandbox' => true, 'fake' => false],
         ]);
+
+        Sanctum::actingAs($this->customer = User::factory()->create());
     }
 
     public function test_checkout_charges_the_stored_price_and_signs_the_order(): void
@@ -43,6 +47,15 @@ class CardCheckoutTest extends TestCase
         );
         $this->assertStringNotContainsString('"secret"', $response->getContent());
         $this->assertSame('Available', $vehicle->refresh()->status);
+        $this->assertSame($this->customer->id, Order::sole()->user_id);
+    }
+
+    public function test_guest_cannot_start_a_checkout(): void
+    {
+        $this->app['auth']->forgetGuards();
+
+        $this->postJson('/api/orders', $this->buyer(Vehicle::factory()->create()))->assertUnauthorized();
+        $this->assertDatabaseCount('orders', 0);
     }
 
     public function test_checkout_requires_buyer_details(): void
@@ -63,14 +76,17 @@ class CardCheckoutTest extends TestCase
     public function test_unpaid_order_holds_the_vehicle_from_other_buyers_for_a_limited_time(): void
     {
         $vehicle = Vehicle::factory()->create();
-        $other = ['email' => 'other@example.com'];
+        $other = User::factory()->create();
 
         $this->postJson('/api/orders', $this->buyer($vehicle))->assertCreated();
-        $this->postJson('/api/orders', [...$this->buyer($vehicle), ...$other])->assertConflict();
+        Sanctum::actingAs($other);
+        $this->postJson('/api/orders', $this->buyer($vehicle))->assertConflict();
+        Sanctum::actingAs($this->customer);
         $this->postJson('/api/orders', $this->buyer($vehicle))->assertCreated();
 
         $this->travel(Order::HOLD_MINUTES + 1)->minutes();
-        $this->postJson('/api/orders', [...$this->buyer($vehicle), ...$other])->assertCreated();
+        Sanctum::actingAs($other);
+        $this->postJson('/api/orders', $this->buyer($vehicle))->assertCreated();
     }
 
     public function test_checkout_is_off_without_credentials_and_in_production_test_modes(): void
@@ -190,7 +206,7 @@ class CardCheckoutTest extends TestCase
     {
         $order = Order::factory()->create();
 
-        $this->getJson('/api/orders')->assertUnauthorized();
+        $this->getJson('/api/orders')->assertForbidden();
 
         Sanctum::actingAs(User::factory()->create(['role' => 'staff']));
         $this->getJson('/api/orders')->assertOk()->assertJsonPath('data.0.order_id', $order->order_id);
