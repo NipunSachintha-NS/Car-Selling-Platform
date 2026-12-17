@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AiAssistantController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CustomerAuthController;
 use App\Http\Controllers\Api\GoogleAuthController;
 use App\Http\Controllers\Api\InquiryController;
 use App\Http\Controllers\Api\MediaController;
@@ -16,8 +17,12 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 // Authentication
-Route::post('/login', [AuthController::class, 'login']); // Staff
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login'); // Staff
 Route::post('/auth/google', [GoogleAuthController::class, 'store'])->middleware('throttle:10,1,google');
+Route::post('/auth/register', [CustomerAuthController::class, 'register'])->middleware('throttle:10,1,register');
+Route::post('/auth/login', [CustomerAuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/auth/forgot-password', [CustomerAuthController::class, 'forgotPassword'])->middleware('throttle:5,1,forgot');
+Route::post('/auth/reset-password', [CustomerAuthController::class, 'resetPassword'])->middleware('throttle:10,1,reset');
 
 // Vehicle Catalog (Read-Only)
 Route::get('/vehicles', [VehicleController::class, 'index']);
