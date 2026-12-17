@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Car, Menu, X } from 'lucide-react';
+import { CircleUser, Menu, X } from 'lucide-react';
+import Logo from '@/components/Logo';
+import { useCustomer } from '@/lib/customer';
 
 const links = [
   { name: 'Home', href: '/' },
@@ -15,20 +17,14 @@ const links = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const customer = useCustomer();
 
   const isLinkActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="AutoMart home">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-strong">
-            <Car className="h-5 w-5 text-white" aria-hidden="true" />
-          </span>
-          <span className="font-display text-xl font-bold leading-none tracking-tight">
-            AUTO<span className="text-brand">MART</span>
-          </span>
-        </Link>
+        <Logo />
 
         <nav aria-label="Main" className="ml-6 hidden items-center gap-1 md:flex">
           {links.map((link) => (
@@ -44,8 +40,18 @@ export default function Navbar() {
         </nav>
 
         <Link
+          href="/login"
+          aria-label={customer ? `Account: ${customer.user.name}` : 'Sign in'}
+          className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg px-1 text-sm font-medium text-foreground/75 hover:text-foreground sm:px-2"
+        >
+          <CircleUser className="h-5 w-5" aria-hidden="true" />
+          <span className="hidden max-w-32 truncate sm:inline">
+            {customer ? customer.user.name.split(' ')[0] : 'Sign in'}
+          </span>
+        </Link>
+        <Link
           href="/inventory"
-          className="ml-auto inline-flex h-9 items-center rounded-lg bg-brand-strong px-4 text-sm font-bold text-white transition-colors hover:bg-red-700"
+          className="inline-flex h-9 items-center rounded-lg bg-brand-strong px-4 text-sm font-bold text-white transition-colors hover:bg-red-700"
         >
           Buy a car
         </Link>
