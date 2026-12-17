@@ -39,6 +39,14 @@
   --color-red-600: #cd2026;
   --color-red-700: #a3151b;
 
+  --animate-fade-in-up: fade-in-up 0.6s ease-out both;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
   --font-sans: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-anybody), var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
@@ -78,6 +86,34 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Home page hero: a red panel, a thin white line and a photo, cut by the same slant. */
+@layer components {
+  .home-hero-red {
+    background:
+      radial-gradient(42rem 22rem at 15% 0%, rgb(255 255 255 / 0.16), transparent 60%),
+      linear-gradient(135deg, #e3262e 0%, #cd2026 50%, #a3151b 100%);
+    clip-path: polygon(0 0, 68% 0, 52% 100%, 0 100%);
+  }
+  .home-hero-line {
+    background: #fff;
+    clip-path: polygon(68% 0, calc(68% + 5px) 0, calc(52% + 5px) 100%, 52% 100%);
+  }
+  .home-hero-photo {
+    clip-path: polygon(calc(68% + 5px) 0, 100% 0, 100% 100%, calc(52% + 5px) 100%);
+  }
+  @media (min-width: 1024px) {
+    .home-hero-red {
+      clip-path: polygon(0 0, 58% 0, 50% 100%, 0 100%);
+    }
+    .home-hero-line {
+      clip-path: polygon(58% 0, 58.6% 0, 50.6% 100%, 50% 100%);
+    }
+    .home-hero-photo {
+      clip-path: polygon(58.6% 0, 100% 0, 100% 100%, 50.6% 100%);
     }
   }
 }

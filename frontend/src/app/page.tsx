@@ -1,332 +1,199 @@
 import Link from 'next/link';
+import { ArrowRight, BadgeCheck, CreditCard, Search, Star } from 'lucide-react';
+import CardMarks from '@/components/CardMarks';
+import HomeHero from '@/components/home/HomeHero';
 import ServicesCarousel from '@/components/ServicesCarousel';
+import VehicleCard from '@/components/VehicleCard';
 import { apiUrl } from '@/lib/api';
-import { 
-  Fuel, 
-  Gauge, 
-  Calendar, 
-  Star, 
-  Quote
-} from 'lucide-react';
+import { BRANDS, type Vehicle } from '@/lib/catalog';
 
-function FilterBar() {
-  return (
-    <form
-      method="get"
-      className="mb-8 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5"
-    >
-      <input
-        name="brand"
-        placeholder="Brand"
-        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-red-500"
-      />
-      <select
-        name="fuel_type"
-        defaultValue=""
-        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-red-500"
-      >
-        <option value="">Any fuel type</option>
-        <option value="Petrol">Petrol</option>
-        <option value="Diesel">Diesel</option>
-        <option value="Hybrid">Hybrid</option>
-        <option value="Electric">Electric</option>
-      </select>
-      <select
-        name="transmission"
-        defaultValue=""
-        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-red-500"
-      >
-        <option value="">Any transmission</option>
-        <option value="Automatic">Automatic</option>
-        <option value="Manual">Manual</option>
-      </select>
-      <input
-        name="location"
-        placeholder="Location"
-        className="rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-red-500"
-      />
-      <button
-        type="submit"
-        className="rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700"
-      >
-        Apply filters
-      </button>
-    </form>
-  );
-}
+const buyingSteps = [
+  {
+    icon: Search,
+    title: 'Choose your car',
+    text: 'Compare price, mileage and condition. Book a viewing first if you want to see it in person.',
+  },
+  {
+    icon: CreditCard,
+    title: 'Pay by card',
+    text: 'Press Buy now, enter your details and pay on PayHere. We never see or store your card number.',
+  },
+  {
+    icon: BadgeCheck,
+    title: 'Collect it',
+    text: 'The car is marked sold as soon as your payment is confirmed. Our team then arranges the papers and handover.',
+  },
+];
 
-interface Vehicle {
-  id: number;
-  title: string;
-  brand: string;
-  model: string;
-  manufacture_year: number;
-  price: number;
-  mileage: number;
-  fuel_type: string;
-  transmission: string;
-  location: string;
-  primary_image_url: string;
-}
+const testimonials = [
+  {
+    name: 'Niroshan Wickramasinghe',
+    role: 'Purchased 2019 Toyota Premio',
+    location: 'Colombo 07',
+    rating: 5,
+    comment: 'Found my Premio within 3 days. The inspection check gave me total confidence before transferring funds. Smooth and completely transparent process.',
+  },
+  {
+    name: 'Dr. Sandali Jayawardena',
+    role: 'Purchased 2020 Honda Vezel',
+    location: 'Kandy',
+    rating: 5,
+    comment: 'What impressed me most was the honesty of the vehicle history report. The hybrid battery health was exactly as advertised.',
+  },
+  {
+    name: 'Rohan Senanayake',
+    role: 'Sold 2018 Suzuki Swift',
+    location: 'Gampaha',
+    rating: 5,
+    comment: 'Listed my car on AutoMart and received genuine buyer inquiries on WhatsApp the very next morning without dealing with pushy brokers.',
+  },
+];
 
-async function getVehicles(searchParams?: { [key: string]: string | undefined }): Promise<Vehicle[]> {
+async function getVehicles(): Promise<Vehicle[] | null> {
   try {
-    const query = new URLSearchParams(
-      Object.entries(searchParams || {}).filter(([, v]) => Boolean(v)) as [string, string][]
-    ).toString();
-
-    const endpoint = apiUrl(`/api/vehicles${query ? `?${query}` : ''}`);
-    const res = await fetch(endpoint, {
-      cache: 'no-store',
-    });
-
-    if (!res.ok) return [];
+    const res = await fetch(apiUrl('/api/vehicles'), { cache: 'no-store' });
+    if (!res.ok) return null;
     const json = await res.json();
-    return Array.isArray(json?.data) ? json.data : [];
+    return Array.isArray(json?.data) ? json.data : null;
   } catch (error) {
     console.error('Failed to fetch vehicles:', error);
-    return [];
+    return null;
   }
 }
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ [key: string]: string | undefined }>;
-}) {
-  const params = await searchParams;
-  const rawVehicles = await getVehicles(params);
-  const vehicles = Array.isArray(rawVehicles) ? rawVehicles : [];
-
-  const testimonials = [
-    {
-      name: 'Niroshan Wickramasinghe',
-      role: 'Purchased 2019 Toyota Premio',
-      location: 'Colombo 07',
-      rating: 5,
-      comment: 'Found my Premio within 3 days. The inspection check gave me total confidence before transferring funds. Smooth and completely transparent process.',
-    },
-    {
-      name: 'Dr. Sandali Jayawardena',
-      role: 'Purchased 2020 Honda Vezel',
-      location: 'Kandy',
-      rating: 5,
-      comment: 'What impressed me most was the honesty of the vehicle history report. The hybrid battery health was exactly as advertised.',
-    },
-    {
-      name: 'Rohan Senanayake',
-      role: 'Sold 2018 Suzuki Swift',
-      location: 'Gampaha',
-      rating: 5,
-      comment: 'Listed my car on AutoMart and received genuine buyer inquiries on WhatsApp the very next morning without dealing with pushy brokers.',
-    },
-  ];
+export default async function HomePage() {
+  const inventory = await getVehicles();
+  const vehicles = inventory ?? [];
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
-      
-      {/* 1. Hero Section */}
-      <section className="relative flex min-h-[calc(100svh-5rem-1px)] items-center overflow-hidden bg-[#0b0c10] text-white py-16 lg:py-20 border-b border-slate-900">
-        {/* 1. Transparent Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 z-0"
-          style={{
-            backgroundImage: `url('/hero-cars3.jpeg')`,
-          }}
-        />
+    <main>
+      <HomeHero vehicles={vehicles} />
 
-        {/* 2. Gradient Overlay for soft fade and contrast */}
-        <div className="absolute inset-0  z-[1]" />
-        <div className="absolute inset-0 z-[1]" />
-
-        {/* 3. Subtle Dot Pattern */}
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ef4444_1px,transparent_1px)] [background-size:16px_16px] z-[2]" />
-        
-        {/* 4. Section Content */}
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl space-y-6">
-            <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-              Find, inspect, and acquire your ideal vehicle<span className="text-red-600">.</span>
-            </h1>
-
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
-              Browse thoroughly vetted Japanese and European vehicles with full service histories, certified odometer readings, and immediate island-wide inspection arrangements.
-            </p>
-
-            {/* Quick Metrics */}
-            <div className="pt-4 grid grid-cols-3 gap-6 border-t border-slate-800/80 max-w-lg">
-              <div>
-                <span className="font-display text-2xl font-black text-white block">100%</span>
-                <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Inspected</span>
-              </div>
-              <div>
-                <span className="font-display text-2xl font-black text-white block">Direct</span>
-                <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Owner Pricing</span>
-              </div>
-              <div>
-                <span className="font-display text-2xl font-black text-white block">Instant</span>
-                <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Inquiry Response</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Inventory & Filters Section */}
-      <section id="inventory" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-1">
-              Available Inventory
-            </span>
-            <h2 className="font-display text-3xl font-extrabold text-slate-900 tracking-tight">
-              Featured Cars on Sale
-            </h2>
-          </div>
-          <span className="text-xs font-medium text-slate-500 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full self-start md:self-auto">
-            Showing <strong className="text-slate-900 font-semibold">{vehicles.length}</strong> active units
-          </span>
-        </div>
-
-        {/* Filter Bar Component */}
-        <FilterBar />
-
-        {/* Vehicle Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {vehicles.length === 0 ? (
-            <div className="col-span-full py-24 bg-white border border-slate-200 rounded-3xl text-center p-8 shadow-sm">
-              <p className="text-slate-500 text-sm font-medium">No vehicles matched your current filter selection.</p>
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8" aria-labelledby="brands-title">
+        <h2 id="brands-title" className="text-2xl font-bold tracking-tight md:text-3xl">
+          Popular brands
+        </h2>
+        <ul className="mt-5 grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-9">
+          {BRANDS.map((brand) => (
+            <li key={brand}>
               <Link
-                href="/"
-                className="mt-4 inline-block text-xs font-semibold text-red-600 hover:underline"
+                href={`/inventory?brand=${brand}`}
+                className="group flex h-full flex-col items-center gap-2 rounded-2xl border border-transparent bg-white p-2.5 pb-3.5 text-neutral-900 transition-colors hover:border-brand"
               >
-                Clear all filters
+                <span className="flex h-16 w-full items-center justify-center p-2 transition-transform group-hover:scale-105">
+                  <img src={`/images/makes/${brand.toLowerCase()}.svg`} alt="" loading="lazy" className="h-full w-full object-contain" />
+                </span>
+                <span className="text-sm font-semibold">{brand}</span>
               </Link>
-            </div>
-          ) : (
-            vehicles.map((car) => (
-              <div
-                key={car.id}
-                className="group bg-white border border-slate-200/90 rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-slate-200/60 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="relative h-56 w-full bg-slate-100 overflow-hidden">
-                    <img
-                      src={car.primary_image_url}
-                      alt={car.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    />
-                    <div className="absolute top-3.5 left-3.5 bg-slate-950/75 backdrop-blur-md text-white text-[10px] font-semibold tracking-wide px-3 py-1 rounded-full">
-                      {car.location}
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
-                      <span className="text-red-600 uppercase tracking-wider">{car.brand}</span>
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                        {car.manufacture_year}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-lg font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-red-600 transition-colors">
-                      {car.title}
-                    </h3>
-
-                    <div className="mt-5 grid grid-cols-3 gap-2 py-3 border-y border-slate-100 text-[11px] font-medium text-slate-600 text-center">
-                      <div className="flex items-center justify-center gap-1.5">
-                        <Gauge className="w-3.5 h-3.5 text-red-500" />
-                        <span>{car.mileage.toLocaleString()} km</span>
-                      </div>
-                      <div className="flex items-center justify-center gap-1.5 border-x border-slate-100">
-                        <Fuel className="w-3.5 h-3.5 text-red-500" />
-                        <span>{car.fuel_type}</span>
-                      </div>
-                      <div className="flex items-center justify-center">
-                        <span>{car.transmission}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-50">
-                  <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Price
-                    </span>
-                    <span className="font-sans text-xl font-bold text-slate-900">
-                      LKR {(car.price / 100000).toFixed(2)} Lakhs
-                    </span>
-                  </div>
-
-                  <Link
-                    href={`/vehicles/${car.id}`}
-                    className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-red-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-sm"
-                  >
-                    <span>View</span>
-                  </Link>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* 3. Our Services Section */}
-
-       <ServicesCarousel />
-
-      {/* 4. What Our Clients Say About Us Section */}
-      <section className="py-20 bg-[#f8fafc]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-2">
-              Customer Experiences
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              What Our Clients Say About Us
-            </h2>
-            <p className="text-sm text-slate-500 mt-3 leading-relaxed">
-              Real feedback from verified buyers and sellers who discovered a smoother way to trade cars.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, idx) => (
-              <div 
-                key={idx}
-                className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow duration-300 relative"
-              >
-                <div>
-                  <Quote className="w-8 h-8 text-red-100 absolute top-6 right-6" />
-                  
-                  {/* Star Rating */}
-                  <div className="flex items-center gap-1 mb-5">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed italic mb-6">
-                    &ldquo;{t.comment}&rdquo;
-                  </p>
-                </div>
-
-                <div className="pt-5 border-t border-slate-100">
-                  <h4 className="font-display font-bold text-base text-slate-900">
-                    {t.name}
-                  </h4>
-                  <div className="flex items-center justify-between mt-1 text-[11px] text-slate-500">
-                    <span>{t.role}</span>
-                    <span className="font-medium text-slate-400">{t.location}</span>
-                  </div>
-                </div>
-              </div>
+      <section id="inventory" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-16 sm:px-6 md:pb-24 lg:px-8" aria-labelledby="latest-title">
+        <div className="flex items-end justify-between gap-4">
+          <h2 id="latest-title" className="text-2xl font-bold tracking-tight md:text-3xl">
+            Latest cars for sale
+          </h2>
+          <Link href="/inventory" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand hover:underline">
+            View all <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        {vehicles.length === 0 ? (
+          <p className="mt-6 rounded-2xl border border-border bg-card p-10 text-center text-muted-foreground">
+            {inventory === null
+              ? 'We could not load the cars right now. Please try again shortly.'
+              : 'There are no cars for sale right now. Please check back soon.'}
+          </p>
+        ) : (
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {vehicles.slice(0, 6).map((v) => (
+              <li key={v.id}>
+                <VehicleCard vehicle={v} />
+              </li>
             ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="border-y border-border bg-surface-section py-16 md:py-24" aria-labelledby="how-title">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="how-title" className="max-w-xl text-3xl font-bold tracking-tight md:text-4xl">
+              Buy your car in three steps
+            </h2>
+            <CardMarks />
+          </div>
+          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            {buyingSteps.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} className="border-t-2 border-brand-strong pt-5">
+                <div className="flex items-center justify-between">
+                  <Icon className="h-7 w-7 text-brand" aria-hidden="true" />
+                  <span className="font-display text-3xl font-bold text-white/20" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-xl font-bold">{title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <ServicesCarousel />
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8" aria-labelledby="reviews-title">
+        <h2 id="reviews-title" className="text-3xl font-bold tracking-tight md:text-4xl">
+          What our clients say
+        </h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {testimonials.map((t) => (
+            <figure key={t.name} className="flex flex-col rounded-2xl border border-border bg-card p-6">
+              <div className="flex gap-1" role="img" aria-label={`${t.rating} out of 5 stars`}>
+                {Array.from({ length: t.rating }, (_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <blockquote className="mb-6 mt-4 leading-relaxed text-foreground/85">&ldquo;{t.comment}&rdquo;</blockquote>
+              <figcaption className="mt-auto border-t border-border pt-4">
+                <span className="block font-bold">{t.name}</span>
+                <span className="text-sm text-muted-foreground">
+                  {t.role}, {t.location}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-24 lg:px-8" aria-labelledby="sell-title">
+        <div className="relative grid overflow-hidden rounded-2xl border border-border bg-surface-raised lg:grid-cols-2">
+          <div className="relative z-10 p-6 sm:p-10">
+            <h2 id="sell-title" className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              Selling your car?
+            </h2>
+            <p className="mt-3 max-w-md text-muted-foreground sm:text-lg">
+              Our team values it, prepares it and finds the right buyer. Tell us what you have to get started.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-brand-strong px-6 font-bold text-white transition-colors hover:bg-red-700"
+            >
+              Talk to our team <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="relative h-56 lg:h-auto" aria-hidden="true">
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,#cd2026,#8e0f14)] [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]" />
+            <img
+              src="/images/about/white-sports-car.webp"
+              alt=""
+              loading="lazy"
+              className="absolute bottom-4 right-4 h-auto max-h-[88%] w-[82%] object-contain"
+            />
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

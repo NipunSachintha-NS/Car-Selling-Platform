@@ -31,6 +31,13 @@ interface Message {
   timestamp: string;
 }
 
+const ASK_EVENT = 'automart:ask-assistant';
+
+/** Opens the assistant from anywhere on the page, and sends the question if there is one. */
+export function askAssistant(question: string) {
+  window.dispatchEvent(new CustomEvent(ASK_EVENT, { detail: question }));
+}
+
 export default function AiAssistantDrawer() {
   const pathname = usePathname();
 
@@ -126,6 +133,17 @@ function AssistantDrawerContent() {
       setLoading(false);
     }
   };
+
+  // Re-subscribes on every render so the listener always sees the current chat.
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      setIsOpen(true);
+      const question = (e as CustomEvent<string>).detail;
+      if (question) void handleSendMessage(question);
+    };
+    window.addEventListener(ASK_EVENT, onAsk);
+    return () => window.removeEventListener(ASK_EVENT, onAsk);
+  });
 
   return (
     <>
