@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AiAssistantController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\GoogleAuthController;
 use App\Http\Controllers\Api\InquiryController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\OrderController;
@@ -16,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 */
 // Authentication
 Route::post('/login', [AuthController::class, 'login']); // Staff
+Route::post('/auth/google', [GoogleAuthController::class, 'store'])->middleware('throttle:10,1,google');
 
 // Vehicle Catalog (Read-Only)
 Route::get('/vehicles', [VehicleController::class, 'index']);

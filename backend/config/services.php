@@ -28,6 +28,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+    ],
+
     'payhere' => [
         'merchant_id' => env('PAYHERE_MERCHANT_ID'),
         'merchant_secret' => env('PAYHERE_MERCHANT_SECRET'),
