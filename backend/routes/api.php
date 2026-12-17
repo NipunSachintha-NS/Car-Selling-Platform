@@ -1,13 +1,13 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\VehicleController;
+use App\Http\Controllers\Api\AiAssistantController;
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\InquiryController;
 use App\Http\Controllers\Api\MediaController;
-use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\AiAssistantController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PayHereController;
+use App\Http\Controllers\Api\VehicleController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,7 +15,7 @@ use App\Http\Controllers\Api\PayHereController;
 |--------------------------------------------------------------------------
 */
 // Authentication
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login']); // Staff
 
 // Vehicle Catalog (Read-Only)
 Route::get('/vehicles', [VehicleController::class, 'index']);
@@ -25,21 +25,26 @@ Route::get('/vehicles/{id}', [VehicleController::class, 'show']);
 Route::post('/inquiries', [InquiryController::class, 'store']);
 
 // Card checkout (PayHere)
-Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:10,1');
-Route::get('/orders/{orderId}', [OrderController::class, 'show'])->middleware('throttle:60,1');
+Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:10,1,checkout');
+Route::get('/orders/{orderId}', [OrderController::class, 'show'])->middleware('throttle:60,1,order-status');
 Route::post('/payhere/notify', [PayHereController::class, 'notify'])->name('payhere.notify');
 Route::post('/payhere/test/complete', [PayHereController::class, 'completeTest']); // 404 unless PAYHERE_FAKE=true
 
-
 /*
 |--------------------------------------------------------------------------
-| Protected Admin Routes (Requires Bearer Token via Sanctum)
+| Signed-in Routes (Customers and staff)
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth:sanctum')->group(function () {
-    // Auth Session
     Route::post('/logout', [AuthController::class, 'logout']);
+});
 
+/*
+|--------------------------------------------------------------------------
+| Protected Admin Routes (Staff roles only, Bearer Token via Sanctum)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth:sanctum', 'can:access-staff-area'])->group(function () {
     // Media & File Uploads
     Route::post('/upload', [MediaController::class, 'upload']);
 
@@ -57,4 +62,3 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 Route::post('/ai/chat', [AiAssistantController::class, 'chat']);
-
