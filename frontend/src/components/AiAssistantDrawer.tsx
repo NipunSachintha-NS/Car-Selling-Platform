@@ -29,6 +29,8 @@ interface Message {
   sender: 'user' | 'bot';
   text: string;
   vehicles?: MatchedVehicle[];
+  /** The search behind this reply, sent back so "only Toyota" or "show me more" builds on it. */
+  search?: string;
   timestamp: string;
 }
 
@@ -93,6 +95,7 @@ function AssistantDrawerContent() {
     const latestShown = shownLists[0];
     // Keep the latest multi-car list so "2nd one" still works after a single car was shown
     const latestList = shownLists.find((m) => (m.vehicles?.length ?? 0) > 1);
+    const latestSearch = [...messages].reverse().find((m) => m.sender === 'bot' && m.search)?.search;
 
     try {
       const res = await apiFetch('/api/ai/chat', {
@@ -101,6 +104,7 @@ function AssistantDrawerContent() {
           message: query,
           context_vehicle_ids: latestShown?.vehicles?.map((v) => v.id) ?? [],
           list_vehicle_ids: latestList?.vehicles?.map((v) => v.id) ?? [],
+          ...(latestSearch ? { search_context: latestSearch } : {}),
         }),
       });
 
@@ -111,6 +115,7 @@ function AssistantDrawerContent() {
           sender: 'bot',
           text: json.reply,
           vehicles: json.vehicles || [],
+          search: typeof json.search === 'string' ? json.search : undefined,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         };
         setMessages((prev) => [...prev, botMsg]);
