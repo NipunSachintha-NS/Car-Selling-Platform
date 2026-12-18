@@ -114,6 +114,19 @@ function AssistantDrawerContent() {
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         };
         setMessages((prev) => [...prev, botMsg]);
+      } else if (res.status === 429 || res.status === 422) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: nextMessageId(),
+            sender: 'bot',
+            text:
+              res.status === 429
+                ? "You're sending messages a little fast. Please wait a minute and try again."
+                : 'Sorry, I could not read that message. Please keep it under 1,000 characters and try again.',
+            timestamp: 'Just now',
+          },
+        ]);
       } else {
         throw new Error(`Assistant API request failed with HTTP ${res.status}.`);
       }
@@ -279,6 +292,7 @@ function AssistantDrawerContent() {
               type="text"
               placeholder="Ask about hybrids, budgets, or models..."
               value={input}
+              maxLength={1000}
               onChange={(e) => setInput(e.target.value)}
               className="flex-1 bg-[#151720] border border-[#1f222e] rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-red-600 text-xs transition"
             />

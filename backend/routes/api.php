@@ -68,4 +68,4 @@ Route::middleware(['auth:sanctum', 'can:access-staff-area'])->group(function () 
     Route::patch('/inquiries/{id}/status', [InquiryController::class, 'updateStatus']);
 });
 
-Route::post('/ai/chat', [AiAssistantController::class, 'chat']);
+Route::post('/ai/chat', [AiAssistantController::class, 'chat'])->middleware('throttle:30,1,ai-chat');
