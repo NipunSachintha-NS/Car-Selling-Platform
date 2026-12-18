@@ -26,11 +26,13 @@ export default function Footer() {
     <footer className="bg-surface-section border-t border-border text-muted-foreground font-sans text-xs select-none">
       
       {/* Upper Main Footer Grid */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      {/* Same width and padding as the navbar, so both line up on the left and right. */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+        {/* Spread across the full width: brand on the left, the last column ends at the right edge. */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 lg:flex lg:justify-between lg:gap-12">
           
-          {/* Col 1: Brand & Philosophy (4 cols) */}
-          <div className="lg:col-span-4 space-y-4">
+          {/* Col 1: Brand & Philosophy */}
+          <div className="space-y-4 sm:col-span-2 lg:max-w-sm">
             <Link href="/" className="inline-flex items-center gap-2">
               <span className="font-display text-2xl font-black text-white tracking-wider">
                 Auto<span className="text-brand">Mart</span>
@@ -40,15 +42,15 @@ export default function Footer() {
               </span>
             </Link>
 
-            <p className="text-muted-foreground leading-relaxed text-xs pr-4">
+            <p className="text-muted-foreground leading-relaxed text-xs">
               Sri Lanka&apos;s premier destination for inspected Japanese and European luxury imports. 
               Delivering verified mileage, RMV title certainty, and end-to-end aftercare since 2018.
             </p>
 
           </div>
 
-          {/* Col 2: Navigation Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          {/* Col 2: Navigation Links */}
+          <div className="space-y-3">
             <span className="text-[11px] font-bold text-white uppercase tracking-wider block">
               Quick Links
             </span>
@@ -77,8 +79,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Operational Showrooms (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
+          {/* Col 3: Operational Showrooms */}
+          <div className="space-y-3">
             <span className="text-[11px] font-bold text-white uppercase tracking-wider block">
               Showrooms &amp; Hubs
             </span>
@@ -110,8 +112,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 4: Direct Desk & Staff Portal (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
+          {/* Col 4: Direct Desk & Staff Portal */}
+          <div className="space-y-3">
             <span className="text-[11px] font-bold text-white uppercase tracking-wider block">
               Direct Contact
             </span>
@@ -154,14 +156,14 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal Sub-bar */}
-      <div className="border-t border-border bg-background">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-muted-foreground">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="border-t border-border py-6 flex flex-col items-center justify-center gap-2 text-center text-[11px] text-muted-foreground">
           <div className="flex items-center gap-1.5">
             <Car className="w-3.5 h-3.5 text-brand" />
             <span>&copy; {currentYear} AutoMart (Pvt) Ltd. All rights reserved.</span>
           </div>
 
-          <div className="flex items-center gap-5 text-[10px]">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px]">
             <span>Verified Valuation Standard</span>
             <span>&bull;</span>
             <span>Colombo &bull; Kandy &bull; Kurunegala</span>
