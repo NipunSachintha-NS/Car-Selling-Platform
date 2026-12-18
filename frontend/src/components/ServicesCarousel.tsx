@@ -28,7 +28,7 @@ const servicesData: ServiceItem[] = [
       'Comprehensive 180-point vehicle health diagnosis executed by certified automotive engineers before any vehicle is approved.',
       'Includes chassis alignment checks, computerized engine diagnostics, hybrid cell performance health, and true mileage verification.'
     ],
-    image: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1771340012378-3c86cb649193?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: '03',

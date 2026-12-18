@@ -13,6 +13,7 @@ import {
   ShieldAlert,
   Headphones
 } from 'lucide-react';
+import BannerPhoto from '@/components/BannerPhoto';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -67,14 +68,14 @@ export default function ContactPage() {
     <main className="min-h-screen bg-background text-foreground font-sans pb-24">
       
       {/* 1. Header Banner */}
-      <section className="bg-surface-section text-white py-16 lg:py-20 border-b border-border relative overflow-hidden">
-        <div className="absolute top-1/2 right-10 -translate-y-1/2 w-96 h-96 bg-red-600/10 rounded-full blur-[130px] pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="bg-surface-section text-white py-20 lg:py-28 border-b border-border relative overflow-hidden">
+        <BannerPhoto image="/images/contact/showroom-consultation" position="50% 10%" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 [text-shadow:0_2px_14px_rgb(0_0_0/0.65)]">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-8 h-0.5 bg-red-600" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted-foreground">
+              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/85">
                 Customer Relations &amp; Showroom Desk
               </span>
             </div>
@@ -83,7 +84,7 @@ export default function ContactPage() {
               Get in Touch<span className="text-brand">.</span>
             </h1>
 
-            <p className="text-muted-foreground text-xs sm:text-sm mt-4 leading-relaxed max-w-2xl font-normal">
+            <p className="text-white/90 text-xs sm:text-sm mt-4 leading-relaxed max-w-2xl font-normal">
               Reach out to arrange a private vehicle inspection, schedule a valuation assessment, or verify vehicle document clearance with our dealership consultants.
             </p>
           </div>

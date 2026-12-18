@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
+import BannerPhoto from '@/components/BannerPhoto';
 import InventoryFilters from '@/components/InventoryFilters';
 import VehicleCard from '@/components/VehicleCard';
 import { apiUrl } from '@/lib/api';
@@ -42,15 +43,15 @@ export default async function InventoryPage({
     <main className="min-h-screen bg-background text-foreground font-sans pb-20">
       
       {/* 1. Header Banner */}
-      <section className="bg-surface-section text-white py-14 border-b border-border relative overflow-hidden">
-        <div className="absolute top-1/2 right-10 -translate-y-1/2 w-80 h-80 bg-red-600/10 rounded-full blur-[100px] pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="bg-surface-section text-white py-16 lg:py-20 border-b border-border relative overflow-hidden">
+        <BannerPhoto image="/images/inventory/car-lot" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 [text-shadow:0_2px_14px_rgb(0_0_0/0.65)]">
           <div className="max-w-2xl">
             <h1 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-white">
               Vehicle Inventory<span className="text-brand">.</span>
             </h1>
-            <p className="text-muted-foreground text-xs sm:text-sm mt-3 leading-relaxed">
+            <p className="text-white/90 text-xs sm:text-sm mt-3 leading-relaxed">
               Explore inspected Japanese, European, and local market vehicles with certified condition sheets and immediate inspection eligibility.
             </p>
           </div>
