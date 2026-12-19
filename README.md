@@ -1,25 +1,55 @@
 # 🚗 AutoMart – Car Selling Platform
 
 ## 📌 Overview
-**AutoMart** is a full-stack web platform for a vehicle showroom in Sri Lanka. Customers can browse inspected vehicles, filter stock, chat with an AI showroom assistant and send viewing inquiries. Staff manage vehicles, photos and customer leads from a secure ERP workspace.
+**AutoMart** is a full-stack web platform for a car showroom in Sri Lanka. Customers browse inspected cars, filter the stock, chat with an AI showroom assistant, book viewings and buy a car online by card. Staff manage cars, photos, customer inquiries and card orders from their own dashboard.
 
 ## 🛠️ Features
-- 🔍 **Smart Inventory Search** - Filter by keyword, brand, fuel type, transmission and budget (LKR).
-- 🚘 **Vehicle Details** - Full specs, features, photos and a viewing request form.
-- 🤖 **AI Showroom Assistant** - Chat to find cars ("hybrid SUV under 150 lakhs"), ask follow-ups ("price of that car") and get buying guidance.
-- 💳 **Card Payment** - Buy a car online with Visa or Mastercard through PayHere.
-- 📩 **Inquiry & Lead Management** - Customer inquiries go to staff, who track them as New → Contacted → Closed.
-- 🧑‍💼 **Staff ERP Dashboard** - Add, edit and delete vehicles, upload images and view stock and lead stats.
-- 💬 **WhatsApp Action** - Contact the showroom directly about a vehicle.
-- 🔒 **Secure Staff Login** - Token-based authentication with Laravel Sanctum.
-- 👤 **Customer Accounts** - Sign in with email and password or Google before buying, with password reset by email.
-- 📱 **Responsive Design** - Works on desktop, tablet and mobile.
+
+### 🚘 For buyers
+- 🏠 **Landing page** – Quick search by brand, fuel and budget that shows how many cars match, body type shortcuts, popular brands, the latest cars, a three-step buying guide, client reviews and a "Selling your car?" section.
+- 🔍 **Inventory search** – Filter by keyword, brand, body type, fuel, transmission and maximum budget (LKR).
+- 📸 **Car details** – Photo gallery, full specs and features, plus **Buy now**, **Book a viewing** and a WhatsApp button with a ready-made message about the car.
+- 🧰 **Services page** – Car sourcing, 180-point inspection, insurance, leasing, RMV registration, hybrid and EV battery care, valuation and auction sheet checks, and extended warranty, with the four-step buying process.
+- 📩 **Contact page** – Inquiry form with a subject, plus the showroom's address, opening hours and phone numbers.
+- 🎨 **Design** – Black and red theme, Host Grotesk and Anybody fonts, photo banners on the inner pages, and layouts that work on desktop, tablet and mobile.
+
+### 🤖 AI showroom assistant
+A chat window on the public pages that answers from the cars in stock and the showroom's details. It runs on rules in the backend, so it needs no outside AI service or API key.
+- 💬 **Plain requests** – "hybrid SUV under 150 lakhs", "7 seater diesel" or "Toyota outside Colombo". Budgets work in lakhs, millions or rupees.
+- 🇱🇰 **Singlish** – Understands Sinhala typed in English letters, such as "sunroof thiyenawada" or "heta enna puluwanda 9ta".
+- 🔁 **Follow-ups** – "only Toyota", "cheaper?" and "show me more" build on the last search. Questions like "is it safe?" or "how many seats?" answer about the car on screen.
+- ⚖️ **Comparisons** – "compare the first two" compares cars and says which suits a family, city driving or long trips.
+- 🎯 **Closest matches** – When nothing fits, it shows the nearest cars and says what each one misses.
+- 🕘 **Showroom questions** – Address, directions, opening hours ("are you open now?", "are you open at 4pm on sunday"), payment, documents, delivery and booking a viewing.
+- 🛡️ **Safety** – Refuses fraud such as fake payments, using other people's cards, forged papers, tax dodges, hiding accident damage and requests for other customers' details. Warns about scams such as payment links by SMS, requests for OTP codes and payments into personal bank accounts.
+- ⏱️ **Limits** – 30 messages a minute per visitor and 1,000 characters per message.
+
+### 💳 Accounts and card payments
+- 👤 **Customer accounts** – Register and sign in with email and password or with Google, with password reset by email.
+- 🔐 **Sign in to buy** – Pressing **Buy now** sends signed-out visitors to the sign-in page, then straight on to checkout.
+- 💳 **PayHere checkout** – Buyer details, then payment by Visa or Mastercard on PayHere's own page. AutoMart never sees or stores card numbers.
+- ✅ **Automatic sale** – When PayHere confirms the payment, the order is marked paid, the car is marked Sold and the buyer sees their order number.
+- ⏳ **No double sales** – An unpaid order holds its car for 15 minutes, so two buyers can't pay for the same car.
+- 🧹 **Focused pages** – Sign-in and checkout pages hide the menu and footer.
+
+### 🧑‍💼 For staff
+- 📊 **Dashboard** – Total stock, new leads, active pipeline, stock value, lead conversion rate and recent inquiries.
+- 🚗 **Car management** – Add, edit and delete cars, upload a cover photo and gallery photos, and set each car as Available, Reserved or Sold.
+- 📥 **Inquiries desk** – Inquiries from car pages and the contact page, tracked as New → Contacted → Closed.
+- 🧾 **Card orders** – Every online order with its buyer, car, amount and payment status.
+
+### 🔒 Security
+- 🪪 **Token sign-in** – Laravel Sanctum bearer tokens for customers and staff.
+- 🚧 **Separate staff area** – The staff API and pages only accept staff accounts. Customers can't open them.
+- 🐢 **Rate limits** – On sign-in, registration, password reset, checkout and the AI chat.
 
 ## 🏗️ Tech Stack
-- **Frontend:** Next.js 16, React 19, Tailwind CSS 4
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS 4
 - **Backend:** Laravel 13 (PHP 8.3+), REST API
 - **Database:** SQLite (MySQL / PostgreSQL supported)
-- **Authentication:** Laravel Sanctum (Bearer Token)
+- **Authentication:** Laravel Sanctum (bearer tokens), Google Identity Services
+- **Payments:** PayHere
+- **Tests:** PHPUnit feature tests
 
 ## 🚀 Installation
 To run the project locally, follow these steps:
@@ -38,7 +68,8 @@ cd backend
 composer install
 cp .env.example .env          # Windows: copy .env.example .env
 php artisan key:generate
-php artisan migrate --seed    # creates tables + admin user
+php artisan migrate --seed    # creates tables and the staff account
+php artisan db:seed --class=VehicleSeeder   # optional: 3 sample cars (replaces all cars)
 php artisan storage:link      # enables image uploads
 php artisan serve             # http://127.0.0.1:8000
 ```
@@ -56,6 +87,15 @@ Make sure `frontend/.env.local` points to your backend, then restart `npm run de
 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 API_URL=http://127.0.0.1:8000
 ```
+
+## 🧑‍💼 Staff Area
+Open `http://localhost:3000/admin/login` and sign in with the account the seeder creates:
+
+| Email | Password |
+| --- | --- |
+| `admin@automart.lk` | `Admin@1234` |
+
+Change this password before going live.
 
 ## 👤 Customer Accounts
 Customers must sign in before buying, with email and password or with Google. They cannot open the staff area.
@@ -103,15 +143,25 @@ PAYHERE_SANDBOX=false
 PAYHERE_FAKE=false
 ```
 
+## 🏢 Showroom Details
+The AI assistant takes the showroom's address, opening hours, phone numbers and emails from `backend/config/showroom.php`. Keep that file in step with the contact page (`frontend/src/app/contact/page.tsx`) when the details change.
+
+## 🧪 Running Tests
+```sh
+cd backend
+php artisan test
+```
+
 ## 📂 Project Structure
 ```
 Car-Selling-Platform/
-├── backend/     # Laravel API (controllers, models, migrations, tests)
+├── backend/     # Laravel API (controllers, models, AI assistant service, migrations, tests)
+│   └── config/showroom.php   # showroom details used by the AI assistant
 └── frontend/    # Next.js app (pages, components, API helpers)
 ```
 
 ## 🎨 Screenshots
-Add screenshots to docs/screenshots/ and uncomment:
+<!-- Add screenshots to docs/screenshots/ and uncomment:
 
 ![Home](docs/screenshots/home.png)
 ![Inventory](docs/screenshots/inventory.png)
