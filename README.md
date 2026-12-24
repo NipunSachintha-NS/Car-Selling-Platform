@@ -62,7 +62,7 @@ git clone https://github.com/NipunSachintha-NS/Car-Selling-Platform.git
 cd Car-Selling-Platform
 ```
 
-**Backend (Laravel)**
+**Backend**
 ```sh
 cd backend
 composer install
@@ -74,7 +74,7 @@ php artisan storage:link      # enables image uploads
 php artisan serve             # http://127.0.0.1:8000
 ```
 
-**Frontend (Next.js)** – open a second terminal
+**Frontend** – open a second terminal
 ```sh
 cd frontend
 npm install
@@ -142,31 +142,4 @@ PAYHERE_MERCHANT_SECRET=
 PAYHERE_SANDBOX=false
 PAYHERE_FAKE=false
 ```
-
-## 🏢 Showroom Details
-The AI assistant takes the showroom's address, opening hours, phone numbers and emails from `backend/config/showroom.php`. Keep that file in step with the contact page (`frontend/src/app/contact/page.tsx`) when the details change.
-
-## 🧪 Running Tests
-```sh
-cd backend
-php artisan test
-```
-
-## 📂 Project Structure
-```
-Car-Selling-Platform/
-├── backend/     # Laravel API (controllers, models, AI assistant service, migrations, tests)
-│   └── config/showroom.php   # showroom details used by the AI assistant
-└── frontend/    # Next.js app (pages, components, API helpers)
-```
-
-## 🎨 Screenshots
-<!-- Add screenshots to docs/screenshots/ and uncomment:
-
-![Home](docs/screenshots/home.png)
-![Inventory](docs/screenshots/inventory.png)
-![AI Assistant](docs/screenshots/assistant.png)
-![ERP Dashboard](docs/screenshots/admin.png)
--->
-
 ## Thank you for visiting the repository! Feel free to explore and share feedback 🌟
